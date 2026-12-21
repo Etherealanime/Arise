@@ -3,7 +3,7 @@
 **Repo:** `https://github.com/Etherealanime/Arise`  
 **Branch:** `feat/solo-leveling-build`  
 **Base commit:** `13d1a93` (Part A baseline on `main`)  
-**Current commit:** `2ad66d0` → working on final hardening pass (uncommitted changes: IgrisRenderer texture fix, igris.png removal)
+**Current commit:** `eaed452` → Arise-only cleanup (Modern Minecraft + Peak Horizon removed)
 
 ---
 
@@ -124,7 +124,7 @@ All 22 texture files generated and verified against existing model JSONs and Jav
 
 ---
 
-## Directive Progress — Production Hardening
+## Directive Progress — Arise-Only Cleanup
 
 ### 1. Build Bootstrap & Yarn 1.21.11 Compiler Verification
 
@@ -261,7 +261,7 @@ git push origin feat/solo-leveling-build --force-with-lease  # if rebased
 | Yarn mappings audited | ✅ All 15 checks passed |
 | Textures/models verified | ✅ Zero missing textures |
 | No `.blend`/3D assets | ✅ None created or modified |
-| Modern Minecraft untouched | ✅ Verified |
+| Modern Minecraft removed | ✅ All jetpacks/NV caps/Iron Man/boat_paddle deleted |
 | `overworld.json` untouched | ✅ Verified |
 
 ---

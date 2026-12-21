@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json.schemastore.org/palette",
+  "mod": "allinonemod",
+  "character": "sung_jinwoo",
+  "aesthetic": "Shadow Monarch",
+  "minecraft_version": "1.21.11",
+  "generated_by": "assets_src/blender/scripts/create_jinwoo_rig.py",
+  "notes": "Match this palette to images dropped in assets_src/references/ before finalizing. Zero AI noise — crisp pixel art only.",
+
+  "colors": {
+    "hair": "#1a1a1a",
+    "hair_highlight": "#2a2a2a",
+    "skin": "#f5e6d6",
+    "skin_shadow": "#d9c3a8",
+    "eye_default": "#d4e6ff",
+    "eye_shadow_monarch": "#7b2cff",
+    "coat_base": "#0b0c10",
+    "coat_shadow": "#050609",
+    "coat_lining_crimson": "#8b1c1c",
+    "accent_violet_blue": "#7b2cff",
+    "accent_cyan": "#00d9ff",
+    "dagger_blade": "#b8c4d6",
+    "dagger_blade_edge": "#e8f0ff",
+    "venom_glow": "#0fffc4",
+    "shadow_aura": "#1a0a2e",
+    "arise_portal": "#4b0082",
+    "blood_red": "#8b1c1c",
+    "bg_transparent": "#00000000"
+  },
+
+  "materials": {
+    "skin": {
+      "base_color": "#f5e6d6",
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "emissive": false
+    },
+    "coat": {
+      "base_color": "#0b0c10",
+      "roughness": 0.85,
+      "metallic": 0.05,
+      "emissive": false
+    },
+    "coat_lining": {
+      "base_color": "#8b1c1c",
+      "roughness": 0.7,
+      "metallic": 0.1,
+      "emissive": false
+    },
+    "dagger_blade": {
+      "base_color": "#b8c4d6",
+      "roughness": 0.25,
+      "metallic": 0.9,
+      "emissive": false
+    },
+    "venom_glow": {
+      "base_color": "#0fffc4",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 4.0
+    },
+    "shadow_aura": {
+      "base_color": "#1a0a2e",
+      "roughness": 0.0,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 2.0,
+      "alpha": 0.55
+    }
+  },
+
+  "vfx": {
+    "dagger_slash_trail": {
+      "color": "#0fffc4",
+      "life": 0.15,
+      "size": 0.12,
+      "emissive": true
+    },
+    "heavy_stab_impact": {
+      "color": "#7b2cff",
+      "life": 0.3,
+      "size": 0.35,
+      "emissive": true
+    },
+    "boss_finisher_cleave": {
+      "color": "#8b1c1c",
+      "secondary": "#7b2cff",
+      "life": 0.4,
+      "size": 0.5,
+      "emissive": true
+    },
+    "guard_dodge_parry": {
+      "color": "#00d9ff",
+      "life": 0.2,
+      "size": 0.2,
+      "emissive": true
+    },
+    "arise_summon_portal": {
+      "color": "#4b0082",
+      "secondary": "#7b2cff",
+      "life": 1.0,
+      "size": 0.8,
+      "emissive": true,
+      "particle": "portal"
+    },
+    "idle_shadow_aura": {
+      "color": "#1a0a2e",
+      "life": 2.0,
+      "size": 0.4,
+      "emissive": true,
+      "drift": true
+    }
+  },
+
+  "proportions": {
+    "head_size_blocks": 0.6,
+    "body_size_blocks": 0.6,
+    "limb_size_blocks": 0.3,
+    "head_y_blocks": 1.65,
+    "body_y_blocks": 1.05,
+    "leg_y_blocks": 0.35,
+    "hip_y_blocks": 0.55,
+    "arm_x_blocks": 0.45,
+    "leg_x_blocks": 0.22
+  },
+
+  "textures": {
+    "player_skin": "assets/allinonemod/textures/entity/sung_jinwoo.png",
+    "player_skin_size": [64, 64],
+    "entity_texture": "assets/allinonemod/textures/entity/blood_red_igris.png",
+    "gui_backpack": "assets/allinonemod/textures/gui/backpack.png"
+  },
+
+  "client_skin_swap": {
+    "enabled": false,
+    "note": "Optional hook: when approved, wire PlayerEntity render to use sung_jinwoo.png. Do not enable in src/main/ until previews are approved."
+  }
+}

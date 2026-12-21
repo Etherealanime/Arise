@@ -3,6 +3,9 @@ package com.allinonemod;
 import com.allinonemod.sololeveling.client.SoloLevelingClient;
 import com.allinonemod.sololeveling.client.keybind.KeyBindings;
 import com.allinonemod.sololeveling.dungeon.DungeonGateBlock;
+import com.allinonemod.sololeveling.event.PlayerDataEvents;
+import com.allinonemod.sololeveling.network.ModPayloads;
+import com.allinonemod.sololeveling.network.PacketHandlers;
 import com.allinonemod.sololeveling.entity.BloodRedIgrisEntity;
 import com.allinonemod.sololeveling.entity.GoblinEntity;
 import com.allinonemod.sololeveling.entity.IgrisEntity;
@@ -15,6 +18,8 @@ import com.allinonemod.sololeveling.item.ManaPotionItem;
 import com.allinonemod.sololeveling.item.SystemBackpackItem;
 import com.allinonemod.sololeveling.rank.Rank;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.fabric.api.loader.FabricLoader;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -158,6 +163,17 @@ public class AllInOneMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        // ---- Persistence: load/save player progression & shadow army ----
+        PlayerDataEvents.register();
+
+        // ---- Networking: register C2S payload types (both sides) ----
+        ModPayloads.registerC2s(net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playC2S());
+
+        // ---- Server-only: register C2S payload receivers ----
+        if (FabricLoader.getInstance().getEnvironmentType().isServer()) {
+            PacketHandlers.registerServer();
+        }
+
         // Solo Leveling items
         KASAKA_FANG = register("kasaka_fang", new Item.Settings().maxCount(1).maxDamage(1450).fireproof(), true);
         SPRINT_TRACKER_RING = register("sprint_tracker_ring", new Item.Settings().maxCount(1), false);

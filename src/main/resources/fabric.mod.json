@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "allinonemod",
+  "version": "${version}",
+  "name": "All-in-One: Solo Leveling, Modern Minecraft & Peak Horizon",
+  "description": "Combined Fabric 1.21.11 mod featuring Solo Leveling (Kasaka's Venom Fang, Igris Shadow Guardian, System HUD), Modern Minecraft (Tiered Jetpacks + Star Reactor Mach Unit, NV Caps, Iron Man Suit + JARVIS HUD, Boat Paddle), and Peak Horizon (Y=960 Overworld height).",
+  "authors": ["Creator"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.allinonemod.AllInOneMod"],
+    "client": ["com.allinonemod.sololeveling.client.SoloLevelingClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

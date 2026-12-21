@@ -1,0 +1,33 @@
+# --- Compiled output / Gradle ---
+build/
+.gradle/
+*.jar
+*.class
+
+# --- IDE / editor ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- OS metadata ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Run directories (Fabric dev client/server) ---
+run/
+
+# --- 3D assets / Blender exports (hand-delivered, not built) ---
+*.glb
+*.blend
+*.blend1
+*.blend2
+*.blend3
+
+# --- Fabric run configs / logs ---
+*.log

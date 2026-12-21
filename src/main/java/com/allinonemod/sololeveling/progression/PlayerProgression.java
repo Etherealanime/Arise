@@ -28,11 +28,14 @@ public class PlayerProgression {
     private static final Map<UUID, Integer> UNSPENT = new java.util.concurrent.ConcurrentHashMap<>();
     private static final Map<UUID, int[]> STATS = new java.util.concurrent.ConcurrentHashMap<>();
     private static final Map<UUID, Integer> FATIGUE = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<UUID, Integer> MANA = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<UUID, Integer> MANA_MAX = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static final int[] STAT_ORDER = {0, 1, 2, 3, 4}; // STR, AGI, VIT, INT, PER
     private static final String[] STAT_NAMES = {"STR", "AGI", "VIT", "INT", "PER"};
     private static final int MAX_LEVEL = 100;
     private static final long XP_PER_LEVEL = 100;
+    private static final int BASE_MANA_MAX = 100;
 
     static {
         for (UUID dummy : new UUID[0]) { /* no-op */ }
@@ -56,6 +59,33 @@ public class PlayerProgression {
 
     public static int getFatigue(ServerPlayerEntity player) {
         return FATIGUE.getOrDefault(player.getUuid(), 0);
+    }
+
+    public static int getMana(ServerPlayerEntity player) {
+        return MANA.getOrDefault(player.getUuid(), getManaMax(player));
+    }
+
+    public static int getManaMax(ServerPlayerEntity player) {
+        return MANA_MAX.getOrDefault(player.getUuid(), BASE_MANA_MAX);
+    }
+
+    public static void setMana(ServerPlayerEntity player, int mana) {
+        MANA.put(player.getUuid(), Math.max(0, Math.min(mana, getManaMax(player))));
+    }
+
+    public static boolean consumeMana(ServerPlayerEntity player, int amount) {
+        if (getMana(player) >= amount) {
+            MANA.merge(player.getUuid(), -amount, Integer::sum);
+            return true;
+        }
+        return false;
+    }
+
+    public static void restoreMana(ServerPlayerEntity player, int amount) {
+        MANA.merge(player.getUuid(), amount, Math::min); // cap at max via setMana below
+        int current = getMana(player);
+        int max = getManaMax(player);
+        if (current > max) MANA.put(player.getUuid(), max);
     }
 
     public static String statName(int index) {
@@ -117,6 +147,8 @@ public class PlayerProgression {
     private static final String NBT_UNSPENT = "SoloLeveling_Unspent";
     private static final String NBT_STATS = "SoloLeveling_Stats";
     private static final String NBT_FATIGUE = "SoloLeveling_Fatigue";
+    private static final String NBT_MANA = "SoloLeveling_Mana";
+    private static final String NBT_MANA_MAX = "SoloLeveling_ManaMax";
 
     public static void load(ServerPlayerEntity player, NbtCompound tag) {
         UUID id = player.getUuid();
@@ -124,6 +156,8 @@ public class PlayerProgression {
         XP.put(id, tag.getLong(NBT_XP));
         UNSPENT.put(id, tag.getInt(NBT_UNSPENT));
         FATIGUE.put(id, tag.getInt(NBT_FATIGUE));
+        MANA.put(id, tag.getInt(NBT_MANA));
+        MANA_MAX.put(id, tag.getInt(NBT_MANA_MAX));
         int[] stats = new int[5];
         for (int i = 0; i < 5; i++) {
             stats[i] = tag.getInt(NBT_STATS + i);
@@ -137,6 +171,8 @@ public class PlayerProgression {
         tag.putLong(NBT_XP, getXp(player));
         tag.putInt(NBT_UNSPENT, getUnspent(player));
         tag.putInt(NBT_FATIGUE, getFatigue(player));
+        tag.putInt(NBT_MANA, getMana(player));
+        tag.putInt(NBT_MANA_MAX, getManaMax(player));
         int[] stats = STATS.getOrDefault(id, new int[5]);
         for (int i = 0; i < 5; i++) {
             tag.putInt(NBT_STATS + i, stats[i]);

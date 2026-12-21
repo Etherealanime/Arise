@@ -1,16 +1,19 @@
 package com.allinonemod.sololeveling.item;
 
+import com.allinonemod.sololeveling.progression.PlayerProgression;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.UseAction;
 import net.minecraft.world.World;
 
 /**
- * Mana potion: restores the player's system MP (stubbed stat) and plays a
- * drink sound. Full mana pool + HUD integration is stubbed for the client.
+ * Mana potion: restores the player's system MP via
+ * {@link PlayerProgression#restoreMana(ServerPlayerEntity, int)}.
  */
 public class ManaPotionItem extends Item {
     public ManaPotionItem(Settings settings) {
@@ -20,8 +23,12 @@ public class ManaPotionItem extends Item {
     @Override
     public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
         if (!world.isClient && user instanceof PlayerEntity player) {
-            // TODO: restore MP from com.allinonemod.sololeveling.progression.PlayerProgression (MP field).
-            player.sendMessage(Text.literal("§b[SYSTEM] Mana restored (stub)."));
+            PlayerProgression.restoreMana(player, 40);
+            player.sendMessage(Text.literal(
+                    "§b[SYSTEM] §aMana restored: §b" + PlayerProgression.getMana(player)
+                            + " / " + PlayerProgression.getManaMax(player)));
+            player.getServerWorld().playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.ENTITY_PLAYER_BURP, SoundCategory.PLAYERS, 0.5f, 1.0f);
         }
         return super.finishUsing(stack, world, user);
     }

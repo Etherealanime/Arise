@@ -2,10 +2,15 @@
   "schemaVersion": 1,
   "id": "allinonemod",
   "version": "${version}",
-  "name": "Arise: Solo Leveling",
-  "description": "Fabric 1.21.11 mod featuring Solo Leveling (Kasaka's Venom Fang, Igris Shadow Guardian, System HUD), Shadow Extraction (defeat ranked bosses to extract shadows into your army), Dungeon Gates (E–S Rank), Mana Potions, and System Backpack (27-slot persistent storage).",
+  "name": "Arise",
+  "description": "A Solo Leveling-inspired Fabric 1.21.11 mod. Earn power gradually through Jinwoo's System: train, level up, extract shadows from defeated bosses, summon your Shadow Army, and conquer Dungeon Gates (E–S Rank).",
   "authors": ["Creator"],
   "license": "MIT",
+  "contact": {
+    "homepage": "https://github.com/Etherealanime/Arise",
+    "issues": "https://github.com/Etherealanime/Arise/issues"
+  },
+  "icon": "assets/allinonemod/textures/item/kasaka_fang.png",
   "environment": "*",
   "entrypoints": {
     "main": ["com.allinonemod.AllInOneMod"],

@@ -10,7 +10,7 @@ import net.minecraft.screen.ScreenHandler;
 import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
-import net.minecraft.world.Level;
+import net.minecraft.world.World;
 
 /**
  * Dimensional / System Backpack item. Right-clicking opens a persistent extra
@@ -22,7 +22,7 @@ public class SystemBackpackItem extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(Level world, PlayerEntity player, Hand hand) {
+    public TypedActionResult<ItemStack> use(World world, PlayerEntity player, Hand hand) {
         ItemStack stack = player.getStackInHand(hand);
         if (!world.isClient && BackpackScreenHandler.TYPE != null) {
             SimpleInventory inventory = new SimpleInventory(27);

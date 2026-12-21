@@ -5,8 +5,11 @@ import com.allinonemod.sololeveling.client.keybind.KeyBindings;
 import com.allinonemod.sololeveling.client.keybind.KeybindInputHandler;
 import com.allinonemod.sololeveling.client.render.IgrisRenderer;
 import com.allinonemod.sololeveling.client.render.SoloLevelingEntityRenderer;
+import com.allinonemod.sololeveling.client.screen.BackpackScreen;
 import com.allinonemod.sololeveling.client.screen.SystemScreenHandler;
+import com.allinonemod.sololeveling.item.BackpackScreenHandler;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.screenhandler.v1.HandledScreens;
 import net.minecraft.client.render.entity.EntityRenderers;
 
 /**
@@ -31,6 +34,9 @@ public class SoloLevelingClient implements ClientModInitializer {
 
         // Register client tick listener for keybind input (T/G/H).
         KeybindInputHandler.register();
+
+        // Register backpack GUI screen with its screen handler.
+        HandledScreens.register(BackpackScreenHandler.TYPE, BackpackScreen::new);
 
         EntityRenderers.register(AllInOneMod.IGRIS, IgrisRenderer::new);
         EntityRenderers.register(AllInOneMod.GOBLIN, SoloLevelingEntityRenderer::new);

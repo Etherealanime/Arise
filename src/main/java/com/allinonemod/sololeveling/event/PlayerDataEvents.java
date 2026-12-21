@@ -6,7 +6,6 @@ import com.allinonemod.sololeveling.shadow.PlayerShadowData;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerPlayerEvents;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.server.world.ServerWorld;
 
 /**
  * Wires {@link PlayerProgression} and {@link PlayerShadowData} save/load to

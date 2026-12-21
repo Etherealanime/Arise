@@ -1,0 +1,29 @@
+package com.allinonemod.sololeveling.entity;
+
+import com.allinonemod.sololeveling.rank.Rank;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.item.Item;
+import net.minecraft.world.World;
+
+/** C-Rank mini-boss: Kasaka the Venom-Fanged. Source of kasaka_fang. */
+public class KasakaVenomFangEntity extends RankedMobEntity {
+    public KasakaVenomFangEntity(EntityType<? extends LivingEntity> type, World world) {
+        super(type, world, Rank.C);
+    }
+
+    public static DefaultAttributeContainer.Builder createAttributes() {
+        return LivingEntity.createLivingAttributes()
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, Rank.C.baseHealth())
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 10.0)
+                .add(EntityAttributes.GENERIC_ARMOR, 4.0)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.30);
+    }
+
+    @Override
+    protected Item createDroppedLoot() {
+        return AllInOneMod.KASAKA_FANG;
+    }
+}

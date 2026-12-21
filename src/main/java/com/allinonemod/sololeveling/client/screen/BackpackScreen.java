@@ -26,7 +26,9 @@ public class BackpackScreen extends HandledScreen<BackpackScreenHandler> {
     public BackpackScreen(BackpackScreenHandler handler, PlayerInventory inventory, Text title) {
         super(handler, inventory, title);
         this.backgroundWidth = 176;
-        this.backgroundHeight = 166;
+        // 180px accommodates 3 container rows + 3 player-inventory rows + hotbar
+        // within the 256x256 backpack.png texture.
+        this.backgroundHeight = 180;
     }
 
     @Override

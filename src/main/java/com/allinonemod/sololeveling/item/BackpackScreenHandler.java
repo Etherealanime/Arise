@@ -35,7 +35,7 @@ public class BackpackScreenHandler extends GenericContainerScreenHandler {
     }
 
     public BackpackScreenHandler(int syncId, PlayerInventory playerInventory, SimpleInventory inventory) {
-        super(TYPE, syncId, playerInventory, 9, 3, inventory);
+        super(TYPE, syncId, playerInventory, 3, 9, inventory);
         this.inventory = inventory;
     }
 

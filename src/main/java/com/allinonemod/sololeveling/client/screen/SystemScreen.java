@@ -1,12 +1,15 @@
 package com.allinonemod.sololeveling.client.screen;
 
-import com.allinonemod.AllInOneMod;
-import com.allinonemod.sololeveling.progression.PlayerProgression;
+import com.allinonemod.sololeveling.client.state.ClientProgressionState;
+import com.allinonemod.sololeveling.network.ClientNetwork;
+import com.allinonemod.sololeveling.shadow.ShadowEntry;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.text.Text;
+
+import java.util.List;
 
 /**
  * Jinwoo's System tablet screen (client only).
@@ -14,8 +17,8 @@ import net.minecraft.text.Text;
  * <p>Styled with dark translucent panels and glowing cyan/blue accents
  * (#47B8FF). Tabs: Status, Daily Quest, Shadow Army. Stat allocation sends an
  * {@link com.allinonemod.sololeveling.network.ModPayloads.AllocateStatPayload}
- * to the server. Shadow Army list is informational until the Blender models
- * and server sync are fully wired.
+ * to the server. Shadow Army list reads from the client-side synced state
+ * ({@link ClientProgressionState}) which is kept up to date via S2C payloads.
  */
 public class SystemScreen extends Screen {
     private static final int TAB_STATUS = 0;
@@ -61,7 +64,7 @@ public class SystemScreen extends Screen {
             return;
         }
         // Send C2S payload to allocate the stat point on the server.
-        com.allinonemod.sololeveling.network.ClientNetwork.sendAllocateStat(statIndex);
+        ClientNetwork.sendAllocateStat(statIndex);
     }
 
     @Override
@@ -77,13 +80,17 @@ public class SystemScreen extends Screen {
             return;
         }
 
+        // Read from client-side synced state (populated by S2C payloads).
+        ClientProgressionState.PlayerSnapshot snap = ClientProgressionState.getPlayerSnapshot(player.getUuid());
+        List<ShadowEntry> army = ClientProgressionState.getShadowArmy(player.getUuid());
+
         int cx = width / 2;
         int startY = 80;
 
         switch (currentTab) {
-            case TAB_STATUS -> renderStatus(context, cx, startY, player);
-            case TAB_QUEST -> renderQuest(context, cx, startY, player);
-            case TAB_SHADOWS -> renderShadows(context, cx, startY, player);
+            case TAB_STATUS -> renderStatus(context, cx, startY, snap);
+            case TAB_QUEST -> renderQuest(context, cx, startY);
+            case TAB_SHADOWS -> renderShadows(context, cx, startY, army);
         }
 
         context.drawCenteredText(textRenderer, Text.literal("§8Close: ESC  |  §47B8FF Accent"),
@@ -91,26 +98,20 @@ public class SystemScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
     }
 
-    private void renderStatus(DrawContext context, int cx, int y, ClientPlayerEntity player) {
-        int lv = PlayerProgression.getLevel(player); // reads server-synced value if synced, else default
-        long xp = PlayerProgression.getXp(player);
-        int unspent = PlayerProgression.getUnspent(player);
-        int mana = PlayerProgression.getMana(player);
-        int manaMax = PlayerProgression.getManaMax(player);
-
-        context.drawCenteredText(textRenderer, Text.literal("§7Level: §6" + lv + " §7| XP: §a" + xp + "/100"), cx, y, 0xFFFFFF);
-        context.drawCenteredText(textRenderer, Text.literal("§7Mana: §b" + mana + " / " + manaMax), cx, y + 18, 0xFFFFFF);
-        context.drawCenteredText(textRenderer, Text.literal("§7Unspent Points: §e" + unspent), cx, y + 36, 0xFFFFFF);
+    private void renderStatus(DrawContext context, int cx, int y, ClientProgressionState.PlayerSnapshot snap) {
+        context.drawCenteredText(textRenderer, Text.literal("§7Level: §6" + snap.level() + " §7| XP: §a" + snap.xp() + "/100"), cx, y, 0xFFFFFF);
+        context.drawCenteredText(textRenderer, Text.literal("§7Mana: §b" + snap.mana() + " / " + snap.maxMana()), cx, y + 18, 0xFFFFFF);
+        context.drawCenteredText(textRenderer, Text.literal("§7Unspent Points: §e" + snap.unspent()), cx, y + 36, 0xFFFFFF);
         context.drawCenteredText(textRenderer, Text.literal(
-                "§7STR: §c" + PlayerProgression.getStat(player, 0)
-                        + "  §7AGI: §6" + PlayerProgression.getStat(player, 1)
-                        + "  §7VIT: §a" + PlayerProgression.getStat(player, 2)
-                        + "  §7INT: §b" + PlayerProgression.getStat(player, 3)
-                        + "  §7PER: §d" + PlayerProgression.getStat(player, 4)), cx, y + 60, 0xFFFFFF);
+                "§7STR: §c" + snap.str()
+                        + "  §7AGI: §6" + snap.agi()
+                        + "  §7VIT: §a" + snap.vit()
+                        + "  §7INT: §b" + snap.int_()
+                        + "  §7PER: §d" + snap.per()), cx, y + 60, 0xFFFFFF);
         context.drawCenteredText(textRenderer, Text.literal("§8Click +STAT buttons to spend unspent points."), cx, y + 84, 0x888888);
     }
 
-    private void renderQuest(DrawContext context, int cx, int y, ClientPlayerEntity player) {
+    private void renderQuest(DrawContext context, int cx, int y) {
         context.drawCenteredText(textRenderer, Text.literal("§a§lDAILY QUEST"), cx, y, 0x47B8FF);
         context.drawCenteredText(textRenderer, Text.literal("§7Sprint: §f0 / 500 blocks"), cx, y + 24, 0xFFFFFF);
         context.drawCenteredText(textRenderer, Text.literal("§7Kills: §f0 / 10 mobs"), cx, y + 42, 0xFFFFFF);
@@ -118,10 +119,24 @@ public class SystemScreen extends Screen {
         context.drawCenteredText(textRenderer, Text.literal("§cPenalty Zone: fatigue +20 if skipped today."), cx, y + 84, 0xFF5555);
     }
 
-    private void renderShadows(DrawContext context, int cx, int y, ClientPlayerEntity player) {
+    private void renderShadows(DrawContext context, int cx, int y, List<ShadowEntry> army) {
         context.drawCenteredText(textRenderer, Text.literal("§d§lSHADOW ARMY"), cx, y, 0x47B8FF);
-        context.drawCenteredText(textRenderer, Text.literal("§7No shadows extracted yet."), cx, y + 24, 0xFFFFFF);
-        context.drawCenteredText(textRenderer, Text.literal("§7Defeat ranked bosses and use H to extract."), cx, y + 42, 0x888888);
-        context.drawCenteredText(textRenderer, Text.literal("§7Summoned shadow cap: 5."), cx, y + 60, 0x888888);
+        if (army.isEmpty()) {
+            context.drawCenteredText(textRenderer, Text.literal("§7No shadows extracted yet."), cx, y + 24, 0xFFFFFF);
+            context.drawCenteredText(textRenderer, Text.literal("§7Defeat ranked bosses and use H to extract."), cx, y + 42, 0x888888);
+        } else {
+            int yy = y + 24;
+            for (ShadowEntry entry : army) {
+                String summoned = entry.summoned() ? " §a[SUMMONED]" : " §7[dismissed]";
+                context.drawCenteredText(textRenderer, Text.literal(
+                        "§7" + entry.rank() + " §6Lv." + entry.level() + " " + entry.entityType() + summoned), cx, yy, 0xFFFFFF);
+                yy += 18;
+                if (yy > height - 60) {
+                    context.drawCenteredText(textRenderer, Text.literal("§7(and more...)"), cx, yy, 0x888888);
+                    break;
+                }
+            }
+        }
+        context.drawCenteredText(textRenderer, Text.literal("§7Summoned shadow cap: 5."), cx, y + 100, 0x888888);
     }
 }

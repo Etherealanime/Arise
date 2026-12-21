@@ -6,17 +6,20 @@ import com.allinonemod.sololeveling.client.keybind.KeybindInputHandler;
 import com.allinonemod.sololeveling.client.render.IgrisRenderer;
 import com.allinonemod.sololeveling.client.render.SoloLevelingEntityRenderer;
 import com.allinonemod.sololeveling.client.screen.SystemScreenHandler;
-import com.allinonemod.sololeveling.network.ModPayloads;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.client.render.entity.EntityRenderers;
 
 /**
  * Client-side initializer for the Solo Leveling module.
  *
- * <p>Loads keybinds/screen-handler (self-registering), registers C2S payload
- * types, registers the keybind input handler, and registers entity renders.
+ * <p>Loads keybinds/screen-handler (self-registering), registers the keybind
+ * input handler, and registers entity renders.
+ *
+ * <p>Note: C2S and S2C payload codecs are already registered once in
+ * {@link com.allinonemod.AllInOneMod#onInitialize()} (which runs on both
+ * sides). S2C receivers are registered there too (client-side only via
+ * {@code EnvType.isClient()}). Do NOT register payloads here again — that
+ * would cause "Duplicate payload type registered" errors.
  * Client-only classes are never loaded by a dedicated server.
  */
 public class SoloLevelingClient implements ClientModInitializer {
@@ -25,9 +28,6 @@ public class SoloLevelingClient implements ClientModInitializer {
         // Force class load so self-registering keybinds / screen handler run.
         KeyBindings.OPEN_TABLET;
         SystemScreenHandler.TYPE;
-
-        // Register C2S payload codecs so the client can encode outgoing packets.
-        ModPayloads.registerC2s(PayloadTypeRegistry.playC2S());
 
         // Register client tick listener for keybind input (T/G/H).
         KeybindInputHandler.register();

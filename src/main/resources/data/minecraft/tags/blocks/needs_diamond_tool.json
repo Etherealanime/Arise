@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "allinonemod:e_gate",
+    "allinonemod:d_gate",
+    "allinonemod:c_gate",
+    "allinonemod:b_gate",
+    "allinonemod:a_gate",
+    "allinonemod:s_gate"
+  ]
+}

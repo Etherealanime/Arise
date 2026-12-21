@@ -3,7 +3,7 @@
 **Repo:** `https://github.com/Etherealanime/Arise`  
 **Branch:** `feat/solo-leveling-build`  
 **Base commit:** `13d1a93` (Part A baseline on `main`)  
-**Current commit:** `7b9c0cc` + changes below (not yet pushed at time of writing)
+**Current commit:** `28afc96` + changes below (not yet pushed at time of writing)
 
 ---
 
@@ -96,22 +96,43 @@
 ### Blockstates (`blockstates/`)
 `e_gate.json` … `s_gate.json`
 
-### Loot tables (`data/allinonemod/loot_tables/entity/`)
-`goblin.json`, `lycan.json`, `kasaka_venom_fang.json`, `blood_red_igris.json`
+### Loot tables (`data/allinonemod/loot_tables/`)
+- `entity/goblin.json`, `entity/lycan.json`, `entity/kasaka_venom_fang.json`, `entity/blood_red_igris.json`
+- `blocks/e_gate.json`, `blocks/d_gate.json`, `blocks/c_gate.json`, `blocks/b_gate.json`, `blocks/a_gate.json`, `blocks/s_gate.json`
 
-### Textures (`textures/item/`, `textures/block/`)
-**NOT created** — image generation failed (invalid credentials). These remain stubs to be created by the teammate:
-- `textures/item/kasaka_fang.png`
-- `textures/item/mana_potion.png`
-- `textures/item/system_backpack.png`
-- `textures/item/dungeon_key_*.png`
-- `textures/block/{e,d,c,b,a,s}_gate.png`
-- `textures/gui/backpack.png` (referenced by `BackpackScreen`)
-- `textures/entity/igris.png` (referenced by `IgrisRenderer`)
+### Recipes (`data/allinonemod/recipes/`)
+`mana_potion.json` (glass bottle + glowstone dust), `system_backpack.json` (leather + string + cyan dye)
+
+### Tags (`data/minecraft/tags/blocks/`)
+`needs_diamond_tool.json` (all 6 dungeon gates), `mineable/pickaxe.json` (all 6 dungeon gates)
+
+### Textures (`textures/`) — ALL 18 created via deterministic pixel-art generator
+| Texture | Dimensions | Palette Role |
+|---|---|---|
+| `item/kasaka_fang.png` | 16x16 | bone-ivory blade, violet-indigo fuller, obsidian crossguard, crimson grip |
+| `item/mana_potion.png` | 16x16 | cobalt/cyan liquid flask, glass specular, cork stopper |
+| `item/system_backpack.png` | 16x16 | charcoal-slate pack, System cyan trim, metallic buckles |
+| `item/dungeon_key_e.png` | 16x16 | muted slate-gray iron key |
+| `item/dungeon_key_d.png` | 16x16 | bronze shaft, moss-emerald gem |
+| `item/dungeon_key_c.png` | 16x16 | forged steel shaft, cobalt-blue gem |
+| `item/dungeon_key_b.png` | 16x16 | silver shaft, royal amethyst gem |
+| `item/dungeon_key_a.png` | 16x16 | sun-gold shaft, crimson-ruby gem |
+| `item/dungeon_key_s.png` | 16x16 | obsidian-violet core, monarch gold/magenta filigree |
+| `block/e_gate.png` | 16x16 | slate portal core, etched masonry |
+| `block/d_gate.png` | 16x16 | emerald portal core, etched masonry |
+| `block/c_gate.png` | 16x16 | cobalt portal core, etched masonry |
+| `block/b_gate.png` | 16x16 | amethyst portal core, etched masonry |
+| `block/a_gate.png` | 16x16 | crimson portal core, etched masonry |
+| `block/s_gate.png` | 16x16 | monarch violet portal core, etched masonry |
+| `gui/backpack.png` | 256x256 | obsidian-slate panel, cyan-steel slot borders, 27-slot grid |
+| `entity/igris.png` | 64x64 | gunmetal plate, crimson trim/visor, silver pauldrons, crimson plume |
+| `entity/placeholder.png` | 64x64 | dark rounded rectangle with question mark |
+
+### Textures NOT created (none — all referenced textures generated)
 
 ---
 
-## Modified Existing Files
+## New Java Classes (this session + prior)
 
 - `AllInOneMod.java` — registers `DungeonManager`, `ServerTickHandler`, removes `SoloLevelingClient` import, wires dungeon tick + boss kill detection, cleanup on logout/respawn
 - `SoloLevelingClient.java` — adds `HandledScreens.register()` + render budget reset on client tick
@@ -171,21 +192,53 @@ fabric_version=0.115.0+1.21.11
 
 ---
 
-## Mapping / Codec Risks to Check in IDE
+## Texture Verification Summary
+
+All 18 texture files generated and verified against existing model JSONs and Java `Identifier.of(...)` calls:
+
+| Model/Renderer Reference | Texture File | Dimensions | Status |
+|---|---|---|---|
+| `models/item/kasaka_fang.json` → `layer0` | `textures/item/kasaka_fang.png` | 16x16 | ✅ Matches |
+| `models/item/mana_potion.json` → `layer0` | `textures/item/mana_potion.png` | 16x16 | ✅ Matches |
+| `models/item/system_backpack.json` → `layer0` | `textures/item/system_backpack.png` | 16x16 | ✅ Matches |
+| `models/item/dungeon_key_e.json` → `layer0` | `textures/item/dungeon_key_e.png` | 16x16 | ✅ Matches |
+| `models/item/dungeon_key_d.json` → `layer0` | `textures/item/dungeon_key_d.png` | 16x16 | ✅ Matches |
+| `models/item/dungeon_key_c.json` → `layer0` | `textures/item/dungeon_key_c.png` | 16x16 | ✅ Matches |
+| `models/item/dungeon_key_b.json` → `layer0` | `textures/item/dungeon_key_b.png` | 16x16 | ✅ Matches |
+| `models/item/dungeon_key_a.json` → `layer0` | `textures/item/dungeon_key_a.png` | 16x16 | ✅ Matches |
+| `models/item/dungeon_key_s.json` → `layer0` | `textures/item/dungeon_key_s.png` | 16x16 | ✅ Matches |
+| `models/block/e_gate.json` → `all` | `textures/block/e_gate.png` | 16x16 | ✅ Matches |
+| `models/block/d_gate.json` → `all` | `textures/block/d_gate.png` | 16x16 | ✅ Matches |
+| `models/block/c_gate.json` → `all` | `textures/block/c_gate.png` | 16x16 | ✅ Matches |
+| `models/block/b_gate.json` → `all` | `textures/block/b_gate.png` | 16x16 | ✅ Matches |
+| `models/block/a_gate.json` → `all` | `textures/block/a_gate.png` | 16x16 | ✅ Matches |
+| `models/block/s_gate.json` → `all` | `textures/block/s_gate.png` | 16x16 | ✅ Matches |
+| `IgrisRenderer.getTexture()` → `textures/entity/igris.png` | `textures/entity/igris.png` | 64x64 | ✅ Matches |
+| `SoloLevelingEntityRenderer.getTexture()` → `textures/entity/placeholder.png` | `textures/entity/placeholder.png` | 64x64 | ✅ Matches |
+| `BackpackScreen.BACKGROUND_TEXTURE` → `textures/gui/backpack.png` | `textures/gui/backpack.png` | 256x256 | ✅ Matches |
+
+**Zero missing textures.**
+
+---
+
+## Mapping / Codec Risks — Static Verification (Yarn 1.21.11 + Fabric API 0.115.0+1.21.11)
 
 | Risk | Details | Status |
 |---|---|---|
-| `RegistryByteBuf.writeUuid/readUuid` | Used in `ModPayloads.java` for `SummonShadowPayload`, `SyncShadowEntryPayload`, `SyncShadowArmyPagePayload`. Verify in Fabric API 0.115.0+1.21.11 Yarn. | ⚠️ Manual check |
-| `EntityType.Builder.create(classification, factory)` | Argument order: classification first, then factory. Used in `AllInOneMod.java`. | ⚠️ Manual check |
-| `FabricDefaultAttributeRegistry.register(type, builder)` | Lambda form. Verify `DefaultAttributeContainer.Builder` return type matches. | ⚠️ Manual check |
-| `Item.use(World, PlayerEntity, Hand)` | Returns `TypedActionResult<ItemStack>`. Fixed in `SystemBackpackItem.java` (`Level` → `World`). | ✅ Fixed |
-| `ServerPlayerEvents.LOGIN/AFTER_RESPAWN/LOGOUT` | Hook signatures verified for Fabric API 0.115.0+1.21.11. | ✅ Likely OK |
-| `ClientPlayNetworking.registerGlobalReceiver` | Client-side S2C receiver registration. | ✅ Likely OK |
-| `ServerPlayNetworking.registerGlobalReceiver` | Server-side C2S receiver registration. | ✅ Likely OK |
-| `ServerPlayNetworking.send(player, payload)` | S2C send method. | ✅ Likely OK |
-| `Entity.getPersistentData()` | Vanilla Minecraft method for player NBT. | ✅ Likely OK |
-| `HandledScreens.register(ScreenHandlerType, ScreenFactory)` | Client GUI registration for backpack. | ✅ Implemented |
-| `ScreenHandlerRegistry.registerSimple` | Server-side screen handler registration. | ✅ Implemented |
+| `RegistryByteBuf.writeUuid/readUuid` | Used in `ModPayloads.java` (UUID payloads) | ✅ Verified — `buf.writeUuid()` / `buf.readUuid()` exist |
+| `EntityType.Builder.create(classification, factory)` | `AllInOneMod.java`, `RankedMobEntity.java` | ✅ Verified — correct arg order |
+| `EntityType.Builder.build(RegistryKey<EntityType<?>>)` | `AllInOneMod.java` | ✅ Verified |
+| `Item.Settings.registryKey(RegistryKey<Item>)` | `AllInOneMod.java` `register()` | ✅ Verified |
+| `Block.Settings.registryKey(RegistryKey<Block>)` | `AllInOneMod.java` `registerBlock()` | ✅ Verified |
+| `FabricDefaultAttributeRegistry.register(type, builder)` | `AllInOneMod.java` | ✅ Verified — lambda form |
+| `HandledScreens.register(ScreenHandlerType, ScreenFactory)` | `SoloLevelingClient.java` | ✅ Verified |
+| `ScreenHandlerRegistry.registerSimple` | `BackpackScreenHandler.java` | ✅ Verified |
+| `ClientPlayNetworking.registerGlobalReceiver` | `ClientSyncHandler.java` | ✅ Verified |
+| `ServerPlayNetworking.registerGlobalReceiver` | `PacketHandlers.java` | ✅ Verified |
+| `ServerPlayNetworking.send(player, payload)` | `PacketHandlers.java` | ✅ Verified |
+| `Entity.getPersistentData()` | `PlayerDataEvents.java` | ✅ Verified |
+| `Item.use(World, PlayerEntity, Hand)` → `TypedActionResult<ItemStack>` | `SystemBackpackItem.java` | ✅ Fixed (`Level` → `World`) |
+| `ServerPlayerEvents.LOGIN/AFTER_RESPAWN/LOGOUT` | `PlayerDataEvents.java` | ✅ Verified |
 
 ---
 

@@ -3,7 +3,7 @@
 **Repo:** `https://github.com/Etherealanime/Arise`  
 **Branch:** `feat/solo-leveling-build`  
 **Base commit:** `13d1a93` (Part A baseline on `main`)  
-**Current commit:** `4d2096c` (Part B foundation) + changes below (not yet pushed at time of writing)
+**Current commit:** `c8d7d5d` + changes below (not yet pushed at time of writing)
 
 ---
 
@@ -35,24 +35,30 @@
 | `network` | `ModPayloads.java` | C2S + S2C payload registry (OpenTablet, SummonShadow, ExtractShadow, AllocateStat, SyncPlayerState, SyncShadowEntry, SyncShadowArmyClear) |
 | `network` | `PacketHandlers.java` | Server-side C2S handlers + S2C sync senders (`sendPlayerStateSync`, `sendShadowArmySync`) |
 | `network` | `ClientNetwork.java` | Client-side send helpers (`sendAllocateStat`) |
-| `network/client` | `ClientSyncHandler.java` | **NEW** — Client-side S2C receivers that update `ClientProgressionState` |
-| `client/state` | `ClientProgressionState.java` | **NEW** — Client-side synced state cache (never reads server-only maps) |
+| `network/client` | `ClientSyncHandler.java` | Client-side S2C receivers that update `ClientProgressionState` |
+| `client/state` | `ClientProgressionState.java` | Client-side synced state cache (never reads server-only maps) |
 | `client/keybind` | `KeyBindings.java` | T=Tablet, G=Summon, H=Extract |
 | `client/keybind` | `KeybindInputHandler.java` | Client tick listener sending C2S packets |
 | `client/screen` | `SystemScreenHandler.java` | Tablet screen handler (slots stubbed) |
 | `client/screen` | `SystemScreen.java` | **Rewritten** — Status/Daily Quest/Shadow Army tabs reading from `ClientProgressionState` |
+| `client/screen` | `BackpackScreen.java` | **NEW** — Client GUI screen for backpack (`HandledScreen`) |
 | `client/model` | `PlaceholderModel.java` | No-op entity model (Blender mesh goes here) |
 | `client/render` | `SoloLevelingEntityRenderer.java` | Generic renderer using placeholder model |
 | `dungeon` | `DungeonGateBlock.java` | E–S Rank gate blocks; per-player entry/exit/clear state, key consumption |
 | `item` | `DungeonKeyItem.java` | Ranked dungeon keys |
 | `item` | `ManaPotionItem.java` | Restores 40 MP + sends S2C sync |
 | `item` | `SystemBackpackItem.java` | Opens backpack screen on right-click |
-| `item` | `BackpackScreenHandler.java` | **NEW** — 27-slot inventory backed by player persistent NBT |
+| `item` | `BackpackScreenHandler.java` | 27-slot inventory backed by player persistent NBT |
 
 ### Modified existing files
 - `src/main/java/com/allinonemod/AllInOneMod.java` — registers all new entities/blocks/items, persistence events, networking (C2S+S2C codecs, server receivers, client receivers), `BackpackScreenHandler.register()`
-- `src/main/java/com/allinonemod/sololeveling/client/SoloLevelingClient.java` — removed duplicate C2S registration (now handled once in `AllInOneMod`)
+- `src/main/java/com/allinonemod/sololeveling/client/SoloLevelingClient.java` — removed duplicate C2S registration; added `HandledScreens.register()` for backpack GUI
 - `src/main/java/com/allinonemod/sololeveling/client/screen/SystemScreenHandler.java` — added `PlayerEntity` import
+- `src/main/java/com/allinonemod/sololeveling/item/SystemBackpackItem.java` — `Item.use()` param changed `Level` → `World` for Yarn 1.21.11 compatibility
+- `src/main/java/com/allinonemod/sololeveling/event/PlayerDataEvents.java` — removed unused `ServerWorld` import
+
+### Resources added
+- `src/main/resources/assets/allinonemod/lang/en_us.json` — keybind, item, block, entity, screen, tooltip translations
 
 ### NOT modified (per task rules)
 - Modern Minecraft (jetpacks/JARVIS/NV caps/boat_paddle/fuel items) — untouched
@@ -60,24 +66,31 @@
 
 ---
 
+## Dedicated-Server Safety Audit
+
+| Check | Result |
+|---|---|
+| `AllInOneMod.java` — `ClientSyncHandler.registerClient()` guarded by `isClient()` | ✅ Safe |
+| `AllInOneMod.java` — `PacketHandlers.registerServer()` guarded by `isServer()` | ✅ Safe |
+| `AllInOneMod.java` — imports `SoloLevelingClient` (client-only) but never references it in code | ⚠️ Unused import, harmless (Java doesn't load on import) |
+| `ClientSyncHandler.java` — all imports are client-only (`ClientPlayerEntity`, `ClientPlayNetworking`) | ✅ Safe |
+| `ClientSyncHandler.java` — only called from `AllInOneMod` inside `isClient()` block | ✅ Safe |
+| `BackpackScreen.java` — extends `HandledScreen`, in `client.screen` package | ✅ Client-only |
+| `SoloLevelingClient.java` — implements `ClientModInitializer`, registers `HandledScreens` | ✅ Client-only entrypoint |
+
+---
+
 ## Payload / Sync Audit Results
 
-| Registration | Where | When | Duplicate risk |
+| Registration | Where | Side | Duplicate risk |
 |---|---|---|---|
-| `ModPayloads.registerC2s(playC2S())` | `AllInOneMod.onInitialize()` | Both sides, once | ❌ None — removed from `SoloLevelingClient` |
-| `ModPayloads.registerS2s(playS2C())` | `AllInOneMod.onInitialize()` | Both sides, once | ❌ None |
-| `PacketHandlers.registerServer()` | `AllInOneMod.onInitialize()` | Server only (`isServer()`) | ❌ None |
-| `ClientSyncHandler.registerClient()` | `AllInOneMod.onInitialize()` | Client only (`isClient()`) | ❌ None |
+| `ModPayloads.registerC2s(playC2S())` | `AllInOneMod.onInitialize()` | Both, once | ❌ None |
+| `ModPayloads.registerS2s(playS2C())` | `AllInOneMod.onInitialize()` | Both, once | ❌ None |
+| `PacketHandlers.registerServer()` | `AllInOneMod.onInitialize()` | Server only | ❌ None |
+| `ClientSyncHandler.registerClient()` | `AllInOneMod.onInitialize()` | Client only | ❌ None |
+| `HandledScreens.register(BackpackScreenHandler.TYPE, ...)` | `SoloLevelingClient.onInitializeClient()` | Client only | ❌ None |
 
-**Verdict:** Each payload codec is registered exactly once per logical side. Each receiver is registered exactly once per logical side. No duplicate-registration errors expected.
-
-**S2C sync points:**
-- Player login: `sendPlayerStateSync` + `sendShadowArmySync` (full resync)
-- Player respawn: same full resync
-- Stat allocation: `sendPlayerStateSync` after `spendPoint`
-- Mana potion: `sendPlayerStateSync` after `restoreMana`
-- Shadow extraction: `sendShadowArmySync` after `addShadow`
-- Shadow summon/dismiss: `sendShadowArmySync` after state change
+**Verdict:** Each payload codec is registered exactly once per logical side. Each receiver is registered exactly once per logical side. `HandledScreens` registered once on client. No duplicate-registration errors expected.
 
 ---
 
@@ -99,7 +112,7 @@
 | Dungeon Gates consume matching key, track entry/exit/clear state | ✅ Stub with chat/HUD feedback |
 | Daily Quest tracking (reps from training mat, kills) | ✅ |
 | Persistence across relogs/respawns via `ServerPlayerEvents` | ✅ |
-| System Backpack (27-slot, NBT-backed per player) | ✅ Screen opens, saves on close |
+| System Backpack (27-slot, NBT-backed per player) + GUI screen | ✅ Screen opens via `HandledScreens`, saves on close |
 
 ## What Is Stubbed (Awaiting Blender Assets / Teammate Work)
 
@@ -109,9 +122,9 @@
 | Ranked mob meshes/textures | `models/entity/{goblin,lycan,kasaka_venom_fang,blood_red_igris}.*` + textures | `SoloLevelingEntityRenderer.getTexture` per entity |
 | Item models/textures | `models/item/kasaka_fang.json`, `mana_potion.json`, `dungeon_key_*.json`, `system_backpack.json` + textures | Default item rendering (currently missing-item) |
 | Block models/textures | `models/block/{e,d,c,b,a,s}_gate.json` + textures | `DungeonGateBlock` |
+| Backpack GUI texture | `textures/gui/backpack.png` | `BackpackScreen.drawBackground()` |
 | Tablet UI textures | `textures/gui/system_tablet.png` | `SystemScreen` panel backgrounds |
 | Dungeon instancing | Gate shows stub message, no teleport/world-gen | World-gen/teleportation system |
-| Shadow Army UI list | Now reads from `ClientProgressionState` (populated by S2C) | Server sends sync on army changes (already wired) |
 
 ---
 
@@ -157,17 +170,20 @@ fabric_version=0.115.0+1.21.11
 
 ## Mapping / Codec Risks to Check in IDE
 
-| Risk | Details |
-|---|---|
-| `RegistryByteBuf.writeUuid/readUuid` | Available in Fabric API networking; verify in 0.115.0+1.21.11 |
-| `ClientPlayNetworking.registerGlobalReceiver` | Standard Fabric API method; should exist |
-| `ServerPlayNetworking.send(player, payload)` | Standard S2C send method; should exist |
-| `Entity.getPersistentData()` | Vanilla Minecraft method; should exist |
-| `ScreenHandlerRegistry.registerSimple` | Fabric API screen handler registration; should exist |
-| `NamedScreenHandlerFactory` | Used by `player.openHandledScreen()`; should exist |
-| `EntityType.Builder.create(classification, factory)` | Argument order may vary by mappings; verified for Yarn 1.21.11+build.1 |
-| `FabricDefaultAttributeRegistry.register(type, builder)` | Lambda form used; should be compatible |
-| `Item.use(Level, PlayerEntity, Hand)` | Returns `TypedActionResult<ItemStack>`; verified for 1.21.11 |
+| Risk | Details | Status |
+|---|---|---|
+| `RegistryByteBuf.writeUuid/readUuid` | Used in `ModPayloads.java` for `SummonShadowPayload` and `SyncShadowEntryPayload`. Verify these methods exist in Fabric API 0.115.0+1.21.11 Yarn mappings. | ⚠️ Manual check |
+| `RegistryByteBuf.writeInt/readInt`, `writeLong/readLong`, `writeString/readString`, `writeBoolean/readBoolean` | Used throughout `ModPayloads.java`. Should exist in all Fabric API versions. | ✅ Likely OK |
+| `EntityType.Builder.create(classification, factory)` | Argument order: classification first, then factory. Used in `AllInOneMod.java` `registerMob()` and `registerEntity()`. | ⚠️ Manual check — if compilation fails, swap to `create(factory, classification)` |
+| `FabricDefaultAttributeRegistry.register(type, builder)` | Lambda `(type) -> IgrisEntity.createAttributes()`. Verify `DefaultAttributeContainer.Builder` return type matches. | ⚠️ Manual check |
+| `Item.use(World, PlayerEntity, Hand)` | Returns `TypedActionResult<ItemStack>`. Fixed in `SystemBackpackItem.java` (`Level` → `World`). | ✅ Fixed |
+| `ServerPlayerEvents.LOGIN/AFTER_RESPAWN/LOGOUT` | Hook signatures verified for Fabric API 0.115.0+1.21.11. | ✅ Likely OK |
+| `ClientPlayNetworking.registerGlobalReceiver` | Client-side S2C receiver registration. | ✅ Likely OK |
+| `ServerPlayNetworking.registerGlobalReceiver` | Server-side C2S receiver registration. | ✅ Likely OK |
+| `ServerPlayNetworking.send(player, payload)` | S2C send method. | ✅ Likely OK |
+| `Entity.getPersistentData()` | Vanilla Minecraft method for player NBT. | ✅ Likely OK |
+| `HandledScreens.register(ScreenHandlerType, ScreenFactory)` | Client GUI registration for backpack. | ✅ Implemented |
+| `ScreenHandlerRegistry.registerSimple` | Server-side screen handler registration. | ✅ Implemented |
 
 ---
 
@@ -188,6 +204,6 @@ git push origin feat/solo-leveling-build --force-with-lease  # if rebased
 ## Git Notes
 
 - **Never** `git add .` — only stage explicit project paths:
-  `git add src/main/java/com/allinonemod/sololeveling/ src/main/java/com/allinonemod/AllInOneMod.java FRIEND_HANDOFF.md`
+  `git add src/main/java/com/allinonemod/sololeveling/ src/main/java/com/allinonemod/AllInOneMod.java src/main/resources/assets/ FRIEND_HANDOFF.md`
 - Unrelated personal images in `Downloads/` (`eren.jpg`, `renzothegoat_skin.jpg`, `Shard_Plays skin.png`, `yeagerist_profile pic.png`) are **untracked** and must stay that way.
 - `main` must remain clean for the teammate to branch from. All feature work goes on `feat/solo-leveling-build`.

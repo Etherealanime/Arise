@@ -11,8 +11,11 @@ import net.minecraft.client.MinecraftClient;
  * consult {@link #canRenderParticles()} and {@link #getEntityRenderLimit()}
  * before spawning particles or drawing extra geometry.
  *
- * <p>Budget resets every frame. If the entity count exceeds the limit,
- * particle spawning is throttled but not fully disabled (soft cap).
+ * <p>The budget resets at the start of each render frame via {@link
+ * #beginFrame()}. If the entity count exceeds the soft cap, full rendering is
+ * throttled but not fully disabled. If the particle budget is exhausted,
+ * {@link #spendParticles(int)} returns false and callers should skip particle
+ * spawning for the remainder of the frame.
  */
 public final class ClientRenderBudget {
     private ClientRenderBudget() {
@@ -20,13 +23,22 @@ public final class ClientRenderBudget {
 
     private static int entityCount = 0;
     private static int particleBudget = 0;
+    private static long lastFrameReset = -1L;
     private static final int MAX_PARTICLES_PER_FRAME = 200;
     private static final int MAX_ENTITIES_TO_RENDER_FULL = 32;
 
-    /** Call at the start of each render frame to reset the budget. */
+    /** Call at the start of each render frame to reset the budget.
+     *  Uses MinecraftClient's frame counter so the budget resets once per
+     *  frame regardless of how many client ticks occur between renders.
+     */
     public static void beginFrame() {
-        entityCount = 0;
-        particleBudget = MAX_PARTICLES_PER_FRAME;
+        MinecraftClient client = MinecraftClient.getInstance();
+        long frame = client != null ? client.getFrameCounter() : System.currentTimeMillis();
+        if (frame != lastFrameReset) {
+            entityCount = 0;
+            particleBudget = MAX_PARTICLES_PER_FRAME;
+            lastFrameReset = frame;
+        }
     }
 
     /** Register an entity being rendered this frame. */
@@ -36,6 +48,9 @@ public final class ClientRenderBudget {
 
     /** Attempt to spend particles. Returns false if the frame budget is exhausted. */
     public static boolean spendParticles(int count) {
+        if (count <= 0) {
+            return true;
+        }
         if (particleBudget >= count) {
             particleBudget -= count;
             return true;
@@ -56,11 +71,5 @@ public final class ClientRenderBudget {
     /** Whether any particle budget remains. */
     public static boolean hasParticleBudget() {
         return particleBudget > 0;
-    }
-
-    /** Convenience: called by MinecraftClient at the start of each render frame. */
-    public static void hookIntoClient(MinecraftClient client) {
-        // Budget is managed manually by renderers calling beginFrame()/spendParticles().
-        // This hook is reserved for future integration with the client render loop.
     }
 }

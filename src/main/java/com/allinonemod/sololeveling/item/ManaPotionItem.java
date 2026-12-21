@@ -1,5 +1,6 @@
 package com.allinonemod.sololeveling.item;
 
+import com.allinonemod.sololeveling.network.PacketHandlers;
 import com.allinonemod.sololeveling.progression.PlayerProgression;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -29,6 +30,8 @@ public class ManaPotionItem extends Item {
                             + " / " + PlayerProgression.getManaMax(player)));
             player.getServerWorld().playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.ENTITY_PLAYER_BURP, SoundCategory.PLAYERS, 0.5f, 1.0f);
+            // Sync updated mana to client
+            PacketHandlers.sendPlayerStateSync(player);
         }
         return super.finishUsing(stack, world, user);
     }

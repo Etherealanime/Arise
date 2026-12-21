@@ -13,6 +13,7 @@ import com.allinonemod.sololeveling.entity.KasakaVenomFangEntity;
 import com.allinonemod.sololeveling.entity.LycanEntity;
 import com.allinonemod.sololeveling.entity.RankedMobEntity;
 import com.allinonemod.sololeveling.entity.ShadowCorpseEntity;
+import com.allinonemod.sololeveling.item.BackpackScreenHandler;
 import com.allinonemod.sololeveling.item.DungeonKeyItem;
 import com.allinonemod.sololeveling.item.ManaPotionItem;
 import com.allinonemod.sololeveling.item.SystemBackpackItem;
@@ -166,12 +167,20 @@ public class AllInOneMod implements ModInitializer {
         // ---- Persistence: load/save player progression & shadow army ----
         PlayerDataEvents.register();
 
-        // ---- Networking: register C2S payload types (both sides) ----
+        // ---- Networking: register C2S payload codecs (both sides) ----
         ModPayloads.registerC2s(net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playC2S());
+
+        // ---- Networking: register S2C payload codecs (both sides) ----
+        ModPayloads.registerS2s(net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C());
 
         // ---- Server-only: register C2S payload receivers ----
         if (FabricLoader.getInstance().getEnvironmentType().isServer()) {
             PacketHandlers.registerServer();
+        }
+
+        // ---- Client-only: register S2C payload receivers ----
+        if (FabricLoader.getInstance().getEnvironmentType().isClient()) {
+            com.allinonemod.sololeveling.network.client.ClientSyncHandler.registerClient();
         }
 
         // Solo Leveling items
@@ -218,6 +227,9 @@ public class AllInOneMod implements ModInitializer {
         DUNGEON_KEY_S = registerItem("dungeon_key_s", new DungeonKeyItem(new Item.Settings(), DungeonGateBlock.Rank.S));
         MANA_POTION = registerItem("mana_potion", new ManaPotionItem(new Item.Settings()));
         SYSTEM_BACKPACK = registerItem("system_backpack", new SystemBackpackItem(new Item.Settings()));
+
+        // Register backpack screen handler
+        BackpackScreenHandler.register();
 
         // Modern Minecraft (Jetpacks, NV Caps, Iron Man, Boat Paddle)
         COPPER_JETPACK = register("copper_jetpack", new Item.Settings().maxCount(1).equippable(EquipmentSlot.CHEST), false);

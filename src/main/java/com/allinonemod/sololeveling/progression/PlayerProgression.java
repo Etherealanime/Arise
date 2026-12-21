@@ -45,28 +45,57 @@ public class PlayerProgression {
         return LEVEL.computeIfAbsent(player.getUuid(), k -> 1);
     }
 
+    public static int getLevel(UUID uuid) {
+        return LEVEL.getOrDefault(uuid, 1);
+    }
+
     public static long getXp(ServerPlayerEntity player) {
         return XP.getOrDefault(player.getUuid(), 0L);
+    }
+
+    public static long getXp(UUID uuid) {
+        return XP.getOrDefault(uuid, 0L);
     }
 
     public static int getUnspent(ServerPlayerEntity player) {
         return UNSPENT.getOrDefault(player.getUuid(), 0);
     }
 
+    public static int getUnspent(UUID uuid) {
+        return UNSPENT.getOrDefault(uuid, 0);
+    }
+
     public static int getStat(ServerPlayerEntity player, int index) {
         return STATS.computeIfAbsent(player.getUuid(), k -> new int[5])[index];
+    }
+
+    public static int getStat(UUID uuid, int index) {
+        int[] stats = STATS.getOrDefault(uuid, new int[5]);
+        return stats[index];
     }
 
     public static int getFatigue(ServerPlayerEntity player) {
         return FATIGUE.getOrDefault(player.getUuid(), 0);
     }
 
+    public static int getFatigue(UUID uuid) {
+        return FATIGUE.getOrDefault(uuid, 0);
+    }
+
     public static int getMana(ServerPlayerEntity player) {
         return MANA.getOrDefault(player.getUuid(), getManaMax(player));
     }
 
+    public static int getMana(UUID uuid) {
+        return MANA.getOrDefault(uuid, getManaMax(uuid));
+    }
+
     public static int getManaMax(ServerPlayerEntity player) {
         return MANA_MAX.getOrDefault(player.getUuid(), BASE_MANA_MAX);
+    }
+
+    public static int getManaMax(UUID uuid) {
+        return MANA_MAX.getOrDefault(uuid, BASE_MANA_MAX);
     }
 
     public static void setMana(ServerPlayerEntity player, int mana) {

@@ -14,19 +14,31 @@ import net.minecraft.world.World;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 /**
  * Dungeon Gate block (E–S Rank). Right-clicking a gate attempts to teleport the
  * player into an instanced dungeon room.
  *
  * <p>Full instanced dungeon generation (structure templates, wave rooms, boss
- * room, exit lock until cleared) is stubbed here and should be wired to a
- * world-generation / teleportation system by a teammate. The block enforces
- * that the player holds a {@link DungeonKeyItem} matching the gate's rank and
- * provides clear chat/HUD feedback.
+ * room, exit lock until cleared) is stubbed here. The block tracks per-player
+ * dungeon state (entered rank, boss-cleared flag) and provides clear
+ * chat/HUD feedback. A matching {@link DungeonKeyItem} is consumed on entry.
  */
 public class DungeonGateBlock extends Block {
     private static final Logger LOGGER = LoggerFactory.getLogger("allinonemod");
     private final Rank rank;
+
+    /** Per-player dungeon state: UUID -> {rank, bossCleared}. */
+    private static final Map<UUID, DungeonState> DUNGEON_STATE = new ConcurrentHashMap<>();
+
+    public record DungeonState(Rank rank, boolean bossCleared) {
+        public DungeonState(Rank rank) {
+            this(rank, false);
+        }
+    }
 
     public enum Rank { E, D, C, B, A, S }
 
@@ -39,23 +51,60 @@ public class DungeonGateBlock extends Block {
         return rank;
     }
 
+    /** Returns the player's current dungeon state, or null if not in a dungeon. */
+    public static DungeonState getDungeonState(PlayerEntity player) {
+        return DUNGEON_STATE.get(player.getUuid());
+    }
+
+    /** Marks the player as having cleared the boss in their current dungeon. */
+    public static void markBossCleared(PlayerEntity player) {
+        DungeonState state = DUNGEON_STATE.get(player.getUuid());
+        if (state != null && !state.bossCleared()) {
+            DUNGEON_STATE.put(player.getUuid(), new DungeonState(state.rank(), true));
+            player.sendMessage(Text.literal("§a[DUNGEON] Boss cleared! Exit unlocked."));
+        }
+    }
+
+    /** Removes the player's dungeon state (exit). */
+    public static void exitDungeon(PlayerEntity player) {
+        DUNGEON_STATE.remove(player.getUuid());
+        player.sendMessage(Text.literal("§b[DUNGEON] Exited dungeon."));
+    }
+
     @Override
     protected ActionResult useOnBlock(BlockState state, World world, BlockPos pos,
                                       PlayerEntity player, Hand hand, BlockHitResult hit) {
         ItemStack stack = player.getStackInHand(hand);
 
         if (world.isClient) {
-            // Client-side: just show hint if holding a key
             if (stack.getItem() instanceof DungeonKeyItem key) {
                 if (key.getKeyRank() == rank) {
                     player.sendMessage(Text.literal("§a[SYSTEM] Right-click to enter " + rank + " Gate."));
                 } else {
                     player.sendMessage(Text.literal("§7[SYSTEM] Wrong-rank key for this " + rank + " Gate."));
                 }
+            } else if (DUNGEON_STATE.containsKey(player.getUuid())) {
+                player.sendMessage(Text.literal("§a[SYSTEM] Right-click to exit dungeon."));
+            } else {
+                player.sendMessage(Text.literal("§7[SYSTEM] A " + rank + " Gate — requires a matching Dungeon Key."));
             }
             return ActionResult.SUCCESS;
         }
 
+        DungeonState current = DUNGEON_STATE.get(player.getUuid());
+
+        // Already in a dungeon — right-click to exit
+        if (current != null) {
+            if (current.bossCleared()) {
+                exitDungeon(player);
+                return ActionResult.SUCCESS;
+            } else {
+                player.sendMessage(Text.literal("§c[DUNGEON] Boss not yet cleared. Defeat the boss to unlock the exit."));
+                return ActionResult.FAIL;
+            }
+        }
+
+        // Not in a dungeon — attempt entry
         if (!(stack.getItem() instanceof DungeonKeyItem key)) {
             player.sendMessage(Text.literal("§7[SYSTEM] A " + rank + " Gate — requires a matching Dungeon Key."));
             return ActionResult.PASS;
@@ -66,12 +115,12 @@ public class DungeonGateBlock extends Block {
             return ActionResult.FAIL;
         }
 
-        // Consume the key and "enter" the dungeon (stub: teleport is not yet implemented).
+        // Consume the key and enter (stub: no actual teleport/instancing yet)
         stack.decrement(1);
+        DUNGEON_STATE.put(player.getUuid(), new DungeonState(rank));
         player.sendMessage(Text.literal("§b[SYSTEM] Entering " + rank + "-Rank Dungeon Gate (stub)."));
         player.sendMessage(Text.literal("§7[SYSTEM] Instanced dungeon generation is not yet implemented."));
-        player.sendMessage(Text.literal("§7[SYSTEM] Use a Hearthstone or /spawn to exit (stub)."));
-
+        player.sendMessage(Text.literal("§7[SYSTEM] Defeat the boss to unlock the exit, then right-click the gate again to leave."));
         return ActionResult.SUCCESS;
     }
 }

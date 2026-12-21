@@ -1,0 +1,12 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "allinonemod:item/kasaka_fang"
+  },
+  "overrides": [
+    {
+      "predicate": { "custom_model_data": 1 },
+      "model": "allinonemod:item/kasaka_fang"
+    }
+  ]
+}

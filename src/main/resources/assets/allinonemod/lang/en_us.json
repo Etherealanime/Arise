@@ -34,12 +34,6 @@
   "screen.allinonemod.system_tablet": "[SYSTEM] Hunter Tablet",
   "screen.allinonemod.backpack": "System Backpack",
 
-  "tooltip.allinonemod.dungeon_key": "$s-Rank Dungeon Key",
-  "tooltip.allinonemod.system_backpack": "Persistent dimensional storage (27 slots)",
-
-  "chat.allinonemod.system.prefix": "[SYSTEM]",
-  "chat.allinonemod.dungeon.prefix": "[DUNGEON]",
-
   "status.allinonemod.level": "Level",
   "status.allinonemod.xp": "XP",
   "status.allinonemod.mana": "Mana",
@@ -50,8 +44,22 @@
   "status.allinonemod.vit": "VIT",
   "status.allinonemod.int": "INT",
   "status.allinonemod.per": "PER",
+  "status.allinonemod.shadows": "Shadow Army (Unlimited)",
 
   "quest.allinonemod.daily.title": "Daily Quest",
   "quest.allinonemod.shadows.title": "Shadow Army",
-  "quest.allinonemod.shadows.none": "No shadows extracted yet."
+  "quest.allinonemod.shadows.none": "No shadows extracted yet.",
+
+  "dungeon.allinonemod.enter": "Entered %s-rank dungeon. Wave %d.",
+  "dungeon.allinonemod.exit": "Exited dungeon.",
+  "dungeon.allinonemod.boss_cleared": "Boss cleared! Exit unlocked.",
+  "dungeon.allinonemod.boss_not_cleared": "Boss not yet cleared. Defeat the boss to unlock the exit.",
+  "dungeon.allinonemod.wave": "Wave %d spawned.",
+  "dungeon.allinonemod.boss_spawned": "Boss spawned!",
+
+  "chat.allinonemod.system.prefix": "[SYSTEM]",
+  "chat.allinonemod.dungeon.prefix": "[DUNGEON]",
+
+  "tooltip.allinonemod.dungeon_key": "$s-Rank Dungeon Key",
+  "tooltip.allinonemod.system_backpack": "Persistent dimensional storage (27 slots)"
 }

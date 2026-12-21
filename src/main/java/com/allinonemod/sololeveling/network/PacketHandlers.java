@@ -13,6 +13,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -23,6 +24,10 @@ import java.util.UUID;
  * <p>All handlers run on the logical server thread. World mutations are
  * performed directly inside the receiver (Fabric networking receivers are
  * already executed on the server thread).
+ *
+ * <p>Shadow summoning is unlimited (no cap). Spawned shadow entities are
+ * tracked per player so dismiss/despawn and cleanup-on-death operate
+ * server-side.
  */
 public final class PacketHandlers {
     private PacketHandlers() {
@@ -34,7 +39,6 @@ public final class PacketHandlers {
      */
     public static void registerServer() {
         // OpenTabletPayload — server acknowledges the client's request to open the tablet.
-        // The client opens the screen locally; server only validates the player exists.
         ServerPlayNetworking.registerGlobalReceiver(ModPayloads.OpenTabletPayload.ID,
                 (payload, context) -> {
                     ServerPlayerEntity player = context.player();
@@ -54,11 +58,11 @@ public final class PacketHandlers {
                         if (ok) {
                             player.sendMessage(Text.literal("§b[SYSTEM] Shadow summoned!"));
                         } else {
-                            player.sendMessage(Text.literal("§c[SYSTEM] Shadow army full or shadow not found."));
+                            player.sendMessage(Text.literal("§c[SYSTEM] Shadow not found in army."));
                         }
                     }
-                    // Sync updated shadow army to client
-                    sendShadowArmySync(player);
+                    // Sync updated shadow army to client (pageable).
+                    sendShadowArmyPageSync(player);
                 });
 
         // ExtractShadowPayload — attempt Shadow Extraction on a nearby ShadowCorpseEntity.
@@ -126,16 +130,47 @@ public final class PacketHandlers {
                         str, agi, vit, int_, per, unspent));
     }
 
-    /** Send a clear + full shadow army resync to the client. */
-    public static void sendShadowArmySync(ServerPlayerEntity player) {
-        ServerPlayNetworking.send(player, new ModPayloads.SyncShadowArmyClearPayload());
+    /**
+     * Send the shadow army as pageable pages (default 16 entries per page).
+     * Massive armies won't saturate a single packet.
+     */
+    public static void sendShadowArmyPageSync(ServerPlayerEntity player) {
+        sendShadowArmyPageSync(player, 16);
+    }
+
+    public static void sendShadowArmyPageSync(ServerPlayerEntity player, int pageSize) {
         List<ShadowEntry> army = ShadowArmy.getArmy(player);
-        for (ShadowEntry entry : army) {
-            ServerPlayNetworking.send(player, new ModPayloads.SyncShadowEntryPayload(
-                    entry.uuid(), entry.entityType(), entry.rank().name(),
-                    entry.level(), entry.xp(), entry.maxHealth(), entry.attackDamage(), entry.summoned()
+        int total = army.size();
+        int totalPages = Math.max(1, (int) Math.ceil((double) total / pageSize));
+
+        ServerPlayNetworking.send(player, new ModPayloads.SyncShadowArmyClearPayload());
+
+        for (int page = 0; page < totalPages; page++) {
+            int from = page * pageSize;
+            int to = Math.min(from + pageSize, total);
+            List<ModPayloads.SyncShadowArmyPagePayload.ShadowEntryPayload> pageEntries = new ArrayList<>();
+            for (int i = from; i < to; i++) {
+                ShadowEntry e = army.get(i);
+                pageEntries.add(new ModPayloads.SyncShadowArmyPagePayload.ShadowEntryPayload(
+                        e.uuid(), e.entityType(), e.rank().name(),
+                        e.level(), e.xp(), e.maxHealth(), e.attackDamage(), e.summoned()
+                ));
+            }
+            ServerPlayNetworking.send(player, new ModPayloads.SyncShadowArmyPagePayload(
+                    page, totalPages, page == totalPages - 1, pageEntries
             ));
         }
+    }
+
+    /** Legacy full-army sync (single packet). Kept for callers that prefer it. */
+    @Deprecated
+    public static void sendShadowArmySync(ServerPlayerEntity player) {
+        sendShadowArmyPageSync(player, 64);
+    }
+
+    /** Despawn all shadows and clear army state for a player (death/disconnect). */
+    public static void cleanupShadows(ServerPlayerEntity player) {
+        ShadowArmy.despawnAll(player);
     }
 
     private static void handleExtraction(ServerPlayerEntity player, ShadowCorpseEntity corpse) {
@@ -151,16 +186,14 @@ public final class PacketHandlers {
         double chance = Math.min(0.90, Math.max(0.05, baseChance));
 
         if (world.random.nextDouble() < chance) {
-            // Success: extract the shadow
             ShadowEntry entry = ShadowEntry.newShadow(corpse.getSourceType(), corpse.getRank());
             ShadowArmy.addShadow(player, entry);
             player.sendMessage(Text.literal(
                     "§b[SYSTEM] §aShadow Extraction succeeded! §e" + corpse.getRank() + " §7shadow added to your army."));
             world.spawnParticles(ParticleTypes.PORTAL,
                     corpse.getX(), corpse.getY(), corpse.getZ(), 20, 0.6, 1.0, 0.6, 0.1);
-            corpse.discard(); // remove the corpse after successful extraction
-            // Sync updated shadow army to client
-            sendShadowArmySync(player);
+            corpse.discard();
+            sendShadowArmyPageSync(player);
         } else {
             int left = corpse.getAttemptsLeft();
             player.sendMessage(Text.literal(

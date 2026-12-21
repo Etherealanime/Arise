@@ -1,5 +1,6 @@
 package com.allinonemod.sololeveling.event;
 
+import com.allinonemod.sololeveling.dungeon.DungeonManager;
 import com.allinonemod.sololeveling.network.PacketHandlers;
 import com.allinonemod.sololeveling.progression.PlayerProgression;
 import com.allinonemod.sololeveling.shadow.PlayerShadowData;
@@ -19,6 +20,9 @@ import net.minecraft.server.network.ServerPlayerEntity;
  * <p>On login/respawn, the full progression state and shadow army are synced
  * to the client via S2C payloads so {@link
  * com.allinonemod.sololeveling.client.screen.SystemScreen} displays live values.
+ *
+ * <p>On logout/respawn, all summoned shadows are despawned and dungeon state
+ * is cleaned up to prevent entity or chunk-ticket leaks.
  */
 public class PlayerDataEvents {
     public static void register() {
@@ -30,17 +34,21 @@ public class PlayerDataEvents {
             PlayerProgression.resetFatigue(player);
             // Sync full state to client after load
             PacketHandlers.sendPlayerStateSync(player);
-            PacketHandlers.sendShadowArmySync(player);
+            PacketHandlers.sendShadowArmyPageSync(player);
         });
 
         // ---- Copy data on respawn (new player entity replaces old) ----
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer) -> {
+            // Cleanup old player's shadows and dungeon state
+            PacketHandlers.cleanupShadows(oldPlayer);
+            DungeonManager.cleanup(oldPlayer);
+
             NbtCompound tag = oldPlayer.getPersistentData();
             PlayerProgression.load(newPlayer, tag);
             PlayerShadowData.load(newPlayer, tag);
             // Sync full state to client after respawn
             PacketHandlers.sendPlayerStateSync(newPlayer);
-            PacketHandlers.sendShadowArmySync(newPlayer);
+            PacketHandlers.sendShadowArmyPageSync(newPlayer);
         });
 
         // ---- Save on logout ----
@@ -48,6 +56,9 @@ public class PlayerDataEvents {
             NbtCompound tag = player.getPersistentData();
             PlayerProgression.save(player, tag);
             PlayerShadowData.save(player, tag);
+            // Cleanup shadows and dungeon state on disconnect
+            PacketHandlers.cleanupShadows(player);
+            DungeonManager.cleanup(player);
         });
     }
 }

@@ -19,13 +19,16 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Dungeon Gate block (E–S Rank). Right-clicking a gate attempts to teleport the
- * player into an instanced dungeon room.
+ * Dungeon Gate block (E–S Rank). Right-clicking a gate attempts to enter an
+ * instanced dungeon room managed by {@link DungeonManager}.
  *
- * <p>Full instanced dungeon generation (structure templates, wave rooms, boss
- * room, exit lock until cleared) is stubbed here. The block tracks per-player
- * dungeon state (entered rank, boss-cleared flag) and provides clear
- * chat/HUD feedback. A matching {@link DungeonKeyItem} is consumed on entry.
+ * <p>Lifecycle enforced server-side:
+ * <ul>
+ *   <li>Key consumption on unlock (matching rank key required)</li>
+ *   <li>Wave/spawn spawning via DungeonManager</li>
+ *   <li>Boss-clear unlocks exit</li>
+ *   <li>Exit teleport + cleanup on death/disconnect/completion</li>
+ * </ul>
  */
 public class DungeonGateBlock extends Block {
     private static final Logger LOGGER = LoggerFactory.getLogger("allinonemod");
@@ -93,10 +96,11 @@ public class DungeonGateBlock extends Block {
 
         DungeonState current = DUNGEON_STATE.get(player.getUuid());
 
-        // Already in a dungeon — right-click to exit
+        // Already in a dungeon — right-click to exit (only if boss cleared)
         if (current != null) {
             if (current.bossCleared()) {
                 exitDungeon(player);
+                com.allinonemod.sololeveling.dungeon.DungeonManager.exit((net.minecraft.server.network.ServerPlayerEntity) player);
                 return ActionResult.SUCCESS;
             } else {
                 player.sendMessage(Text.literal("§c[DUNGEON] Boss not yet cleared. Defeat the boss to unlock the exit."));
@@ -115,12 +119,20 @@ public class DungeonGateBlock extends Block {
             return ActionResult.FAIL;
         }
 
-        // Consume the key and enter (stub: no actual teleport/instancing yet)
+        // Consume the key and enter via DungeonManager (full lifecycle).
         stack.decrement(1);
         DUNGEON_STATE.put(player.getUuid(), new DungeonState(rank));
-        player.sendMessage(Text.literal("§b[SYSTEM] Entering " + rank + "-Rank Dungeon Gate (stub)."));
-        player.sendMessage(Text.literal("§7[SYSTEM] Instanced dungeon generation is not yet implemented."));
-        player.sendMessage(Text.literal("§7[SYSTEM] Defeat the boss to unlock the exit, then right-click the gate again to leave."));
+        boolean entered = com.allinonemod.sololeveling.dungeon.DungeonManager.enter(
+                (net.minecraft.server.network.ServerPlayerEntity) player, rank);
+        if (!entered) {
+            // Rollback state if entry failed
+            DUNGEON_STATE.remove(player.getUuid());
+            stack.increment(1);
+            player.sendMessage(Text.literal("§c[DUNGEON] Failed to enter dungeon."));
+            return ActionResult.FAIL;
+        }
+        player.sendMessage(Text.literal("§b[SYSTEM] Entering " + rank + "-Rank Dungeon Gate."));
+        player.sendMessage(Text.literal("§7[DUNGEON] Defeat the boss to unlock the exit, then right-click the gate again to leave."));
         return ActionResult.SUCCESS;
     }
 }

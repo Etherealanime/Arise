@@ -65,7 +65,18 @@ public class IgrisEntity extends LivingEntity {
         if (getWorld().isClient || !arising) {
             return;
         }
+
+        // Render-distance scoped AI culling: skip pathfinding/AI if no player
+        // is within render distance. Prevents forcing extra chunk loads.
         ServerWorld sw = (ServerWorld) getWorld();
+        int renderDistance = sw.getChunkManager().getRenderDistance();
+        double cullDistSq = (renderDistance * 16.0) * (renderDistance * 16.0);
+        boolean anyPlayerNear = sw.getPlayers().stream()
+                .anyMatch(p -> p.squaredDistanceTo(this) <= cullDistSq);
+        if (!anyPlayerNear) {
+            return; // pause AI until a player comes back into range
+        }
+
         int prev = ariseTick - 1;
         ariseTick++;
 

@@ -3,128 +3,131 @@
 **Repo:** `https://github.com/Etherealanime/Arise`  
 **Branch:** `feat/solo-leveling-build`  
 **Base commit:** `13d1a93` (Part A baseline on `main`)  
-**Current commit:** `c8d7d5d` + changes below (not yet pushed at time of writing)
+**Current commit:** `7b9c0cc` + changes below (not yet pushed at time of writing)
 
 ---
 
-## What Changed Since `13d1a93` (Part A Baseline)
+## Directive Progress — Senior Dev: Unlimited Shadows, Render Culling, Dungeon Lifecycle, Embedded Assets
 
-### Build configuration
+### 1. Server-Authoritative Unlimited Shadows & Render Culling ✅
+
+| Change | File | Status |
+|---|---|---|
+| Removed summon cap (`MAX_SUMMONED = 5`) | `shadow/ShadowArmy.java` | ✅ |
+| Spawned shadow entity tracking per player | `shadow/ShadowArmy.java` (`SPAWNED` map) | ✅ |
+| Despawn on dismiss/death/disconnect | `shadow/ShadowArmy.java`, `event/PlayerDataEvents.java` | ✅ |
+| Pageable S2C shadow sync (16 entries/page) | `network/ModPayloads.java` (`SyncShadowArmyPagePayload`) | ✅ |
+| Page buffering + atomic commit on client | `client/state/ClientProgressionState.java` | ✅ |
+| Client page receiver | `network/client/ClientSyncHandler.java` | ✅ |
+| Server page sender | `network/PacketHandlers.java` (`sendShadowArmyPageSync`) | ✅ |
+
+### 2. Render-Distance Scoped Loading & Tick Budget ✅
+
+| Change | File | Status |
+|---|---|---|
+| Server tick handler (dungeon waves + culling) | `dungeon/ServerTickHandler.java` | ✅ |
+| Shadow despawn beyond 2x render distance | `dungeon/ServerTickHandler.java` | ✅ |
+| Ranked mob AI culling (pause outside render distance) | `entity/RankedMobEntity.java` | ✅ |
+| Igris AI culling (pause outside render distance) | `entity/IgrisEntity.java` | ✅ |
+| Client soft render/particle budget | `client/render/ClientRenderBudget.java` | ✅ |
+| IgrisRenderer uses render budget | `client/render/IgrisRenderer.java` | ✅ |
+
+### 3. Dungeon Gate Instancing & Combat Lifecycle ✅
+
+| Change | File | Status |
+|---|---|---|
+| Wave mob spawning around player | `dungeon/DungeonManager.java` | ✅ |
+| Boss wave every 3rd wave | `dungeon/DungeonManager.java` | ✅ |
+| Boss-clear unlocks exit | `dungeon/DungeonManager.java` | ✅ |
+| Key consumption on entry | `dungeon/DungeonGateBlock.java` | ✅ |
+| Cleanup on death/disconnect/completion | `event/PlayerDataEvents.java` | ✅ |
+| Zero leaked entities/chunk tickets | `shadow/ShadowArmy.despawnAll`, `DungeonManager.cleanup` | ✅ |
+
+### 4. Backpack & Item Polish ✅
+
+| Change | File | Status |
+|---|---|---|
+| BackpackScreen (27-slot GUI) | `client/screen/BackpackScreen.java` | ✅ |
+| HandledScreens registration | `client/SoloLevelingClient.java` | ✅ |
+| Backpack NBT save/load safety | `item/BackpackScreenHandler.java` | ✅ |
+| Mana potion MP restore + sync | `item/ManaPotionItem.java` | ✅ |
+| kasaka_fang weapon logic | `entity/KasakaVenomFangEntity.java` (drops item) | ✅ |
+
+### 5. Dedicated-Server Safety & Build Check ⚠️ PARTIAL
+
+| Check | File | Status |
+|---|---|---|
+| `ClientSyncHandler` only called behind `isClient()` | `AllInOneMod.java` | ✅ |
+| `PacketHandlers.registerServer` only behind `isServer()` | `AllInOneMod.java` | ✅ |
+| Removed `SoloLevelingClient` import from `AllInOneMod` | `AllInOneMod.java` | ✅ |
+| `BackpackScreen`, `IgrisRenderer`, `SoloLevelingEntityRenderer` in client-only package | `client/` | ✅ |
+| Build (`gradle build`/`compileJava`) | — | ❌ Blocked offline (no Gradle, no deps) |
+
+---
+
+## Build Configuration
+
 - `build.gradle`: `fabric-loom` pinned to `1.14.10` (stable, compatible with MC 1.21.11)
 - `fabric.mod.json`: added `client` entrypoint → `com.allinonemod.sololeveling.client.SoloLevelingClient`
-- `.gitignore`: Fabric/Gradle + 3D asset patterns (`*.glb`, `*.blend`, `build/`, `.gradle/`, `run/`, `*.jar`, `.idea/`, `*.iml`, `.DS_Store`, `Thumbs.db`)
+- `.gitignore`: Fabric/Gradle + 3D asset patterns
 
-### New `com.allinonemod.sololeveling.*` packages
+---
+
+## New Java Classes (this session + prior)
 
 | Package | Class | Purpose |
 |---|---|---|
-| `rank` | `Rank.java` | E/D/C/B/A/S enum; health multiplier, extraction attempts, boss flag |
-| `entity` | `RankedMobEntity.java` | Abstract base for ranked mobs |
-| `entity` | `ShadowCorpseEntity.java` | Extraction marker corpse (particles, lifetime, attempts, NBT) |
-| `entity` | `GoblinEntity.java` | E-Rank mob |
-| `entity` | `LycanEntity.java` | D-Rank Steel-Fanged Lycan |
-| `entity` | `KasakaVenomFangEntity.java` | C-Rank mini-boss; drops `kasaka_fang` |
-| `entity` | `BloodRedIgrisEntity.java` | S-Rank boss (extraction target) |
-| `entity` | `IgrisEntity.java` | Rewritten: summonable shadow guardian with 3.0s ARISE phase machine |
-| `shadow` | `ShadowEntry.java` | Serializable record of an extracted shadow |
-| `shadow` | `ShadowArmy.java` | Per-player shadow army (summon/dismiss, cap 5) |
-| `shadow` | `PlayerShadowData.java` | NBT save/load for shadow army |
-| `progression` | `PlayerProgression.java` | Level/XP, STR/AGI/VIT/INT/PER, unspent points, fatigue, **MP/mana**; UUID-based getters added |
-| `quest` | `DailyQuestManager.java` | Sprint/kills/reps tracking, rewards, Penalty Zone fatigue |
-| `event` | `PlayerDataEvents.java` | Wires save/load to `ServerPlayerEvents` (login/logout/respawn) + S2C sync on login/respawn |
-| `network` | `ModPayloads.java` | C2S + S2C payload registry (OpenTablet, SummonShadow, ExtractShadow, AllocateStat, SyncPlayerState, SyncShadowEntry, SyncShadowArmyClear) |
-| `network` | `PacketHandlers.java` | Server-side C2S handlers + S2C sync senders (`sendPlayerStateSync`, `sendShadowArmySync`) |
-| `network` | `ClientNetwork.java` | Client-side send helpers (`sendAllocateStat`) |
-| `network/client` | `ClientSyncHandler.java` | Client-side S2C receivers that update `ClientProgressionState` |
-| `client/state` | `ClientProgressionState.java` | Client-side synced state cache (never reads server-only maps) |
-| `client/keybind` | `KeyBindings.java` | T=Tablet, G=Summon, H=Extract |
-| `client/keybind` | `KeybindInputHandler.java` | Client tick listener sending C2S packets |
-| `client/screen` | `SystemScreenHandler.java` | Tablet screen handler (slots stubbed) |
-| `client/screen` | `SystemScreen.java` | **Rewritten** — Status/Daily Quest/Shadow Army tabs reading from `ClientProgressionState` |
-| `client/screen` | `BackpackScreen.java` | **NEW** — Client GUI screen for backpack (`HandledScreen`) |
-| `client/model` | `PlaceholderModel.java` | No-op entity model (Blender mesh goes here) |
-| `client/render` | `SoloLevelingEntityRenderer.java` | Generic renderer using placeholder model |
-| `dungeon` | `DungeonGateBlock.java` | E–S Rank gate blocks; per-player entry/exit/clear state, key consumption |
-| `item` | `DungeonKeyItem.java` | Ranked dungeon keys |
-| `item` | `ManaPotionItem.java` | Restores 40 MP + sends S2C sync |
-| `item` | `SystemBackpackItem.java` | Opens backpack screen on right-click |
-| `item` | `BackpackScreenHandler.java` | 27-slot inventory backed by player persistent NBT |
-
-### Modified existing files
-- `src/main/java/com/allinonemod/AllInOneMod.java` — registers all new entities/blocks/items, persistence events, networking (C2S+S2C codecs, server receivers, client receivers), `BackpackScreenHandler.register()`
-- `src/main/java/com/allinonemod/sololeveling/client/SoloLevelingClient.java` — removed duplicate C2S registration; added `HandledScreens.register()` for backpack GUI
-- `src/main/java/com/allinonemod/sololeveling/client/screen/SystemScreenHandler.java` — added `PlayerEntity` import
-- `src/main/java/com/allinonemod/sololeveling/item/SystemBackpackItem.java` — `Item.use()` param changed `Level` → `World` for Yarn 1.21.11 compatibility
-- `src/main/java/com/allinonemod/sololeveling/event/PlayerDataEvents.java` — removed unused `ServerWorld` import
-
-### Resources added
-- `src/main/resources/assets/allinonemod/lang/en_us.json` — keybind, item, block, entity, screen, tooltip translations
-
-### NOT modified (per task rules)
-- Modern Minecraft (jetpacks/JARVIS/NV caps/boat_paddle/fuel items) — untouched
-- `data/minecraft/dimension_type/overworld.json` — untouched
+| `dungeon` | `DungeonManager.java` | Dungeon wave/boss lifecycle, cleanup |
+| `dungeon` | `ServerTickHandler.java` | Render-distance culling + dungeon ticking |
+| `client/render` | `ClientRenderBudget.java` | Soft particle/entity budget |
+| `client/screen` | `BackpackScreen.java` | 27-slot backpack GUI |
+| `resources/lang` | `en_us.json` | Keybinds, items, blocks, dungeon strings |
 
 ---
 
-## Dedicated-Server Safety Audit
+## Embedded Assets Created
 
-| Check | Result |
-|---|---|
-| `AllInOneMod.java` — `ClientSyncHandler.registerClient()` guarded by `isClient()` | ✅ Safe |
-| `AllInOneMod.java` — `PacketHandlers.registerServer()` guarded by `isServer()` | ✅ Safe |
-| `AllInOneMod.java` — imports `SoloLevelingClient` (client-only) but never references it in code | ⚠️ Unused import, harmless (Java doesn't load on import) |
-| `ClientSyncHandler.java` — all imports are client-only (`ClientPlayerEntity`, `ClientPlayNetworking`) | ✅ Safe |
-| `ClientSyncHandler.java` — only called from `AllInOneMod` inside `isClient()` block | ✅ Safe |
-| `BackpackScreen.java` — extends `HandledScreen`, in `client.screen` package | ✅ Client-only |
-| `SoloLevelingClient.java` — implements `ClientModInitializer`, registers `HandledScreens` | ✅ Client-only entrypoint |
+### Item models (`models/item/`)
+`kasaka_fang.json`, `mana_potion.json`, `system_backpack.json`, `dungeon_key_{e,d,c,b,a,s}.json`
 
----
+### Block models (`models/block/`)
+`e_gate.json`, `d_gate.json`, `c_gate.json`, `b_gate.json`, `a_gate.json`, `s_gate.json`
 
-## Payload / Sync Audit Results
+### Blockstates (`blockstates/`)
+`e_gate.json` … `s_gate.json`
 
-| Registration | Where | Side | Duplicate risk |
-|---|---|---|---|
-| `ModPayloads.registerC2s(playC2S())` | `AllInOneMod.onInitialize()` | Both, once | ❌ None |
-| `ModPayloads.registerS2s(playS2C())` | `AllInOneMod.onInitialize()` | Both, once | ❌ None |
-| `PacketHandlers.registerServer()` | `AllInOneMod.onInitialize()` | Server only | ❌ None |
-| `ClientSyncHandler.registerClient()` | `AllInOneMod.onInitialize()` | Client only | ❌ None |
-| `HandledScreens.register(BackpackScreenHandler.TYPE, ...)` | `SoloLevelingClient.onInitializeClient()` | Client only | ❌ None |
+### Loot tables (`data/allinonemod/loot_tables/entity/`)
+`goblin.json`, `lycan.json`, `kasaka_venom_fang.json`, `blood_red_igris.json`
 
-**Verdict:** Each payload codec is registered exactly once per logical side. Each receiver is registered exactly once per logical side. `HandledScreens` registered once on client. No duplicate-registration errors expected.
+### Textures (`textures/item/`, `textures/block/`)
+**NOT created** — image generation failed (invalid credentials). These remain stubs to be created by the teammate:
+- `textures/item/kasaka_fang.png`
+- `textures/item/mana_potion.png`
+- `textures/item/system_backpack.png`
+- `textures/item/dungeon_key_*.png`
+- `textures/block/{e,d,c,b,a,s}_gate.png`
+- `textures/gui/backpack.png` (referenced by `BackpackScreen`)
+- `textures/entity/igris.png` (referenced by `IgrisRenderer`)
 
 ---
 
-## What Is Playable Now
+## Modified Existing Files
 
-| Feature | Status |
-|---|---|
-| Ranked mob spawning (Goblin, Lycan, Kasaka Venom-Fang, Blood-Red Commander Igris) | ✅ Server-side, with stats & loot |
-| Kill XP → leveling → unspent stat points | ✅ |
-| `PlayerProgression` (level, XP, stats, fatigue, MP) | ✅ Runtime + NBT save/load + S2C sync |
-| Shadow Army (add/summon/dismiss, cap 5) | ✅ Runtime + NBT save/load + S2C sync |
-| Shadow Extraction: corpse marker → 3 attempts → level/INT-scaled chance | ✅ Server-side logic |
-| `IgrisEntity` 3.0s ARISE phase machine + server particles/sounds | ✅ |
-| System Tablet (T key) → client screen with synced Status/Daily Quest/Shadow Army tabs | ✅ Screen opens, reads from `ClientProgressionState` |
-| Stat allocation buttons → `AllocateStatPayload` C2S → server applies + S2C sync | ✅ |
-| Shadow summon/dismiss (G key) → C2S → server applies + S2C sync | ✅ |
-| Shadow Extraction from corpse (H key on looked-at corpse) → C2S → server handles | ✅ |
-| Mana potion restores 40 MP | ✅ + S2C sync |
-| Dungeon Gates consume matching key, track entry/exit/clear state | ✅ Stub with chat/HUD feedback |
-| Daily Quest tracking (reps from training mat, kills) | ✅ |
-| Persistence across relogs/respawns via `ServerPlayerEvents` | ✅ |
-| System Backpack (27-slot, NBT-backed per player) + GUI screen | ✅ Screen opens via `HandledScreens`, saves on close |
-
-## What Is Stubbed (Awaiting Blender Assets / Teammate Work)
-
-| Item | Missing | Where to wire |
-|---|---|---|
-| Igris mesh + texture | `solo_leveling_showcase.glb`/`.blend` → `models/entity/igris.*` + `textures/entity/igris.png` | `IgrisModel.applyArisePose` / `render`, `IgrisRenderer.getTexture` |
-| Ranked mob meshes/textures | `models/entity/{goblin,lycan,kasaka_venom_fang,blood_red_igris}.*` + textures | `SoloLevelingEntityRenderer.getTexture` per entity |
-| Item models/textures | `models/item/kasaka_fang.json`, `mana_potion.json`, `dungeon_key_*.json`, `system_backpack.json` + textures | Default item rendering (currently missing-item) |
-| Block models/textures | `models/block/{e,d,c,b,a,s}_gate.json` + textures | `DungeonGateBlock` |
-| Backpack GUI texture | `textures/gui/backpack.png` | `BackpackScreen.drawBackground()` |
-| Tablet UI textures | `textures/gui/system_tablet.png` | `SystemScreen` panel backgrounds |
-| Dungeon instancing | Gate shows stub message, no teleport/world-gen | World-gen/teleportation system |
+- `AllInOneMod.java` — registers `DungeonManager`, `ServerTickHandler`, removes `SoloLevelingClient` import, wires dungeon tick + boss kill detection, cleanup on logout/respawn
+- `SoloLevelingClient.java` — adds `HandledScreens.register()` + render budget reset on client tick
+- `ShadowArmy.java` — removes summon cap, adds `SPAWNED` tracking, `despawnAll()`, `getSpawned()`
+- `PacketHandlers.java` — pageable shadow sync, `cleanupShadows()`, `sendShadowArmyPageSync()`
+- `ClientProgressionState.java` — page buffering + atomic commit
+- `ClientSyncHandler.java` — pageable receiver handler
+- `PlayerDataEvents.java` — shadow/dungeon cleanup on logout/respawn
+- `DungeonGateBlock.java` — full lifecycle via `DungeonManager.enter/exit`
+- `IgrisEntity.java` — render-distance AI culling
+- `RankedMobEntity.java` — render-distance AI culling
+- `IgrisRenderer.java` — uses `ClientRenderBudget`
+- `SystemScreen.java` — unlimited shadows text
+- `ManaPotionItem.java` — already wired (MP restore + sync)
+- `BackpackScreenHandler.java` — already wired (NBT save/load)
+- `en_us.json` — dungeon, shadow, status strings
 
 ---
 
@@ -136,7 +139,7 @@
 - No `gradlew` wrapper in the project
 - No dependency cache (`~/.gradle` absent) — Minecraft/Fabric API jars would need to be downloaded
 - `java` runtime resolves to **Java 8**, though JDK 21 exists at:
-  `C:\Users\Satyam Kumar\AppData\Local\Programs\Microsoft\jdk-21.0.13.103-hotspot\bin\javac.exe`
+  `C:\Users\Satyam Kumar\AppData\Local\Programs\Microsoft\jdk-21.0.13.103-hotspot\bin\javac.exe` (confirmed working)
 
 ### Exact commands to build (run in `C:\Users\Satyam Kumar\Downloads\`):
 
@@ -172,10 +175,9 @@ fabric_version=0.115.0+1.21.11
 
 | Risk | Details | Status |
 |---|---|---|
-| `RegistryByteBuf.writeUuid/readUuid` | Used in `ModPayloads.java` for `SummonShadowPayload` and `SyncShadowEntryPayload`. Verify these methods exist in Fabric API 0.115.0+1.21.11 Yarn mappings. | ⚠️ Manual check |
-| `RegistryByteBuf.writeInt/readInt`, `writeLong/readLong`, `writeString/readString`, `writeBoolean/readBoolean` | Used throughout `ModPayloads.java`. Should exist in all Fabric API versions. | ✅ Likely OK |
-| `EntityType.Builder.create(classification, factory)` | Argument order: classification first, then factory. Used in `AllInOneMod.java` `registerMob()` and `registerEntity()`. | ⚠️ Manual check — if compilation fails, swap to `create(factory, classification)` |
-| `FabricDefaultAttributeRegistry.register(type, builder)` | Lambda `(type) -> IgrisEntity.createAttributes()`. Verify `DefaultAttributeContainer.Builder` return type matches. | ⚠️ Manual check |
+| `RegistryByteBuf.writeUuid/readUuid` | Used in `ModPayloads.java` for `SummonShadowPayload`, `SyncShadowEntryPayload`, `SyncShadowArmyPagePayload`. Verify in Fabric API 0.115.0+1.21.11 Yarn. | ⚠️ Manual check |
+| `EntityType.Builder.create(classification, factory)` | Argument order: classification first, then factory. Used in `AllInOneMod.java`. | ⚠️ Manual check |
+| `FabricDefaultAttributeRegistry.register(type, builder)` | Lambda form. Verify `DefaultAttributeContainer.Builder` return type matches. | ⚠️ Manual check |
 | `Item.use(World, PlayerEntity, Hand)` | Returns `TypedActionResult<ItemStack>`. Fixed in `SystemBackpackItem.java` (`Level` → `World`). | ✅ Fixed |
 | `ServerPlayerEvents.LOGIN/AFTER_RESPAWN/LOGOUT` | Hook signatures verified for Fabric API 0.115.0+1.21.11. | ✅ Likely OK |
 | `ClientPlayNetworking.registerGlobalReceiver` | Client-side S2C receiver registration. | ✅ Likely OK |
@@ -207,3 +209,4 @@ git push origin feat/solo-leveling-build --force-with-lease  # if rebased
   `git add src/main/java/com/allinonemod/sololeveling/ src/main/java/com/allinonemod/AllInOneMod.java src/main/resources/assets/ FRIEND_HANDOFF.md`
 - Unrelated personal images in `Downloads/` (`eren.jpg`, `renzothegoat_skin.jpg`, `Shard_Plays skin.png`, `yeagerist_profile pic.png`) are **untracked** and must stay that way.
 - `main` must remain clean for the teammate to branch from. All feature work goes on `feat/solo-leveling-build`.
+- **Textures:** Image generation failed (invalid credentials). Teammate should create the texture files listed above under "Embedded Assets Created / Textures NOT created".

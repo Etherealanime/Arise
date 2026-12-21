@@ -3,7 +3,7 @@
 **Repo:** `https://github.com/Etherealanime/Arise`  
 **Branch:** `feat/solo-leveling-build`  
 **Base commit:** `13d1a93` (Part A baseline on `main`)  
-**Current commit:** `b9f8712` (Part B + C - all changes pushed to `origin/feat/solo-leveling-build`)
+**Current commit:** `2ad66d0` → working on final hardening pass (uncommitted changes: IgrisRenderer texture fix, igris.png removal)
 
 ---
 
@@ -78,7 +78,7 @@ All mappings audited against existing Java source — zero mismatches:
 
 | Entity Type | Renderer | Texture File | Dimensions | Status |
 |---|---|---|---|---|
-| `allinonemod:igris` | `IgrisRenderer` | `textures/entity/igris.png` | 64x64 | ✅ Present |
+| `allinonemod:igris` | `IgrisRenderer` | `textures/entity/blood_red_igris.png` | 64x64 | ✅ Present |
 | `allinonemod:goblin` | `SoloLevelingEntityRenderer` | `textures/entity/goblin.png` | 64x64 | ✅ Present |
 | `allinonemod:lycan` | `SoloLevelingEntityRenderer` | `textures/entity/lycan.png` | 64x64 | ✅ Present |
 | `allinonemod:kasaka_venom_fang` | `SoloLevelingEntityRenderer` | `textures/entity/kasaka_venom_fang.png` | 64x64 | ✅ Present |
@@ -92,7 +92,7 @@ All item/block/GUI textures also verified against model JSONs — see Texture Ve
 
 ## Texture Verification Summary
 
-All 23 texture files generated and verified against existing model JSONs and Java `Identifier.of(...)` calls:
+All 22 texture files generated and verified against existing model JSONs and Java `Identifier.of(...)` calls:
 
 | Model/Renderer Reference | Texture File | Dimensions | Status |
 |---|---|---|---|
@@ -111,7 +111,7 @@ All 23 texture files generated and verified against existing model JSONs and Jav
 | `models/block/b_gate.json` → `all` | `textures/block/b_gate.png` | 16x16 | ✅ Matches |
 | `models/block/a_gate.json` → `all` | `textures/block/a_gate.png` | 16x16 | ✅ Matches |
 | `models/block/s_gate.json` → `all` | `textures/block/s_gate.png` | 16x16 | ✅ Matches |
-| `IgrisRenderer.getTexture()` → `textures/entity/igris.png` | `textures/entity/igris.png` | 64x64 | ✅ Matches |
+| `IgrisRenderer.getTexture()` → `textures/entity/blood_red_igris.png` | `textures/entity/blood_red_igris.png` | 64x64 | ✅ Matches |
 | `SoloLevelingEntityRenderer.getTexture()` → `textures/entity/goblin.png` | `textures/entity/goblin.png` | 64x64 | ✅ Matches |
 | `SoloLevelingEntityRenderer.getTexture()` → `textures/entity/lycan.png` | `textures/entity/lycan.png` | 64x64 | ✅ Matches |
 | `SoloLevelingEntityRenderer.getTexture()` → `textures/entity/kasaka_venom_fang.png` | `textures/entity/kasaka_venom_fang.png` | 64x64 | ✅ Matches |
@@ -164,7 +164,7 @@ All 23 texture files generated and verified against existing model JSONs and Jav
 | Dungeon cleanup on death/disconnect | ✅ | `PlayerDataEvents` calls `DungeonManager.cleanup()` on LOGOUT/AFTER_RESPAWN |
 | Dungeon wave lifecycle | ✅ | `DungeonManager.tick()` spawns waves, boss every 3rd wave, boss-clear unlocks exit |
 | Dungeon key consumption | ✅ | `DungeonGateBlock.useOnBlock()` decrements key on entry |
-| Backpack 27-slot + player inventory | ✅ | `GenericContainerScreenHandler(rows=3, columns=9)`, height=180px |
+| Backpack 27-slot + player inventory | ✅ | `GenericContainerScreenHandler(rows=3, columns=9)`, height=180px, texture 256x256 |
 | Backpack NBT save/load safety | ✅ | `loadFromNbt`/`saveToNbt` on `onClosed`, no duplicates |
 | Duplicate registration prevention | ✅ | Payload codecs registered once in `AllInOneMod.onInitialize()` |
 
@@ -194,7 +194,7 @@ All 23 texture files generated and verified against existing model JSONs and Jav
 | `DungeonGateBlock.java` | Full lifecycle via `DungeonManager.enter/exit` |
 | `IgrisEntity.java` | Render-distance AI culling |
 | `RankedMobEntity.java` | Render-distance AI culling |
-| `IgrisRenderer.java` | Uses `ClientRenderBudget` |
+| `IgrisRenderer.java` | Uses `ClientRenderBudget`; texture changed from `igris.png` → `blood_red_igris.png` |
 | `SystemScreen.java` | Unlimited shadows text |
 | `ManaPotionItem.java` | MP restore + sync |
 | `SystemBackpackItem.java` | `Level` → `World` fix, opens backpack screen |
@@ -206,7 +206,7 @@ All 23 texture files generated and verified against existing model JSONs and Jav
 |---|---|
 | `assets/allinonemod/textures/item/*.png` | 9 item textures (16x16) |
 | `assets/allinonemod/textures/block/*.png` | 6 gate textures (16x16) |
-| `assets/allinonemod/textures/entity/*.png` | 6 entity skins (64x64) |
+| `assets/allinonemod/textures/entity/*.png` | 5 entity skins (64x64) |
 | `assets/allinonemod/textures/gui/backpack.png` | GUI container (256x256) |
 | `assets/allinonemod/models/item/*.json` | 9 item model JSONs |
 | `assets/allinonemod/models/block/*.json` | 6 gate model JSONs |
@@ -272,3 +272,33 @@ git push origin feat/solo-leveling-build --force-with-lease  # if rebased
   `git add src/main/java/com/allinonemod/sololeveling/ src/main/java/com/allinonemod/AllInOneMod.java src/main/resources/assets/ src/main/resources/data/ FRIEND_HANDOFF.md README.md`
 - Unrelated personal images in `Downloads/` (`eren.jpg`, `renzothegoat_skin.jpg`, `Shard_Plays skin.png`, `yeagerist_profile pic.png`) are **untracked** and must stay that way.
 - `main` must remain clean for the teammate to branch from. All feature work goes on `feat/solo-leveling-build`.
+
+---
+
+## PR Summary — Merging `feat/solo-leveling-build` into `main` (`13d1a93`)
+
+### Built Artifact
+- **Expected JAR path:** `build/libs/all-in-one-fabric-1.21.11-1.0.0.jar` (produced by `./gradlew build`)
+- **GitHub Release:** Create a release from the built JAR + `Fabric API 1.21.11` as required dependency
+
+### Remaining Yarn Fixes
+None — all 15 mapping checks verified against source code. If compilation reveals additional issues, they will be in:
+- `RegistryByteBuf.writeUuid/readUuid` availability in Fabric API 0.115.0+1.21.11
+- `EntityType.Builder.create()` argument order
+- `FabricDefaultAttributeRegistry.register()` lambda signature
+
+### Blender/3D Checklist for Teammate
+| Asset | Status | Path |
+|---|---|---|
+| Igris mesh | ❌ Not created | `solo_leveling_showcase.glb` / `.blend` |
+| Igris texture | ✅ Created | `textures/entity/blood_red_igris.png` (64x64 pixel art) |
+| Ranked mob textures | ✅ Created | `goblin`, `lycan`, `kasaka_venom_fang`, `shadow_corpse` (64x64 each) |
+| Item textures | ✅ Created | 9 items (16x16 each) |
+| Block textures | ✅ Created | 6 dungeon gates (16x16 each) |
+| GUI texture | ✅ Created | `gui/backpack.png` (256x256) |
+
+### Build Blockers
+- **No Gradle distribution** — teammate must install Gradle and run `gradle wrapper`
+- **No dependency cache** — requires internet to download Fabric API/Minecraft jars
+- **Cannot verify compilation** — JDK 21 available but no deps to compile against
+

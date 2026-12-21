@@ -19,14 +19,14 @@ import net.minecraft.util.Identifier;
  * state during render.
  *
  * <p>Render code is cleanly separated from the entity: {@link IgrisModel} is the only place the
- * Blender-exported mesh/texture needs to be wired in. Until then the renderer uses a placeholder
- * texture and the model renders nothing (stub).
+ * Blender-exported mesh needs to be wired in. Until then the model renders nothing (stub),
+ * but the entity uses the blood_red_igris.png texture.
  *
  * <p>Uses {@link ClientRenderBudget} for soft particle culling when massive armies are on screen.
  */
 public class IgrisRenderer extends EntityRenderer<IgrisEntity, IgrisRenderState, IgrisModel<IgrisEntity>> {
 
-    private static final Identifier PLACEHOLDER_TEXTURE = Identifier.of(AllInOneMod.MOD_ID, "textures/entity/igris.png");
+    private static final Identifier PLACEHOLDER_TEXTURE = Identifier.of(AllInOneMod.MOD_ID, "textures/entity/blood_red_igris.png");
 
     public IgrisRenderer(EntityRenderDispatcher dispatcher) {
         super(dispatcher, new IgrisModel<>(), 0.5f);
@@ -55,7 +55,6 @@ public class IgrisRenderer extends EntityRenderer<IgrisEntity, IgrisRenderState,
 
     @Override
     public Identifier getTexture(IgrisEntity entity) {
-        // TODO: point this at the Blender-exported texture once solo_leveling_showcase is baked.
         return PLACEHOLDER_TEXTURE;
     }
 }

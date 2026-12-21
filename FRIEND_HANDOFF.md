@@ -3,7 +3,7 @@
 **Repo:** `https://github.com/Etherealanime/Arise`  
 **Branch:** `feat/solo-leveling-build`  
 **Base commit:** `13d1a93` (Part A baseline on `main`)  
-**Current commit:** `eaed452` → Arise-only cleanup (Modern Minecraft + Peak Horizon removed)
+**Current commit:** `6d86b9f` → Arise-only cleanup (Modern Minecraft + Peak Horizon removed)
 
 ---
 
@@ -220,8 +220,6 @@ All 22 texture files generated and verified against existing model JSONs and Jav
 ---
 
 ## NOT Modified (per task rules)
-- Modern Minecraft (jetpacks/JARVIS/NV caps/boat_paddle/fuel items) — untouched
-- `data/minecraft/dimension_type/overworld.json` — untouched
 - No `.blend`, `.geo.json`, `.animation.json`, or 3D asset files created/modified
 
 ---

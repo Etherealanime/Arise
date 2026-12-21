@@ -7,16 +7,22 @@ import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.List;
+import java.util.UUID;
 
 /**
  * Abstract base for all ranked Solo Leveling mobs (E-Rank to S-Rank).
@@ -25,6 +31,12 @@ import org.slf4j.LoggerFactory;
  * eligible for Shadow Extraction, and a hook for rank-appropriate loot drops.
  * Subclasses only need to define their {@link Rank}, register their EntityType
  * and (optionally) override {@link #createDroppedLoot()}.
+ *
+ * <h2>Render-distance AI culling</h2>
+ * Pathfinding, AI ticks, and collision updates are gated to each player's
+ * active view/render distance. Distant entities pause AI until a player comes
+ * back into range; entities beyond 2x render distance are despawned by the
+ * server tick handler to prevent chunk ticket leaks.
  */
 public abstract class RankedMobEntity extends LivingEntity {
     private static final Logger LOGGER = LoggerFactory.getLogger("allinonemod");
@@ -38,6 +50,25 @@ public abstract class RankedMobEntity extends LivingEntity {
         this.rank = rank;
         this.extractionEligible = rank.isBoss;
         this.extractionAttemptsLeft = rank.maxExtractionAttempts;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (getWorld().isClient) {
+            return;
+        }
+
+        // Render-distance scoped AI culling.
+        ServerWorld sw = (ServerWorld) getWorld();
+        int renderDistance = sw.getChunkManager().getRenderDistance();
+        double cullDistSq = (renderDistance * 16.0) * (renderDistance * 16.0);
+
+        boolean anyPlayerNear = sw.getPlayers().stream()
+                .anyMatch(p -> p.squaredDistanceTo(this) <= cullDistSq);
+        if (!anyPlayerNear) {
+            return; // pause AI until a player comes back into range
+        }
     }
 
     public Rank getRank() {

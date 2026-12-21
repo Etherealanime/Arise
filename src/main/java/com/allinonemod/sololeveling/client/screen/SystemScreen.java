@@ -137,6 +137,6 @@ public class SystemScreen extends Screen {
                 }
             }
         }
-        context.drawCenteredText(textRenderer, Text.literal("§7Summoned shadow cap: 5."), cx, y + 100, 0x888888);
+        context.drawCenteredText(textRenderer, Text.literal("§7Summoned shadows: unlimited."), cx, y + 100, 0x888888);
     }
 }

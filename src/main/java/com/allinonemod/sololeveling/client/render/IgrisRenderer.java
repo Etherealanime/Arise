@@ -21,6 +21,8 @@ import net.minecraft.util.Identifier;
  * <p>Render code is cleanly separated from the entity: {@link IgrisModel} is the only place the
  * Blender-exported mesh/texture needs to be wired in. Until then the renderer uses a placeholder
  * texture and the model renders nothing (stub).
+ *
+ * <p>Uses {@link ClientRenderBudget} for soft particle culling when massive armies are on screen.
  */
 public class IgrisRenderer extends EntityRenderer<IgrisEntity, IgrisRenderState, IgrisModel<IgrisEntity>> {
 
@@ -44,6 +46,8 @@ public class IgrisRenderer extends EntityRenderer<IgrisEntity, IgrisRenderState,
 
     @Override
     public void render(IgrisRenderState state, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light) {
+        ClientRenderBudget.registerEntity();
+
         // Pose the model from the synced ARISE! state before rendering.
         this.getModel().applyArisePose(state.arisePhase, state.ariseProgress);
         super.render(state, matrices, vertexConsumers, light);

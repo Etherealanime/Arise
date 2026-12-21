@@ -245,6 +245,79 @@ public final class ModPayloads {
         }
     }
 
+    /**
+     * A pageable batch of shadow army entries. Sent in sequence so massive
+     * armies don't saturate a single packet. Pages arrive in order; the final
+     * page has {@code isFinal == true}.
+     */
+    public record SyncShadowArmyPagePayload(
+            int pageIndex,
+            int totalPages,
+            boolean isFinal,
+            java.util.List<ShadowEntryPayload> entries
+    ) implements CustomPayload {
+        public record ShadowEntryPayload(
+                UUID uuid,
+                String entityType,
+                String rank,
+                int level,
+                int xp,
+                int maxHealth,
+                int attackDamage,
+                boolean summoned
+        ) {
+            public ShadowEntry toShadowEntry() {
+                return new ShadowEntry(
+                        uuid, entityType, Rank.valueOf(rank),
+                        level, xp, maxHealth, attackDamage, summoned
+                );
+            }
+        }
+
+        public static final net.fabricmc.fabric.api.networking.v1.PayloadType<SyncShadowArmyPagePayload> ID =
+                new net.fabricmc.fabric.api.networking.v1.PayloadType<>(Identifier.of(AllInOneMod.MOD_ID, "sync_shadow_army_page"));
+
+        public static final PacketCodec<RegistryByteBuf, SyncShadowArmyPagePayload> CODEC = new PacketCodec<RegistryByteBuf, SyncShadowArmyPagePayload>() {
+            @Override
+            public void encode(RegistryByteBuf buf, SyncShadowArmyPagePayload value) {
+                buf.writeInt(value.pageIndex());
+                buf.writeInt(value.totalPages());
+                buf.writeBoolean(value.isFinal());
+                buf.writeInt(value.entries().size());
+                for (ShadowEntryPayload e : value.entries()) {
+                    buf.writeUuid(e.uuid());
+                    buf.writeString(e.entityType());
+                    buf.writeString(e.rank());
+                    buf.writeInt(e.level());
+                    buf.writeInt(e.xp());
+                    buf.writeInt(e.maxHealth());
+                    buf.writeInt(e.attackDamage());
+                    buf.writeBoolean(e.summoned());
+                }
+            }
+
+            @Override
+            public SyncShadowArmyPagePayload decode(RegistryByteBuf buf) {
+                int pageIndex = buf.readInt();
+                int totalPages = buf.readInt();
+                boolean isFinal = buf.readBoolean();
+                int count = buf.readInt();
+                java.util.List<ShadowEntryPayload> entries = new java.util.ArrayList<>(count);
+                for (int i = 0; i < count; i++) {
+                    entries.add(new ShadowEntryPayload(
+                            buf.readUuid(), buf.readString(), buf.readString(),
+                            buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readBoolean()
+                    ));
+                }
+                return new SyncShadowArmyPagePayload(pageIndex, totalPages, isFinal, entries);
+            }
+        };
+
+        public static void register(PayloadTypeRegistry<?> registry) {
+            registry.register(ID, CODEC);
+        }
+    }
+
     /* =====================================================================
      * Registration entry points
      * ===================================================================== */
@@ -262,5 +335,6 @@ public final class ModPayloads {
         SyncPlayerStatePayload.register(registry);
         SyncShadowEntryPayload.register(registry);
         SyncShadowArmyClearPayload.register(registry);
+        SyncShadowArmyPagePayload.register(registry);
     }
 }

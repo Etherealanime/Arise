@@ -1,8 +1,9 @@
 package com.allinonemod;
 
-import com.allinonemod.sololeveling.client.SoloLevelingClient;
 import com.allinonemod.sololeveling.client.keybind.KeyBindings;
 import com.allinonemod.sololeveling.dungeon.DungeonGateBlock;
+import com.allinonemod.sololeveling.dungeon.DungeonManager;
+import com.allinonemod.sololeveling.dungeon.ServerTickHandler;
 import com.allinonemod.sololeveling.event.PlayerDataEvents;
 import com.allinonemod.sololeveling.network.ModPayloads;
 import com.allinonemod.sololeveling.network.PacketHandlers;
@@ -306,6 +307,10 @@ public class AllInOneMod implements ModInitializer {
             if (entity instanceof ServerPlayerEntity sp && killed instanceof com.allinonemod.sololeveling.entity.RankedMobEntity rm) {
                 com.allinonemod.sololeveling.quest.DailyQuestManager.addKill(sp);
                 com.allinonemod.sololeveling.progression.PlayerProgression.addKillXp(sp, rm.getRank().tier);
+                // Boss clear detection for dungeon lifecycle
+                if (killed instanceof com.allinonemod.sololeveling.entity.BloodRedIgrisEntity) {
+                    com.allinonemod.sololeveling.dungeon.DungeonManager.markBossCleared(sp);
+                }
             } else if (entity instanceof ServerPlayerEntity sp) {
                 com.allinonemod.sololeveling.progression.PlayerProgression.addXp(sp, 15);
             }
@@ -379,6 +384,9 @@ public class AllInOneMod implements ModInitializer {
                         sp.sendMessage(Text.literal("§b[SYSTEM] §6Lv." + lv + " §7| §aXP: " + xp + "/100 §7| §dReps: " + reps), true);
                     }
                 }
+
+                // Dungeon tick + render-distance culling (per player)
+                com.allinonemod.sololeveling.dungeon.ServerTickHandler.onEndServerTick(server, tick);
             }
         });
     }

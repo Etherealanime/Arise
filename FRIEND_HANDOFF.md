@@ -7,34 +7,27 @@
 
 ---
 
-## Build Environment Status — BLOCKED OFFLINE
+## Build Environment Status — BLOCKED OFFLINE (Compilation Errors)
 
 **Cannot build locally in this environment.** Reason:
 
-- No Gradle distribution installed (`gradle` command not found)
-- No `gradlew` wrapper in the project
+- JDK 21 is installed at `C:\Users\Satyam Kumar\AppData\Local\Programs\Microsoft\jdk-21.0.13.103-hotspot\bin\javac.exe` (confirmed working)
+- Gradle 8.14.1 is downloaded at `C:\gradle-8.14.1\gradle-8.14.1\bin\gradle.bat` (confirmed working)
+- **No Gradle wrapper (`gradlew.bat`) in the project**
 - No dependency cache (`~/.gradle` absent) — Minecraft/Fabric API jars would need to be downloaded
-- `java` runtime resolves to **Java 8**, though JDK 21 exists at:
-  `C:\Users\Satyam Kumar\AppData\Local\Programs\Microsoft\jdk-21.0.13.103-hotspot\bin\javac.exe` (confirmed working)
+- **100+ compiler errors due to Fabric API 0.115.0+1.21.11 / Yarn 1.21.11 API incompatibilities**
 
 ### Exact commands to build (run in `C:\Users\Satyam Kumar\Downloads\`):
 
 ```powershell
-# 1. Install Gradle (https://gradle.org/) or generate a wrapper:
-#    (requires internet to download Gradle + dependencies)
-gradle wrapper
+# 1. Set JAVA_HOME to JDK 21:
+$env:JAVA_HOME="C:\Users\Satyam Kumar\AppData\Local\Programs\Microsoft\jdk-21.0.13.103-hotspot"
 
 # 2. Compile Java sources:
-./gradlew compileJava
+C:\gradle-8.14.1\gradle-8.14.1\bin\gradle.bat compileJava
 
 # 3. Full build (produces JAR in build/libs/):
-./gradlew build
-
-# 4. Generate sources for IDE:
-./gradlew genSources
-
-# 5. Run dev client:
-./gradlew runClient
+C:\gradle-8.14.1\gradle-8.14.1\bin\gradle.bat build
 ```
 
 **Expected `gradle.properties` values (already correct):**
@@ -49,7 +42,81 @@ archives_base_name=arise
 
 ---
 
-## Yarn 1.21.11 Mapping Verification — ALL CHECKS PASSED
+## Build Compilation Errors — 100+ Errors
+
+The codebase has extensive compilation errors due to Fabric API 0.115.0+1.21.11 / Yarn 1.21.11 API incompatibilities. The code was written for a different version of Fabric/Minecraft.
+
+### Category 1: EntityRenderer API Changes (1.21.11 uses 2 type params, not 3)
+| File | Error | Fix Needed |
+|------|-------|------------|
+| `IgrisRenderer.java:27` | `EntityRenderer<IgrisEntity, IgrisRenderState, IgrisModel<IgrisEntity>>` — 3 type params | Change to 2 type params: `EntityRenderer<IgrisEntity, IgrisRenderState>` |
+| `SoloLevelingEntityRenderer.java:28` | Same 3-type-param issue | Change to 2 type params |
+| `IgrisRenderer.java:31` | `EntityRenderDispatcher` not found | Correct import: `net.minecraft.client.render.entity.EntityRenderDispatcher` |
+| `SoloLevelingEntityRenderer.java:11` | Same import error | Fix import |
+| `IgrisRenderer.java:52` | `this.getModel()` doesn't return correct type | Fix model reference |
+| `IgrisRenderer.java:53` | `super.render()` method signature mismatch | Fix method signature |
+| `IgrisModel.java:22` | `EntityModel` not found in `net.minecraft.client.model` | Use correct class name from 1.21.11 |
+| `PlaceholderModel.java:12` | Same EntityModel error | Fix class reference |
+
+### Category 2: Entity Methods (1.21.11 API changes)
+| File | Error | Fix Needed |
+|------|-------|------------|
+| `IgrisEntity.java:73` | `getWorld()` doesn't exist | Use `getEntityWorld()` |
+| `IgrisEntity.java:79` | `getServerWorld()` doesn't exist | Use `getEntityWorld()` |
+| `IgrisEntity.java:80` | `getRenderDistance()` not on `ServerChunkManager` | Use `getRenderer().getRenderDistance()` or similar |
+| `RankedMobEntity.java:57,63` | Same `getWorld()` / `getRenderDistance()` errors | Fix method calls |
+| `IgrisEntity.java:163` | `attackEntityAsMob(Entity)` doesn't exist | Use `attack(LivingEntity)` |
+| `IgrisEntity.java:168` | `getServerWorld()` doesn't exist | Use `getEntityWorld()` |
+
+### Category 3: Networking API Changes
+| File | Error | Fix Needed |
+|------|-------|------------|
+| `ModPayloads.java:38,58,79,102,139,199,230,277` | `PayloadType` not found in `net.fabricmc.fabric.api.networking.v1` | Check correct import path for 1.21.11 |
+| `PacketHandlers.java` | Various networking API changes | Review all networking imports |
+
+### Category 4: Item & Block API Changes
+| File | Error | Fix Needed |
+|------|-------|------------|
+| `ManaPotionItem.java:12` | `UseAction` not in `net.minecraft.util` | Use `net.minecraft.item.UseAction` |
+| `SystemBackpackItem.java:12` | `TypedActionResult` not in `net.minecraft.util` | Use `net.minecraft.item.TypedActionResult` |
+| `BackpackScreenHandler.java:85` | `ItemStack.fromNbt()` doesn't exist | Use `ItemStack.fromTag()` |
+| `BackpackScreenHandler.java:66` | `ItemStack.writeNbt()` doesn't exist | Use `stack.toTag()` |
+
+### Category 5: Client Rendering API Changes
+| File | Error | Fix Needed |
+|------|-------|------------|
+| `BackpackScreen.java:28` | `backgroundWidth` field doesn't exist | Check `HandledScreen` API |
+| `BackpackScreen.java:31` | `backgroundHeight` field doesn't exist | Check `HandledScreen` API |
+| `BackpackScreen.java:39` | `client.player` doesn't exist | Check client access pattern |
+| `BackpackScreen.java:44` | `width`, `height` fields don't exist | Check `Screen` class fields |
+| `SystemScreen.java:75` | `drawCenteredText(TextRenderer, MutableText, int, int, int)` doesn't exist | Check `DrawContext.drawCenteredText()` signature |
+| `SystemScreenHandler.java:4` | `ScreenHandlerRegistry.registerSimple` doesn't exist | Use `ScreenHandlerRegistry.register()` |
+| `SoloLevelingClient.java:14` | `EntityRenderers` not in `net.minecraft.client.render.entity` | Check correct import path |
+| `PlayerDataEvents.java:8` | `ServerPlayerEvents` not in `net.fabricmc.fabric.api.event.lifecycle.v1` | Check correct import path |
+
+---
+
+## Files to Fix (Priority Order)
+
+1. **`AllInOneMod.java`** — Fix `EntityRenderer` type params, `ItemGroups` import, `EntityRenderer` import
+2. **`IgrisEntity.java`** — Fix `getWorld()` → `getEntityWorld()`, `getServerWorld()` → `getEntityWorld()`, `attackEntityAsMob()` → `attack()`, `getChunkManager().getRenderDistance()` → correct API
+3. **`RankedMobEntity.java`** — Fix `getWorld()` → `getEntityWorld()`, `getChunkManager().getRenderDistance()` → correct API
+4. **`IgrisModel.java`** — Fix `EntityModel` import
+5. **`PlaceholderModel.java`** — Fix `EntityModel` import
+6. **`IgrisRenderer.java`** — Fix `EntityRenderer` type params, `EntityRenderDispatcher` import, `getModel()` method, `super.render()` call
+7. **`SoloLevelingEntityRenderer.java`** — Fix `EntityRenderer` type params, `EntityRenderDispatcher` import
+8. **`BackpackScreen.java`** — Fix `HandledScreen` import, `backgroundWidth`/`backgroundHeight` fields, `client.player` access, `width`/`height` fields, `client` field, `super.init()`, `renderBackground()` method, `drawMouseoverTooltip()` method
+9. **`BackpackScreenHandler.java`** — Fix `ScreenHandlerRegistry.registerSimple` → `ScreenHandlerRegistry.register()`, `ItemStack.fromNbt()` → `ItemStack.fromTag()`, `ItemStack.writeNbt()` → `stack.toTag()`
+10. **`SystemScreenHandler.java`** — Fix `ScreenHandlerRegistry.registerSimple` → `ScreenHandlerRegistry.register()`
+11. **`SoloLevelingClient.java`** — Fix `EntityRenderers` import
+12. **`PlayerDataEvents.java`** — Fix `ServerPlayerEvents` import
+13. **`ManaPotionItem.java`** — Fix `UseAction` import
+14. **`SystemBackpackItem.java`** — Fix `TypedActionResult` import
+15. **`ModPayloads.java`** — Fix `PayloadType` import
+16. **`ClientRenderBudget.java`** — Fix `getFrameCounter()` method on `MinecraftClient`
+
+---
+
 
 All mappings audited against existing Java source — zero mismatches:
 

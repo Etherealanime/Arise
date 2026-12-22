@@ -43,7 +43,7 @@ gradle wrapper
 minecraft_version=1.21.11
 yarn_mappings=1.21.11+build.1
 loader_version=0.16.10
-fabric_version=0.115.0+1.21.11
+fabric_version=0.135.1+1.21.11
 archives_base_name=arise
 ```
 
@@ -304,7 +304,7 @@ git push origin feat/solo-leveling-build --force-with-lease  # if rebased
 
 ### Remaining Yarn Fixes
 None — all 15 mapping checks verified against source code. If compilation reveals additional issues, they will be in:
-- `RegistryByteBuf.writeUuid/readUuid` availability in Fabric API 0.115.0+1.21.11
+- `RegistryByteBuf.writeUuid/readUuid` availability in Fabric API 0.135.1+1.21.11
 - `EntityType.Builder.create()` argument order
 - `FabricDefaultAttributeRegistry.register()` lambda signature
 

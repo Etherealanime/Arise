@@ -34,7 +34,7 @@ A **Solo Leveling**-inspired Fabric `1.21.11` mod. Earn power gradually through 
    gradle wrapper    # if gradlew is not present
    ./gradlew build
    ```
-3. Copy `build/libs/arise-1.0.0.jar` AND **Fabric API (`1.21.11`)** into `.minecraft/mods/`.
+3. Copy `build/libs/arise-1.0.0.jar` AND **Fabric API (`0.135.1+1.21.11`)** into `.minecraft/mods/`.
 4. Launch Minecraft **`1.21.11`** with **Fabric Loader**!
 
 ---

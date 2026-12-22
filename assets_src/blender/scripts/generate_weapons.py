@@ -8,7 +8,6 @@ Run with:
 Outputs:
     assets_src/blender/weapons/arise_weapons.blend   (editable source)
     assets_src/blender/weapons/arise_weapons.glb     (all weapons baked)
-    src/main/resources/assets/allinonemod/textures/item/<weapon>.png  (crisp pixel art)
 """
 
 import bpy
@@ -21,35 +20,42 @@ from mathutils import Vector, Euler
 # ---------------------------------------------------------------------------
 WEAPON_DIR = r"D:/Arise/assets_src/blender/weapons"
 BLEND_OUT = WEAPON_DIR + "/arise_weapons.blend"
-GLB_OUT = WEAPON_DIR + "/arise_weapons.glb"
-TEX_DIR = r"D:/Arise/src/main/resources/assets/allinonemod/textures/item"
-PREVIEW_DIR = r"D:/Arise/assets_src/blender/previews"
+GLB_OUT   = WEAPON_DIR + "/arise_weapons.glb"
 
 os.makedirs(WEAPON_DIR, exist_ok=True)
-os.makedirs(TEX_DIR, exist_ok=True)
-os.makedirs(PREVIEW_DIR, exist_ok=True)
 
-# Palette (mirrors assets_src/blender/jinwoo_palette.json)
+# Palette (from assets_src/blender/jinwoo_palette.json)
 C = {
-    "ivory":         (0.96, 0.96, 0.91),
-    "violet_indigo": (0.29, 0.00, 0.51),
-    "obsidian":      (0.10, 0.10, 0.18),
-    "crimson":       (0.54, 0.11, 0.11),
-    "dark_steel":    (0.17, 0.17, 0.20),
-    "burgundy":      (0.42, 0.08, 0.12),
-    "black_steel":   (0.04, 0.04, 0.05),
-    "electric_cyan": (0.00, 1.00, 1.00),
-    "white":         (1.00, 1.00, 1.00),
-    "crimson_orange":(0.75, 0.15, 0.05),
-    "deep_crimson":  (0.55, 0.05, 0.05),
-    "gunmetal":      (0.22, 0.24, 0.27),
-    "silver":        (0.82, 0.85, 0.90),
-    "shadow_aura":   (0.10, 0.04, 0.18),
+    "ivory":         (0.96, 0.96, 0.91),   # kasaka blade
+    "violet_indigo": (0.29, 0.00, 0.51),   # kasaka fuller / shadow accents
+    "obsidian":      (0.10, 0.10, 0.18),   # kasaka guard / dark steel
+    "crimson":       (0.54, 0.11, 0.11),   # kasaka grip / knight killer accents
+    "dark_steel":    (0.17, 0.17, 0.20),   # knight killer blade
+    "burgundy":      (0.42, 0.08, 0.12),   # knight killer accents
+    "black_steel":   (0.04, 0.04, 0.05),   # demon king blades
+    "electric_cyan": (0.00, 1.00, 1.00),   # demon king edge glow
+    "white":         (1.00, 1.00, 1.00),   # demon king edge / igris highlights
+    "crimson_orange":(0.75, 0.15, 0.05),   # kamish core
+    "deep_crimson":  (0.55, 0.05, 0.05),   # kamish blade
+    "gunmetal":      (0.22, 0.24, 0.27),   # igris blade
+    "silver":        (0.82, 0.85, 0.90),   # igris edge highlights
+    "shadow_aura":   (0.10, 0.04, 0.18),   # shadow aura
 }
 
 # ---------------------------------------------------------------------------
-# Material helpers — use STRING names everywhere (never hold bpy objects)
+# Helpers
 # ---------------------------------------------------------------------------
+
+def clear_scene():
+    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.object.delete(use_global=False)
+    for a in bpy.data.actions:
+        bpy.data.actions.remove(a)
+    for m in bpy.data.meshes:
+        bpy.data.meshes.remove(m)
+    for mat in bpy.data.materials:
+        bpy.data.materials.remove(mat)
+
 
 def mat(name, base, metallic=0.6, rough=0.4, emission=None, emit_strength=2.0):
     m = bpy.data.materials.new(name)
@@ -84,9 +90,7 @@ def mat(name, base, metallic=0.6, rough=0.4, emission=None, emit_strength=2.0):
 
 
 def M(name):
-    """Resolve a material name to the live bpy material (fresh lookup)."""
-    m = bpy.data.materials.get(name)
-    return m
+    return bpy.data.materials.get(name)
 
 
 def add_cube(name, size, location, rotation=(0, 0, 0), material_name=None):
@@ -116,7 +120,7 @@ def add_cylinder(name, radius, depth, location, rotation=(0, 0, 0), material_nam
 
 
 # ===========================================================================
-# Materials (created once, referenced by name thereafter)
+# Materials
 # ===========================================================================
 M_ivory = mat("mat_ivory", C["ivory"], metallic=0.1, rough=0.7)
 M_violet = mat("mat_violet_indigo", C["violet_indigo"], metallic=0.3, rough=0.5,
@@ -141,10 +145,11 @@ M_shadow = mat("mat_shadow_aura", C["shadow_aura"], metallic=0.1, rough=0.8,
                emission=C["shadow_aura"], emit_strength=1.2)
 
 # ===========================================================================
-# Weapon builders (each returns list of objects)
+# Weapon builders
 # ===========================================================================
 
 def build_kasaka_fang():
+    """Curved ivory serpent-fang dagger, violet-indigo fuller, obsidian guard, crimson grip."""
     parts = []
     parts.append(add_cube("kasaka_blade", (0.07, 0.55, 1.7), (0.0, 0.0, 0.9),
                           rotation=(0, 0, math.radians(10)), material_name=M_ivory))
@@ -162,10 +167,10 @@ def build_kasaka_fang():
 
 
 def build_knight_killer():
+    """Heavy anti-armor dagger: serrated dark-steel blade, crimson/burgundy accents."""
     parts = []
     parts.append(add_cube("kk_blade", (0.11, 0.62, 1.45), (1.9, 0.0, 0.75),
                           rotation=(0, 0, math.radians(5)), material_name=M_dark_steel))
-    # serrations
     for i in range(7):
         t = (i + 0.5) / 7
         x = 1.9 + 0.55 * (2 * t - 1)
@@ -186,6 +191,7 @@ def build_knight_killer():
 
 
 def build_demon_king_daggers():
+    """Twin pair: razor black-steel blades, electric cyan/white lightning edge glow."""
     parts = []
     for side in (-1, 1):
         cx = side * 2.15
@@ -205,6 +211,7 @@ def build_demon_king_daggers():
 
 
 def build_kamish_wrath():
+    """Twin pair: massive dragon-tooth daggers, crimson-orange core, rune-etched hilts."""
     parts = []
     for side in (-1, 1):
         cx = side * 2.55
@@ -227,6 +234,7 @@ def build_kamish_wrath():
 
 
 def build_igris_longsword():
+    """Tall crimson-and-gunmetal greatsword, silver edge highlights."""
     parts = []
     parts.append(add_cube("igris_blade", (0.18, 0.95, 3.2), (4.1, 0.0, 1.9),
                           rotation=(0, 0, math.radians(2)), material_name=M_deep_crimson))
@@ -253,10 +261,7 @@ def build_igris_longsword():
 # Build all weapons
 # ---------------------------------------------------------------------------
 
-bpy.ops.object.select_all(action='SELECT')
-bpy.ops.object.delete(use_global=False)
-for m in bpy.data.materials:
-    bpy.data.materials.remove(m)
+clear_scene()
 
 all_parts = []
 all_parts += build_kasaka_fang()
@@ -276,7 +281,7 @@ master.name = "arise_weapons"
 print(f"Built master '{master.name}' with {len(master.data.polygons)} polygons")
 
 # ---------------------------------------------------------------------------
-# Camera + lighting
+# Camera + lighting for preview
 # ---------------------------------------------------------------------------
 bpy.ops.object.camera_add(location=(2, -10, 3.2))
 cam = bpy.context.active_object
@@ -298,7 +303,7 @@ if bg:
     bg.inputs[1].default_value = 1.0
 
 # ---------------------------------------------------------------------------
-# Export .blend + .glb
+# Export .blend (source) and .glb
 # ---------------------------------------------------------------------------
 if bpy.context.active_object and bpy.context.active_object.mode != 'OBJECT':
     bpy.ops.object.mode_set(mode='OBJECT')
@@ -315,126 +320,13 @@ bpy.ops.export_scene.gltf(
 print(f"Saved GLB: {GLB_OUT}")
 
 # ---------------------------------------------------------------------------
-# Crisp pixel-art item textures via bpy images
-# ---------------------------------------------------------------------------
-
-def save_pixel_texture(name, size, px_rgba):
-    img = bpy.data.images.new(name, width=size, height=size)
-    floats = []
-    for (r, g, b, a) in px_rgba:
-        floats += [r / 255.0, g / 255.0, b / 255.0, a / 255.0]
-    img.pixels = floats
-    img.filepath = os.path.join(TEX_DIR, f"{name}.png")
-    img.file_format = 'PNG'
-    img.save()
-    print(f"Saved texture: {img.filepath} ({size}x{size})")
-    bpy.data.images.remove(img)
-
-
-TRANSPARENT = (0, 0, 0, 0)
-
-
-def rect(px, w, h, x0, y0, x1, y1, color):
-    for y in range(y0, y1):
-        for x in range(x0, x1):
-            px[y * w + x] = color
-
-
-def tex_kasaka_fang():
-    w = h = 16
-    px = [TRANSPARENT] * (w * h)
-    crimson = (139, 28, 28, 255)
-    ivory = (245, 245, 235, 255)
-    violet = (75, 0, 130, 255)
-    obsidian = (26, 26, 46, 255)
-    rect(px, w, h, 6, 0, 10, 8, ivory)
-    rect(px, w, h, 7, 0, 9, 7, violet)
-    rect(px, w, h, 5, 8, 11, 10, obsidian)
-    rect(px, w, h, 6, 10, 10, 15, crimson)
-    rect(px, w, h, 6, 15, 10, 16, obsidian)
-    save_pixel_texture("kasaka_fang", w, px)
-
-
-def tex_knight_killer():
-    w = h = 16
-    px = [TRANSPARENT] * (w * h)
-    steel = (43, 43, 51, 255)
-    burgundy = (66, 13, 19, 255)
-    crimson = (139, 28, 28, 255)
-    obsidian = (26, 26, 46, 255)
-    rect(px, w, h, 6, 0, 10, 7, steel)
-    rect(px, w, h, 5, 1, 6, 7, (120, 120, 130, 255))
-    rect(px, w, h, 10, 1, 11, 7, (120, 120, 130, 255))
-    rect(px, w, h, 5, 7, 11, 9, burgundy)
-    rect(px, w, h, 6, 9, 10, 14, crimson)
-    rect(px, w, h, 6, 14, 10, 16, obsidian)
-    save_pixel_texture("knight_killer", w, px)
-
-
-def tex_demon_king_daggers():
-    w = h = 16
-    px = [TRANSPARENT] * (w * h)
-    black = (10, 10, 10, 255)
-    cyan = (0, 255, 255, 255)
-    rect(px, w, h, 4, 0, 7, 8, black)
-    rect(px, w, h, 6, 0, 7, 8, cyan)
-    rect(px, w, h, 9, 0, 12, 8, black)
-    rect(px, w, h, 9, 0, 10, 8, cyan)
-    rect(px, w, h, 3, 8, 8, 10, black)
-    rect(px, w, h, 8, 8, 13, 10, black)
-    rect(px, w, h, 4, 10, 7, 14, black)
-    rect(px, w, h, 9, 10, 12, 14, black)
-    rect(px, w, h, 4, 14, 7, 16, cyan)
-    rect(px, w, h, 9, 14, 12, 16, cyan)
-    save_pixel_texture("demon_king_daggers", w, px)
-
-
-def tex_kamish_wrath():
-    w = h = 16
-    px = [TRANSPARENT] * (w * h)
-    deep = (88, 8, 8, 255)
-    core = (191, 38, 13, 255)
-    gunmetal = (56, 61, 69, 255)
-    rect(px, w, h, 3, 0, 8, 9, deep)
-    rect(px, w, h, 5, 0, 6, 9, core)
-    rect(px, w, h, 8, 0, 13, 9, deep)
-    rect(px, w, h, 10, 0, 11, 9, core)
-    rect(px, w, h, 2, 9, 9, 11, gunmetal)
-    rect(px, w, h, 7, 9, 14, 11, gunmetal)
-    rect(px, w, h, 3, 11, 8, 15, deep)
-    rect(px, w, h, 8, 11, 13, 15, deep)
-    rect(px, w, h, 3, 15, 8, 16, gunmetal)
-    rect(px, w, h, 8, 15, 13, 16, gunmetal)
-    save_pixel_texture("kamish_wrath", w, px)
-
-
-def tex_igris_longsword():
-    w = h = 16
-    px = [TRANSPARENT] * (w * h)
-    deep = (88, 8, 8, 255)
-    gunmetal = (56, 61, 69, 255)
-    silver = (209, 217, 229, 255)
-    rect(px, w, h, 6, 0, 10, 9, deep)
-    rect(px, w, h, 7, 0, 9, 9, gunmetal)
-    rect(px, w, h, 8, 0, 9, 9, silver)
-    rect(px, w, h, 4, 9, 12, 11, gunmetal)
-    rect(px, w, h, 6, 11, 10, 15, deep)
-    rect(px, w, h, 6, 15, 10, 16, gunmetal)
-    save_pixel_texture("igris_longsword", w, px)
-
-
-tex_kasaka_fang()
-tex_knight_killer()
-tex_demon_king_daggers()
-tex_kamish_wrath()
-tex_igris_longsword()
-
-# ---------------------------------------------------------------------------
-# Preview render (contact sheet front view)
+# Render preview
 # ---------------------------------------------------------------------------
 scn = bpy.context.scene
 scn.frame_set(1)
-out = os.path.join(PREVIEW_DIR, "weapons_preview.png")
+preview_dir = r"D:/Arise/assets_src/blender/previews"
+os.makedirs(preview_dir, exist_ok=True)
+out = os.path.join(preview_dir, "weapons_preview.png")
 scn.render.filepath = out
 bpy.ops.render.render(write_still=True)
 print(f"Saved preview: {out}")

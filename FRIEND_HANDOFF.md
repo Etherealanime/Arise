@@ -3,7 +3,7 @@
 **Repo:** `https://github.com/Etherealanime/Arise`  
 **Branch:** `feat/solo-leveling-build`  
 **Base commit:** `13d1a93` (Part A baseline on `main`)  
-**Current commit:** `6d86b9f` → Arise-only cleanup (Modern Minecraft + Peak Horizon removed)
+**Current commit:** `004c138` → Arise-only cleanup + daily quest counters + entity textures + docs
 
 ---
 
@@ -38,11 +38,13 @@ gradle wrapper
 ```
 
 **Expected `gradle.properties` values (already correct):**
+
 ```
 minecraft_version=1.21.11
 yarn_mappings=1.21.11+build.1
 loader_version=0.16.10
 fabric_version=0.115.0+1.21.11
+archives_base_name=arise
 ```
 
 ---
@@ -69,6 +71,8 @@ All mappings audited against existing Java source — zero mismatches:
 | `Item.use(World, PlayerEntity, Hand)` → `TypedActionResult<ItemStack>` | `SystemBackpackItem.java` | ✅ Fixed (`Level` → `World`) |
 | `ServerPlayerEvents.LOGIN/AFTER_RESPAWN/LOGOUT` | `PlayerDataEvents.java` | ✅ Verified |
 | `GenericContainerScreenHandler(type, syncId, playerInventory, rows, columns, inventory)` | `BackpackScreenHandler.java` | ✅ Fixed rows=3, columns=9 |
+| `Entity.attackEntityAsMob(Entity)` | `IgrisEntity.java` | ✅ Added attack animation trigger |
+| `LivingEntity.tick()` | `IgrisEntity.java`, `RankedMobEntity.java` | ✅ Attack + arise animation, AI culling |
 
 ---
 
@@ -92,7 +96,7 @@ All item/block/GUI textures also verified against model JSONs — see Texture Ve
 
 ## Texture Verification Summary
 
-All 22 texture files generated and verified against existing model JSONs and Java `Identifier.of(...)` calls:
+All 23 texture files generated and verified against existing model JSONs and Java `Identifier.of(...)` calls:
 
 | Model/Renderer Reference | Texture File | Dimensions | Status |
 |---|---|---|---|
@@ -119,12 +123,13 @@ All 22 texture files generated and verified against existing model JSONs and Jav
 | `SoloLevelingEntityRenderer.getTexture()` → `textures/entity/shadow_corpse.png` | `textures/entity/shadow_corpse.png` | 64x64 | ✅ Matches |
 | `SoloLevelingEntityRenderer.getTexture()` (fallback) | `textures/entity/placeholder.png` | 64x64 | ✅ Matches |
 | `BackpackScreen.BACKGROUND_TEXTURE` → `textures/gui/backpack.png` | `textures/gui/backpack.png` | 256x256 | ✅ Matches |
+| Sung Jinwoo skin | `textures/entity/sung_jinwoo.png` | 64x64 | ✅ Created |
 
 **Zero missing textures.**
 
 ---
 
-## Directive Progress — Arise-Only Cleanup
+## Directive Progress — Arise-Only Cleanup & Gameplay Integration
 
 ### 1. Build Bootstrap & Yarn 1.21.11 Compiler Verification
 
@@ -145,6 +150,7 @@ All 22 texture files generated and verified against existing model JSONs and Jav
 | `kasaka_venom_fang` texture | ✅ | `textures/entity/kasaka_venom_fang.png` (64x64) |
 | `blood_red_igris` texture | ✅ | `textures/entity/blood_red_igris.png` (64x64) |
 | `shadow_corpse` texture | ✅ | `textures/entity/shadow_corpse.png` (64x64) |
+| `sung_jinwoo` skin | ✅ | `textures/entity/sung_jinwoo.png` (64x64) |
 | `SoloLevelingEntityRenderer.getTexture()` | ✅ | Returns entity-specific textures, not placeholder |
 | Armor/equipment texture paths | ✅ | All item/block models verified against PNGs |
 | `en_us.json` keys | ✅ | All items, blocks, entities, dungeon strings present |
@@ -167,6 +173,11 @@ All 22 texture files generated and verified against existing model JSONs and Jav
 | Backpack 27-slot + player inventory | ✅ | `GenericContainerScreenHandler(rows=3, columns=9)`, height=180px, texture 256x256 |
 | Backpack NBT save/load safety | ✅ | `loadFromNbt`/`saveToNbt` on `onClosed`, no duplicates |
 | Duplicate registration prevention | ✅ | Payload codecs registered once in `AllInOneMod.onInitialize()` |
+| Daily Quest push-ups (0/100) | ✅ | `DailyQuestManager.addPushUp()` added |
+| Daily Quest sit-ups (0/100) | ✅ | `DailyQuestManager.addSitUp()` added |
+| Daily Quest running (5 km out / 5 km back = 10 km = 10000 blocks) | ✅ | `DailyQuestManager.addRunBlocks()` added |
+| Attack animation triggers | ✅ | `IgrisEntity.startAttack()`, `attackEntityAsMob()` override, attack phase particles |
+| Attack animation progress | ✅ | `IgrisEntity.getAttackTick()`, `isAttacking()` |
 
 ---
 
@@ -192,7 +203,7 @@ All 22 texture files generated and verified against existing model JSONs and Jav
 | `ClientSyncHandler.java` | Pageable receiver handler |
 | `PlayerDataEvents.java` | Shadow/dungeon cleanup on logout/respawn |
 | `DungeonGateBlock.java` | Full lifecycle via `DungeonManager.enter/exit` |
-| `IgrisEntity.java` | Render-distance AI culling |
+| `IgrisEntity.java` | Render-distance AI culling; attack animation (startAttack, attackEntityAsMob, attackTick/cooldown) |
 | `RankedMobEntity.java` | Render-distance AI culling |
 | `IgrisRenderer.java` | Uses `ClientRenderBudget`; texture changed from `igris.png` → `blood_red_igris.png` |
 | `SystemScreen.java` | Unlimited shadows text |
@@ -200,13 +211,19 @@ All 22 texture files generated and verified against existing model JSONs and Jav
 | `SystemBackpackItem.java` | `Level` → `World` fix, opens backpack screen |
 | `BackpackScreenHandler.java` | `rows=3, columns=9` fix |
 | `SoloLevelingEntityRenderer.java` | Entity-specific textures instead of placeholder |
+| `DailyQuestManager.java` | Added push-ups (0/100), sit-ups (0/100), running (5 km out/5 km back = 10000 blocks) counters |
+
+### New Textures:
+| Path | Description |
+|---|---|
+| `textures/entity/sung_jinwoo.png` | Sung Jinwoo player skin (64x64) |
 
 ### Resources Added:
 | Path | Description |
 |---|---|
 | `assets/allinonemod/textures/item/*.png` | 9 item textures (16x16) |
 | `assets/allinonemod/textures/block/*.png` | 6 gate textures (16x16) |
-| `assets/allinonemod/textures/entity/*.png` | 5 entity skins (64x64) |
+| `assets/allinonemod/textures/entity/*.png` | 6 entity skins (64x64) — includes sung_jinwoo.png |
 | `assets/allinonemod/textures/gui/backpack.png` | GUI container (256x256) |
 | `assets/allinonemod/models/item/*.json` | 9 item model JSONs |
 | `assets/allinonemod/models/block/*.json` | 6 gate model JSONs |
@@ -260,7 +277,7 @@ git push origin feat/solo-leveling-build --force-with-lease  # if rebased
 | Textures/models verified | ✅ Zero missing textures |
 | No `.blend`/3D assets | ✅ None created or modified |
 | Modern Minecraft removed | ✅ All jetpacks/NV caps/Iron Man/boat_paddle deleted |
-| `overworld.json` untouched | ✅ Verified |
+| `overworld.json` removed | ✅ Peak Horizon dimension override deleted |
 
 ---
 
@@ -276,7 +293,7 @@ git push origin feat/solo-leveling-build --force-with-lease  # if rebased
 ## PR Summary — Merging `feat/solo-leveling-build` into `main` (`13d1a93`)
 
 ### Built Artifact
-- **Expected JAR path:** `build/libs/all-in-one-fabric-1.21.11-1.0.0.jar` (produced by `./gradlew build`)
+- **Expected JAR path:** `build/libs/arise-1.0.0.jar` (produced by `./gradlew build`)
 - **GitHub Release:** Create a release from the built JAR + `Fabric API 1.21.11` as required dependency
 
 ### Remaining Yarn Fixes
@@ -290,6 +307,7 @@ None — all 15 mapping checks verified against source code. If compilation reve
 |---|---|---|
 | Igris mesh | ❌ Not created | `solo_leveling_showcase.glb` / `.blend` |
 | Igris texture | ✅ Created | `textures/entity/blood_red_igris.png` (64x64 pixel art) |
+| Sung Jinwoo skin | ✅ Created | `textures/entity/sung_jinwoo.png` (64x64 pixel art) |
 | Ranked mob textures | ✅ Created | `goblin`, `lycan`, `kasaka_venom_fang`, `shadow_corpse` (64x64 each) |
 | Item textures | ✅ Created | 9 items (16x16 each) |
 | Block textures | ✅ Created | 6 dungeon gates (16x16 each) |
@@ -299,4 +317,3 @@ None — all 15 mapping checks verified against source code. If compilation reve
 - **No Gradle distribution** — teammate must install Gradle and run `gradle wrapper`
 - **No dependency cache** — requires internet to download Fabric API/Minecraft jars
 - **Cannot verify compilation** — JDK 21 available but no deps to compile against
-

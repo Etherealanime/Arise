@@ -6,6 +6,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.Entity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -37,9 +38,16 @@ public class IgrisEntity extends LivingEntity {
     private static final int T_DETONATION = 40;
     private static final int T_SHADOW_EXTRACTION = 50;
 
+    private static final int ATTACK_TOTAL = 20;
+    private static final int ATTACK_COOLDOWN = 40;
+
     private int ariseTick = 0;
     private ArisePhase arisePhase = ArisePhase.IDLE;
     private boolean arising = false;
+
+    private int attackTick = 0;
+    private int attackCooldown = 0;
+    private boolean attacking = false;
 
     public IgrisEntity(EntityType<? extends LivingEntity> type, World world) {
         super(type, world);
@@ -108,6 +116,19 @@ public class IgrisEntity extends LivingEntity {
             arising = false;
             ariseTick = 0;
         }
+
+        // ---- Attack animation ----
+        if (attackCooldown > 0) {
+            attackCooldown--;
+        }
+        if (attackTick > 0) {
+            attackTick--;
+            if (attackTick == ATTACK_TOTAL / 2) {
+                // Mid-attack: strike effect
+                sw.spawnParticles(ParticleTypes.SWEEP_ATTACK, getX(), getY() + 1.0, getZ(), 8, 0.5, 0.5, 0.5, 0.1);
+                sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_IRON_GOLEM_ATTACK, SoundCategory.HOSTILE, 1.0f, 1.0f);
+            }
+        }
     }
 
     public ArisePhase getArisePhase() {
@@ -120,6 +141,36 @@ public class IgrisEntity extends LivingEntity {
 
     public boolean isArising() {
         return arising;
+    }
+
+    /** Start an attack animation. Call from attack logic. */
+    public void startAttack() {
+        if (!attacking && attackCooldown <= 0) {
+            attacking = true;
+            attackTick = ATTACK_TOTAL;
+            attackCooldown = ATTACK_COOLDOWN;
+        }
+    }
+
+    public boolean isAttacking() {
+        return attacking;
+    }
+
+    public int getAttackTick() {
+        return attackTick;
+    }
+
+    @Override
+    public boolean attackEntityAsMob(Entity target) {
+        startAttack();
+        boolean result = super.attackEntityAsMob(target);
+        if (result) {
+            ServerWorld sw = getServerWorld();
+            if (sw != null) {
+                sw.spawnParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 0.5, target.getZ(), 4, 0.3, 0.3, 0.3, 0.1);
+            }
+        }
+        return result;
     }
 
     /** Register attributes hook (called from AllInOneMod). */

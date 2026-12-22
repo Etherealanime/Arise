@@ -10,7 +10,7 @@
     "homepage": "https://github.com/Etherealanime/Arise",
     "issues": "https://github.com/Etherealanime/Arise/issues"
   },
-  "icon": "assets/allinonemod/textures/item/kasaka_fang.png",
+  "icon": "allinonemod:textures/item/kasaka_fang.png",
   "environment": "*",
   "entrypoints": {
     "main": ["com.allinonemod.AllInOneMod"],

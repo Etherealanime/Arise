@@ -23,30 +23,48 @@ public class DailyQuestManager {
 
     private static final Map<UUID, QuestState> STATES = new java.util.concurrent.ConcurrentHashMap<>();
 
-    public record QuestState(int sprintBlocks, int kills, int reps, boolean completed) {
+    public record QuestState(int sprintBlocks, int kills, int reps, int pushUps, int sitUps, int runBlocks, boolean completed) {
         public QuestState {
         }
     }
 
     public static QuestState get(ServerPlayerEntity player) {
-        return STATES.computeIfAbsent(player.getUuid(), k -> new QuestState(0, 0, 0, false));
+        return STATES.computeIfAbsent(player.getUuid(), k -> new QuestState(0, 0, 0, 0, 0, 0, false));
     }
 
     public static void addSprintBlocks(ServerPlayerEntity player, int blocks) {
         var s = get(player);
-        STATES.put(player.getUuid(), new QuestState(s.sprintBlocks() + blocks, s.kills(), s.reps(), s.completed()));
+        STATES.put(player.getUuid(), new QuestState(s.sprintBlocks() + blocks, s.kills(), s.reps(), s.pushUps(), s.sitUps(), s.runBlocks(), s.completed()));
         checkComplete(player);
     }
 
     public static void addKill(ServerPlayerEntity player) {
         var s = get(player);
-        STATES.put(player.getUuid(), new QuestState(s.sprintBlocks(), s.kills() + 1, s.reps(), s.completed()));
+        STATES.put(player.getUuid(), new QuestState(s.sprintBlocks(), s.kills() + 1, s.reps(), s.pushUps(), s.sitUps(), s.runBlocks(), s.completed()));
         checkComplete(player);
     }
 
     public static void addRep(ServerPlayerEntity player) {
         var s = get(player);
-        STATES.put(player.getUuid(), new QuestState(s.sprintBlocks(), s.kills(), s.reps() + 1, s.completed()));
+        STATES.put(player.getUuid(), new QuestState(s.sprintBlocks(), s.kills(), s.reps() + 1, s.pushUps(), s.sitUps(), s.runBlocks(), s.completed()));
+        checkComplete(player);
+    }
+
+    public static void addPushUp(ServerPlayerEntity player) {
+        var s = get(player);
+        STATES.put(player.getUuid(), new QuestState(s.sprintBlocks(), s.kills(), s.reps(), s.pushUps() + 1, s.sitUps(), s.runBlocks(), s.completed()));
+        checkComplete(player);
+    }
+
+    public static void addSitUp(ServerPlayerEntity player) {
+        var s = get(player);
+        STATES.put(player.getUuid(), new QuestState(s.sprintBlocks(), s.kills(), s.reps(), s.pushUps(), s.sitUps() + 1, s.runBlocks(), s.completed()));
+        checkComplete(player);
+    }
+
+    public static void addRunBlocks(ServerPlayerEntity player, int blocks) {
+        var s = get(player);
+        STATES.put(player.getUuid(), new QuestState(s.sprintBlocks(), s.kills(), s.reps(), s.pushUps(), s.sitUps(), s.runBlocks() + blocks, s.completed()));
         checkComplete(player);
     }
 
@@ -55,9 +73,10 @@ public class DailyQuestManager {
         if (s.completed()) {
             return;
         }
-        boolean done = s.sprintBlocks() >= 500 && s.kills() >= 10 && s.reps() >= 20;
+        boolean done = s.sprintBlocks() >= 500 && s.kills() >= 10 && s.reps() >= 20
+                && s.pushUps() >= 100 && s.sitUps() >= 100 && s.runBlocks() >= 10000;
         if (done) {
-            STATES.put(player.getUuid(), new QuestState(s.sprintBlocks(), s.kills(), s.reps(), true));
+            STATES.put(player.getUuid(), new QuestState(s.sprintBlocks(), s.kills(), s.reps(), s.pushUps(), s.sitUps(), s.runBlocks(), true));
             PlayerProgression.addXp(player, 100);
             player.sendMessage(Text.literal("§b[SYSTEM] §aDaily Quest Complete! §e+100 XP"));
         }
@@ -70,6 +89,6 @@ public class DailyQuestManager {
             PlayerProgression.addFatigue(player, 20);
             player.sendMessage(Text.literal("§c[SYSTEM] Daily quest skipped. Penalty Zone: +20 fatigue."));
         }
-        STATES.put(player.getUuid(), new QuestState(0, 0, 0, false));
+        STATES.put(player.getUuid(), new QuestState(0, 0, 0, 0, 0, 0, false));
     }
 }

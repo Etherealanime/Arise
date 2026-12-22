@@ -26,6 +26,7 @@ import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityType;
@@ -216,6 +217,30 @@ public class AllInOneMod implements ModInitializer {
         DUNGEON_KEY_S = registerItem("dungeon_key_s", new DungeonKeyItem(new Item.Settings(), DungeonGateBlock.Rank.S));
         MANA_POTION = registerItem("mana_potion", new ManaPotionItem(new Item.Settings()));
         SYSTEM_BACKPACK = registerItem("system_backpack", new SystemBackpackItem(new Item.Settings()));
+
+        // Creative tab registration for all items and blocks
+        ItemGroupEvents.modifyItemGroup(ItemGroups.INGREDIENTS, group -> {
+            group.add(KASAKA_FANG);
+            group.add(SPRINT_TRACKER_RING);
+            group.add(TRAINING_MAT);
+            group.add(SYSTEM_TABLET);
+            group.add(DUNGEON_KEY_E);
+            group.add(DUNGEON_KEY_D);
+            group.add(DUNGEON_KEY_C);
+            group.add(DUNGEON_KEY_B);
+            group.add(DUNGEON_KEY_A);
+            group.add(DUNGEON_KEY_S);
+            group.add(MANA_POTION);
+            group.add(SYSTEM_BACKPACK);
+        });
+        ItemGroupEvents.modifyItemGroup(ItemGroups.BUILDING_BLOCKS, group -> {
+            group.add(E_GATE);
+            group.add(D_GATE);
+            group.add(C_GATE);
+            group.add(B_GATE);
+            group.add(A_GATE);
+            group.add(S_GATE);
+        });
 
         // Register backpack screen handler
         BackpackScreenHandler.register();

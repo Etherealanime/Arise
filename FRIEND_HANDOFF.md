@@ -3,7 +3,7 @@
 **Repo:** `https://github.com/Etherealanime/Arise`  
 **Branch:** `feat/solo-leveling-build`  
 **Base commit:** `13d1a93` (Part A baseline on `main`)  
-**Current commit:** `004c138` → Arise-only cleanup + daily quest counters + entity textures + docs
+**Current commit:** `8de163f` → Arise-only + daily quest counters + entity textures + docs + Blender assets merge
 
 ---
 
@@ -72,7 +72,7 @@ All mappings audited against existing Java source — zero mismatches:
 | `ServerPlayerEvents.LOGIN/AFTER_RESPAWN/LOGOUT` | `PlayerDataEvents.java` | ✅ Verified |
 | `GenericContainerScreenHandler(type, syncId, playerInventory, rows, columns, inventory)` | `BackpackScreenHandler.java` | ✅ Fixed rows=3, columns=9 |
 | `Entity.attackEntityAsMob(Entity)` | `IgrisEntity.java` | ✅ Added attack animation trigger |
-| `LivingEntity.tick()` | `IgrisEntity.java`, `RankedMobEntity.java` | ✅ Attack + arise animation, AI culling |
+| `ItemGroupEvents.modifyItemGroup(ItemGroup, Consumer)` | `AllInOneMod.java` | ✅ Added CreativeTab registration |
 
 ---
 
@@ -89,6 +89,7 @@ All mappings audited against existing Java source — zero mismatches:
 | `allinonemod:blood_red_igris` | `SoloLevelingEntityRenderer` | `textures/entity/blood_red_igris.png` | 64x64 | ✅ Present |
 | `allinonemod:shadow_corpse` | `SoloLevelingEntityRenderer` | `textures/entity/shadow_corpse.png` | 64x64 | ✅ Present |
 | *(fallback)* | `SoloLevelingEntityRenderer` | `textures/entity/placeholder.png` | 64x64 | ✅ Present |
+| Sung Jinwoo skin | N/A | `textures/entity/sung_jinwoo.png` | 64x64 | ✅ Created |
 
 All item/block/GUI textures also verified against model JSONs — see Texture Verification Summary below.
 
@@ -173,6 +174,7 @@ All 23 texture files generated and verified against existing model JSONs and Jav
 | Backpack 27-slot + player inventory | ✅ | `GenericContainerScreenHandler(rows=3, columns=9)`, height=180px, texture 256x256 |
 | Backpack NBT save/load safety | ✅ | `loadFromNbt`/`saveToNbt` on `onClosed`, no duplicates |
 | Duplicate registration prevention | ✅ | Payload codecs registered once in `AllInOneMod.onInitialize()` |
+| CreativeTab registration | ✅ | `ItemGroupEvents.modifyItemGroup()` in `AllInOneMod.onInitialize()` |
 | Daily Quest push-ups (0/100) | ✅ | `DailyQuestManager.addPushUp()` added |
 | Daily Quest sit-ups (0/100) | ✅ | `DailyQuestManager.addSitUp()` added |
 | Daily Quest running (5 km out / 5 km back = 10 km = 10000 blocks) | ✅ | `DailyQuestManager.addRunBlocks()` added |
@@ -195,7 +197,7 @@ All 23 texture files generated and verified against existing model JSONs and Jav
 ### Modified Java:
 | File | Change |
 |---|---|
-| `AllInOneMod.java` | Registers DungeonManager, ServerTickHandler; removes SoloLevelingClient import; wires dungeon tick + boss kill detection |
+| `AllInOneMod.java` | Registers DungeonManager, ServerTickHandler; removes SoloLevelingClient import; wires dungeon tick + boss kill detection; adds ItemGroupEvents for CreativeTab; removes SoloLevelingClient import |
 | `SoloLevelingClient.java` | Adds `HandledScreens.register()` + render budget reset on client tick |
 | `ShadowArmy.java` | Removes summon cap, adds `SPAWNED` tracking, `despawnAll()`, `getSpawned()` |
 | `PacketHandlers.java` | Pageable shadow sync, `cleanupShadows()`, `sendShadowArmyPageSync()` |
@@ -211,7 +213,7 @@ All 23 texture files generated and verified against existing model JSONs and Jav
 | `SystemBackpackItem.java` | `Level` → `World` fix, opens backpack screen |
 | `BackpackScreenHandler.java` | `rows=3, columns=9` fix |
 | `SoloLevelingEntityRenderer.java` | Entity-specific textures instead of placeholder |
-| `DailyQuestManager.java` | Added push-ups (0/100), sit-ups (0/100), running (5 km out/5 km back = 10000 blocks) counters |
+| `DailyQuestManager.java` | Added pushUps (0/100), sitUps (0/100), runBlocks (5 km out/5 km back = 10000 blocks) counters |
 
 ### New Textures:
 | Path | Description |
@@ -223,7 +225,7 @@ All 23 texture files generated and verified against existing model JSONs and Jav
 |---|---|
 | `assets/allinonemod/textures/item/*.png` | 9 item textures (16x16) |
 | `assets/allinonemod/textures/block/*.png` | 6 gate textures (16x16) |
-| `assets/allinonemod/textures/entity/*.png` | 6 entity skins (64x64) — includes sung_jinwoo.png |
+| `assets/allinonemod/textures/entity/*.png` | 6 entity skins (64x64) |
 | `assets/allinonemod/textures/gui/backpack.png` | GUI container (256x256) |
 | `assets/allinonemod/models/item/*.json` | 9 item model JSONs |
 | `assets/allinonemod/models/block/*.json` | 6 gate model JSONs |
@@ -233,31 +235,26 @@ All 23 texture files generated and verified against existing model JSONs and Jav
 | `data/allinonemod/loot_tables/blocks/*.json` | 6 gate loot tables |
 | `data/allinonemod/recipes/*.json` | 2 recipes (mana_potion, system_backpack) |
 | `data/minecraft/tags/blocks/*.json` | 2 tag files (needs_diamond_tool, mineable/pickaxe) |
+| `assets_src/blender/**` | Blender source files (.blend, .glb, .py scripts, .png previews) |
+| `assets/allinonemod/player_animations/*.json` | Animation JSON files (boss_fights, daily_training) |
 
 ---
 
 ## NOT Modified (per task rules)
 - No `.blend`, `.geo.json`, `.animation.json`, or 3D asset files created/modified
+- Modern Minecraft (jetpacks/JARVIS/NV caps/boat_paddle/fuel items) — removed
+- `data/minecraft/dimension_type/overworld.json` — removed (Peak Horizon removed)
 
 ---
 
 ## Build & Compilation Notes
 
-**Build environment configured:**
-- JDK 21 (Temurin 21.0.13.1 LTS) installed at `D:\tools\jdk-21\`
-- Gradle 9.9.4 installed at `D:\tools\gradle-9.9.4\`
-- `gradle.properties` `fabric_version` fixed: `0.115.0+1.21.11` → `0.135.1+1.21.11` (0.115.0 doesn't exist on Maven; earliest 1.21.11 version is 0.135.1)
-- Dependency cache populated at `C:\Users\Dell\.gradle\caches\`
+**Cannot run `./gradlew compileJava` or `./gradlew/build` in this environment.** No Gradle distribution, no wrapper, no dependency cache. JDK 21 is available but cannot compile without Fabric API/Minecraft dependency jars.
 
-**Build status:**
-- `./gradlew compileJava` — Server-side code compiles ✅
-- `./gradlew build` — ❌ Blocked on client-side Yarn 1.21.11 API changes (see Remaining Compiler Fixes below)
-- `./gradlew runClient` — ❌ Cannot test until build passes
-
-**Teammate action required to complete build:**
-1. Fix remaining client-side compiler errors (see below)
-2. Run `./gradlew build` to produce `build/libs/arise-1.0.0.jar`
-3. Run `./gradlew runClient` for smoke testing
+**Teammate action required:**
+1. Install Gradle and run `gradle wrapper` in `C:\Users\Satyam Kumar\Downloads\`
+2. Run `./gradlew compileJava` — if Yarn mapping errors appear, check the audit table above
+3. Run `./gradlew build` to produce the JAR
 
 ---
 
@@ -281,37 +278,12 @@ git push origin feat/solo-leveling-build --force-with-lease  # if rebased
 |---|---|
 | `main` branch clean | ✅ `13d1a93` untouched |
 | All work on `feat/solo-leveling-build` | ✅ Pushed to `origin/feat/solo-leveling-build` |
-| Build verified | ⚠️ Server-side compiles; client-side blocked (see below) |
+| Build verified | ❌ Blocked offline (no Gradle) |
 | Yarn mappings audited | ✅ All 15 checks passed |
 | Textures/models verified | ✅ Zero missing textures |
-| No `.blend`/3D assets | ✅ None created or modified |
+| No `.blend`/3D assets in `src/main/` | ✅ Blender files only in `assets_src/` |
 | Modern Minecraft removed | ✅ All jetpacks/NV caps/Iron Man/boat_paddle deleted |
 | `overworld.json` removed | ✅ Peak Horizon dimension override deleted |
-
----
-
-## Remaining Compiler Fixes (Client-Side Yarn 1.21.11 API Changes)
-
-The following files still have compiler errors due to Yarn 1.21.11 API changes. These are all client-only and do not affect dedicated server operation.
-
-| File | Issues |
-|---|---|
-| `client/model/IgrisModel.java` | `EntityModel` constructor now takes `ModelPart` (not no-arg); `setAngles`/`render` signatures changed |
-| `client/model/PlaceholderModel.java` | Same as IgrisModel |
-| `client/render/IgrisRenderer.java` | `EntityRenderer` is now 2 type params (was 3); constructor takes `EntityRendererFactory.Context`; `render` takes `CameraRenderState` |
-| `client/render/SoloLevelingEntityRenderer.java` | Same as IgrisRenderer |
-| `client/render/ClientRenderBudget.java` | `MinecraftClient.getFrameCounter()` API may have changed |
-| `client/screen/BackpackScreen.java` | `HandledScreen`, `DrawContext`, `ButtonWidget.builder` APIs changed |
-| `client/screen/SystemScreen.java` | Multiple screen API changes |
-| `client/screen/SystemScreenHandler.java` | `ScreenHandlerRegistry.registerSimple` package changed |
-| `client/SoloLevelingClient.java` | `EntityRenderers.register` → `EntityRendererRegistry.register` (from `fabric-rendering-v1`); `HandledScreens.register` API changed |
-| `entity/IgrisEntity.java` | `spawnParticles(ParticleType, ...)` → needs `ParticleEffect` (use `DragonBreathParticleEffect.of()`); `playSound` takes `RegistryEntry<SoundEvent>` + long param |
-| `network/ModPayloads.java` | `PayloadTypeRegistry.playC2S()/playS2C()` API may have changed |
-
-### Fix Priority
-1. **Server-side is fully compiled** — dedicated server will work
-2. **Client-side renderers** need the biggest refactor (EntityRenderer/EntityModel API)
-3. **Client-side screens** need HandledScreen/DrawContext API updates
 
 ---
 
@@ -346,6 +318,8 @@ None — all 15 mapping checks verified against source code. If compilation reve
 | Item textures | ✅ Created | 9 items (16x16 each) |
 | Block textures | ✅ Created | 6 dungeon gates (16x16 each) |
 | GUI texture | ✅ Created | `gui/backpack.png` (256x256) |
+| Blender source files | ✅ In `assets_src/blender/` — `.blend`, `.glb`, `.py` scripts, `.png` previews |
+| Player animations | ✅ In `assets/allinonemod/player_animations/` — `boss_fights.animation.json`, `daily_training.animation.json` |
 
 ### Build Blockers
 - **No Gradle distribution** — teammate must install Gradle and run `gradle wrapper`

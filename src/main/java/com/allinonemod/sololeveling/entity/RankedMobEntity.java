@@ -6,7 +6,6 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -60,7 +59,7 @@ public abstract class RankedMobEntity extends LivingEntity {
         }
 
         // Render-distance scoped AI culling.
-        ServerWorld sw = (ServerWorld) getWorld();
+        ServerWorld sw = (ServerWorld) getEntityWorld();
         int renderDistance = sw.getChunkManager().getRenderDistance();
         double cullDistSq = (renderDistance * 16.0) * (renderDistance * 16.0);
 
@@ -99,7 +98,7 @@ public abstract class RankedMobEntity extends LivingEntity {
     @Override
     public void onDeath(DamageSource source) {
         super.onDeath(source);
-        if (source.getAttacker() instanceof PlayerEntity player) {
+        if (source.getAttacker() instanceof ServerPlayerEntity player) {
             com.allinonemod.sololeveling.progression.PlayerProgression.addKillXp(player, rank.tier * 5);
         }
     }
@@ -115,7 +114,7 @@ public abstract class RankedMobEntity extends LivingEntity {
 
     protected static EntityType<?> build(String name, EntityType.EntityFactory<?> factory, Rank rank) {
         RegistryKey<EntityType<?>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, id(name));
-        EntityType<?> type = EntityType.Builder.create(net.minecraft.entity.EntityClassification.MONSTER, factory)
+        EntityType<?> type = EntityType.Builder.create(factory, net.minecraft.entity.SpawnGroup.MONSTER)
                 .dimensions(0.6f, 1.8f)
                 .build(key);
         return Registry.register(Registries.ENTITY_TYPE, key, type);

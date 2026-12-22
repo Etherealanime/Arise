@@ -18,13 +18,13 @@ import net.minecraft.client.util.InputUtil;
 public class KeyBindings {
     public static final KeyBinding OPEN_TABLET = KeyBindingHelper.registerKeyBinding(
             new KeyBinding("key.allinonemod.open_tablet", InputUtil.Type.KEYSYM,
-                    org.lwjgl.glfw.GLFW.GLFW_KEY_T, "category.allinonemod.sololeveling"));
+                    org.lwjgl.glfw.GLFW.GLFW_KEY_T, KeyBinding.Category.MISC));
     public static final KeyBinding SUMMON_SHADOW = KeyBindingHelper.registerKeyBinding(
             new KeyBinding("key.allinonemod.summon_shadow", InputUtil.Type.KEYSYM,
-                    org.lwjgl.glfw.GLFW.GLFW_KEY_G, "category.allinonemod.sololeveling"));
+                    org.lwjgl.glfw.GLFW.GLFW_KEY_G, KeyBinding.Category.MISC));
     public static final KeyBinding EXTRACT_SHADOW = KeyBindingHelper.registerKeyBinding(
             new KeyBinding("key.allinonemod.extract_shadow", InputUtil.Type.KEYSYM,
-                    org.lwjgl.glfw.GLFW.GLFW_KEY_H, "category.allinonemod.sololeveling"));
+                    org.lwjgl.glfw.GLFW.GLFW_KEY_H, KeyBinding.Category.MISC));
 
     private KeyBindings() {
     }

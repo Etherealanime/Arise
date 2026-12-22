@@ -34,19 +34,22 @@ public final class PlayerShadowData {
         }
         List<ShadowEntry> army = ShadowArmy.getArmy(player);
         army.clear();
-        var list = tag.getList(NBT_SHADOWS, 10); // compound list
+        var list = tag.getListOrEmpty(NBT_SHADOWS); // compound list
         for (int i = 0; i < list.size(); i++) {
             NbtCompound e = list.getCompound(i);
-            Rank rank = Rank.valueOf(e.getString(NBT_RANK));
+            long most = e.getLong(NBT_UUID + "Most", 0L);
+            long least = e.getLong(NBT_UUID + "Least", 0L);
+            java.util.UUID uuid = new java.util.UUID(most, least);
+            Rank rank = Rank.valueOf(e.getString(NBT_RANK, "E"));
             army.add(new ShadowEntry(
-                    e.getUuid(NBT_UUID),
-                    e.getString(NBT_TYPE),
+                    uuid,
+                    e.getString(NBT_TYPE, ""),
                     rank,
-                    e.getInt(NBT_LEVEL),
-                    e.getInt(NBT_XP),
-                    e.getInt(NBT_MAX_HEALTH),
-                    e.getInt(NBT_ATTACK),
-                    e.getBoolean(NBT_SUMMONED)
+                    e.getInt(NBT_LEVEL, 1),
+                    e.getInt(NBT_XP, 0),
+                    e.getInt(NBT_MAX_HEALTH, rank.baseHealth()),
+                    e.getInt(NBT_ATTACK, 4),
+                    e.getBoolean(NBT_SUMMONED, false)
             ));
         }
     }
@@ -56,7 +59,8 @@ public final class PlayerShadowData {
         var list = new net.minecraft.nbt.NbtList();
         for (ShadowEntry e : army) {
             NbtCompound c = new NbtCompound();
-            c.putUuid(NBT_UUID, e.uuid());
+            c.putLong(NBT_UUID + "Most", e.uuid().getMostSignificantBits());
+            c.putLong(NBT_UUID + "Least", e.uuid().getLeastSignificantBits());
             c.putString(NBT_TYPE, e.entityType());
             c.putString(NBT_RANK, e.rank().name());
             c.putInt(NBT_LEVEL, e.level());

@@ -67,7 +67,7 @@ public final class KeybindInputHandler {
                 if (hit instanceof EntityHitResult ehr) {
                     Entity entity = ehr.getEntity();
                     if (entity.getType() == AllInOneMod.SHADOW_CORPSE) {
-                        Vec3d pos = entity.getPos();
+                        Vec3d pos = new Vec3d(entity.getX(), entity.getY(), entity.getZ());
                         ClientPlayNetworking.send(new ModPayloads.ExtractShadowPayload(
                                 (int) pos.x, (int) pos.y, (int) pos.z));
                     }

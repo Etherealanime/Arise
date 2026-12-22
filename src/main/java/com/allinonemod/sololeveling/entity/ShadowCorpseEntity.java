@@ -11,6 +11,8 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.storage.ReadView;
+import net.minecraft.storage.WriteView;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -63,7 +65,7 @@ public class ShadowCorpseEntity extends Entity {
     public void tick() {
         super.tick();
         ticksAlive++;
-        ServerWorld sw = (ServerWorld) getWorld();
+        ServerWorld sw = (ServerWorld) getEntityWorld();
         // Dark extraction particles drift upward from the corpse.
         sw.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.5, getZ(), 1, 0.1, 0.2, 0.1, 0.02);
         if (ticksAlive >= LIFETIME_TICKS) {
@@ -95,16 +97,16 @@ public class ShadowCorpseEntity extends Entity {
     }
 
     @Override
-    public void readCustomDataFromNbt(NbtCompound tag) {
-        ticksAlive = tag.getInt("TicksAlive");
-        dataTracker.set(ATTEMPTS, tag.getInt("Attempts"));
-        dataTracker.set(RANK, tag.getString("Rank"));
-        dataTracker.set(SOURCE, tag.getString("Source"));
-        dataTracker.set(OWNER, tag.getString("Owner"));
+    public void readCustomData(ReadView tag) {
+        ticksAlive = tag.getInt("TicksAlive", 0);
+        dataTracker.set(ATTEMPTS, tag.getInt("Attempts", rank.maxExtractionAttempts));
+        dataTracker.set(RANK, tag.getString("Rank", "E"));
+        dataTracker.set(SOURCE, tag.getString("Source", ""));
+        dataTracker.set(OWNER, tag.getString("Owner", ""));
     }
 
     @Override
-    public void writeCustomDataToNbt(NbtCompound tag) {
+    public void writeCustomData(WriteView tag) {
         tag.putInt("TicksAlive", ticksAlive);
         tag.putInt("Attempts", dataTracker.get(ATTEMPTS));
         tag.putString("Rank", dataTracker.get(RANK));

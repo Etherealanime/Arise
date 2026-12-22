@@ -31,8 +31,8 @@ public class SoloLevelingClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         // Force class load so self-registering keybinds / screen handler run.
-        KeyBindings.OPEN_TABLET;
-        SystemScreenHandler.TYPE;
+        var unusedKeybinds = KeyBindings.OPEN_TABLET;
+        var unusedScreenHandler = SystemScreenHandler.TYPE;
 
         // Register client tick listener for keybind input (T/G/H).
         KeybindInputHandler.register();

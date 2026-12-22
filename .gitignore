@@ -22,12 +22,12 @@ desktop.ini
 # --- Run directories (Fabric dev client/server) ---
 run/
 
-# --- 3D assets / Blender exports (hand-delivered, not built) ---
-*.glb
-*.blend
-*.blend1
-*.blend2
-*.blend3
+# --- 3D assets / Blender exports ---
+# Blend sources (.blend) and GLB exports under assets_src/ are tracked so the
+# weapon/animation assets are fully open-source on GitHub. They are NOT packaged
+# into the mod JAR (Gradle only packages src/main/resources/assets).
+# Personal reference photos are excluded below.
+assets_src/references/
 
 # --- Fabric run configs / logs ---
 *.log

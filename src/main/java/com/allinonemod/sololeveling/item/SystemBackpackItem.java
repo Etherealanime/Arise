@@ -24,7 +24,7 @@ public class SystemBackpackItem extends Item {
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity player, Hand hand) {
         ItemStack stack = player.getStackInHand(hand);
-        if (!world.isClient && BackpackScreenHandler.TYPE != null) {
+        if (!world.getEntityWorld().isClient && BackpackScreenHandler.TYPE != null) {
             SimpleInventory inventory = new SimpleInventory(27);
             BackpackScreenHandler.loadFromNbt(player, inventory);
             player.openHandledScreen(new NamedScreenHandlerFactory() {

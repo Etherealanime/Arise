@@ -16,14 +16,19 @@ public class KasakaVenomFangEntity extends RankedMobEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return LivingEntity.createLivingAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, Rank.C.baseHealth())
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 10.0)
-                .add(EntityAttributes.GENERIC_ARMOR, 4.0)
-                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.30);
+                .add(EntityAttributes.MAX_HEALTH, Rank.C.baseHealth())
+                .add(EntityAttributes.ATTACK_DAMAGE, 10.0)
+                .add(EntityAttributes.ARMOR, 4.0)
+                .add(EntityAttributes.MOVEMENT_SPEED, 0.30);
     }
 
     @Override
     protected Item createDroppedLoot() {
         return AllInOneMod.KASAKA_FANG;
+    }
+
+    @Override
+    public net.minecraft.util.Arm getMainArm() {
+        return net.minecraft.util.Arm.RIGHT;
     }
 }

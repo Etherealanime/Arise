@@ -181,15 +181,15 @@ public class PlayerProgression {
 
     public static void load(ServerPlayerEntity player, NbtCompound tag) {
         UUID id = player.getUuid();
-        LEVEL.put(id, tag.getInt(NBT_LEVEL));
-        XP.put(id, tag.getLong(NBT_XP));
-        UNSPENT.put(id, tag.getInt(NBT_UNSPENT));
-        FATIGUE.put(id, tag.getInt(NBT_FATIGUE));
-        MANA.put(id, tag.getInt(NBT_MANA));
-        MANA_MAX.put(id, tag.getInt(NBT_MANA_MAX));
+        LEVEL.put(id, tag.getInt(NBT_LEVEL, 1));
+        XP.put(id, tag.getLong(NBT_XP, 0L));
+        UNSPENT.put(id, tag.getInt(NBT_UNSPENT, 0));
+        FATIGUE.put(id, tag.getInt(NBT_FATIGUE, 0));
+        MANA.put(id, tag.getInt(NBT_MANA, getManaMax(id)));
+        MANA_MAX.put(id, tag.getInt(NBT_MANA_MAX, BASE_MANA_MAX));
         int[] stats = new int[5];
         for (int i = 0; i < 5; i++) {
-            stats[i] = tag.getInt(NBT_STATS + i);
+            stats[i] = tag.getInt(NBT_STATS + i, 0);
         }
         STATS.put(id, stats);
     }

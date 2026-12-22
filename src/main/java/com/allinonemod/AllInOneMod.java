@@ -20,22 +20,23 @@ import com.allinonemod.sololeveling.item.SystemBackpackItem;
 import com.allinonemod.sololeveling.rank.Rank;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.api.EnvType;
-import net.fabricmc.fabric.api.loader.FabricLoader;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.Block;
-import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.SpawnGroup;
 import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.SwordItem;
-import net.minecraft.item.ToolMaterials;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -54,6 +55,7 @@ import org.slf4j.LoggerFactory;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 
 public class AllInOneMod implements ModInitializer {
     public static final String MOD_ID = "allinonemod";
@@ -64,6 +66,9 @@ public class AllInOneMod implements ModInitializer {
     public static Item SPRINT_TRACKER_RING;
     public static Item TRAINING_MAT;
     public static Item SYSTEM_TABLET;
+
+    // --- Data attachment for player persistent data (replaces getPersistentData()) ---
+    public static AttachmentType<net.minecraft.nbt.NbtCompound> PLAYER_DATA_ATTACHMENT;
 
     // --- Solo Leveling entities ---
     public static EntityType<IgrisEntity> IGRIS;
@@ -99,9 +104,7 @@ public class AllInOneMod implements ModInitializer {
     private static Item register(String name, Item.Settings settings, boolean sword) {
         Identifier id = Identifier.of(MOD_ID, name);
         RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, id);
-        Item item = sword
-                ? new SwordItem(ToolMaterials.NETHERITE, settings.registryKey(key))
-                : new Item(settings.registryKey(key));
+        Item item = new Item(settings.registryKey(key));
         return Registry.register(Registries.ITEM, key, item);
     }
 
@@ -114,32 +117,42 @@ public class AllInOneMod implements ModInitializer {
 
     private static Block registerBlock(String name, Block block) {
         Identifier id = Identifier.of(MOD_ID, name);
-        RegistryKey<Block> key = RegistryKey.of(Registries.BLOCK, id);
+        RegistryKey<Block> key = RegistryKey.of(RegistryKeys.BLOCK, id);
         return Registry.register(Registries.BLOCK, key, block);
     }
 
     private static <T extends LivingEntity> EntityType<T> registerMob(String name,
-                                                                      EntityType.EntityFactory<T> factory,
-                                                                      Rank rank) {
-        RegistryKey<EntityType<T>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of(MOD_ID, name));
-        EntityType<T> type = EntityType.Builder.create(EntityClassification.MONSTER, factory)
+                                                                       EntityType.EntityFactory<T> factory,
+                                                                       Rank rank) {
+        RegistryKey<EntityType<?>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of(MOD_ID, name));
+        EntityType<?> type = EntityType.Builder.create(factory, SpawnGroup.MONSTER)
                 .dimensions(0.6f, 1.8f).build(key);
-        return Registry.register(Registries.ENTITY_TYPE, key, type);
+        @SuppressWarnings("unchecked")
+        EntityType<T> typed = (EntityType<T>) type;
+        return Registry.register(Registries.ENTITY_TYPE, key, typed);
     }
 
     private static EntityType<ShadowCorpseEntity> registerEntity(String name,
-                                                                 EntityType.EntityFactory<ShadowCorpseEntity> factory,
-                                                                 EntityClassification classification,
-                                                                 float width, float height) {
-        RegistryKey<EntityType<ShadowCorpseEntity>> key =
+                                                                  EntityType.EntityFactory<ShadowCorpseEntity> factory,
+                                                                  SpawnGroup classification,
+                                                                  float width, float height) {
+        RegistryKey<EntityType<?>> key =
                 RegistryKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of(MOD_ID, name));
-        EntityType<ShadowCorpseEntity> type = EntityType.Builder.create(classification, factory)
+        EntityType<?> type = EntityType.Builder.create(factory, classification)
                 .dimensions(width, height).build(key);
-        return Registry.register(Registries.ENTITY_TYPE, key, type);
+        @SuppressWarnings("unchecked")
+        EntityType<ShadowCorpseEntity> typed = (EntityType<ShadowCorpseEntity>) type;
+        return Registry.register(Registries.ENTITY_TYPE, key, typed);
     }
 
     @Override
     public void onInitialize() {
+        // ---- Register data attachment for player persistent data ----
+        PLAYER_DATA_ATTACHMENT = AttachmentRegistry.createPersistent(
+                Identifier.of(MOD_ID, "player_data"),
+                net.minecraft.nbt.NbtCompound.CODEC
+        );
+
         // ---- Persistence: load/save player progression & shadow army ----
         PlayerDataEvents.register();
 
@@ -150,12 +163,12 @@ public class AllInOneMod implements ModInitializer {
         ModPayloads.registerS2s(net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C());
 
         // ---- Server-only: register C2S payload receivers ----
-        if (FabricLoader.getInstance().getEnvironmentType().isServer()) {
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER) {
             PacketHandlers.registerServer();
         }
 
         // ---- Client-only: register S2C payload receivers ----
-        if (FabricLoader.getInstance().getEnvironmentType().isClient()) {
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
             com.allinonemod.sololeveling.network.client.ClientSyncHandler.registerClient();
         }
 
@@ -172,13 +185,13 @@ public class AllInOneMod implements ModInitializer {
         KASAKA_VENOM_FANG = registerMob("kasaka_venom_fang", KasakaVenomFangEntity::new, Rank.C);
         BLOOD_RED_IGRIS = registerMob("blood_red_igris", BloodRedIgrisEntity::new, Rank.S);
         SHADOW_CORPSE = registerEntity("shadow_corpse", ShadowCorpseEntity::new,
-                EntityClassification.MISC, 0.6f, 0.6f);
+                SpawnGroup.MISC, 0.6f, 0.6f);
 
-        FabricDefaultAttributeRegistry.register(IGRIS, (type) -> IgrisEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(GOBLIN, (type) -> GoblinEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(LYCAN, (type) -> LycanEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(KASAKA_VENOM_FANG, (type) -> KasakaVenomFangEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(BLOOD_RED_IGRIS, (type) -> BloodRedIgrisEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(IGRIS, IgrisEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(GOBLIN, GoblinEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(LYCAN, LycanEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(KASAKA_VENOM_FANG, KasakaVenomFangEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(BLOOD_RED_IGRIS, BloodRedIgrisEntity.createAttributes());
 
         // Solo Leveling dungeon gates (+ matching block items)
         E_GATE = registerBlock("e_gate", new DungeonGateBlock(Block.Settings.create(), DungeonGateBlock.Rank.E));
@@ -211,7 +224,7 @@ public class AllInOneMod implements ModInitializer {
 
         // Right-click actions
         UseItemCallback.EVENT.register((player, world, hand) -> {
-            if (!world.isClient && player instanceof ServerPlayerEntity sp) {
+            if (!world.isClient() && player instanceof ServerPlayerEntity sp) {
                 ItemStack stack = sp.getStackInHand(hand);
                 Item item = stack.getItem();
 
@@ -239,12 +252,12 @@ public class AllInOneMod implements ModInitializer {
         });
 
         // XP on mob kills
-        ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((world, entity, killed) -> {
-            if (entity instanceof ServerPlayerEntity sp && killed instanceof com.allinonemod.sololeveling.entity.RankedMobEntity rm) {
+        ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((world, entity, killedEntity, damageSource) -> {
+            if (entity instanceof ServerPlayerEntity sp && killedEntity instanceof com.allinonemod.sololeveling.entity.RankedMobEntity rm) {
                 com.allinonemod.sololeveling.quest.DailyQuestManager.addKill(sp);
                 com.allinonemod.sololeveling.progression.PlayerProgression.addKillXp(sp, rm.getRank().tier);
                 // Boss clear detection for dungeon lifecycle
-                if (killed instanceof com.allinonemod.sololeveling.entity.BloodRedIgrisEntity) {
+                if (killedEntity instanceof com.allinonemod.sololeveling.entity.BloodRedIgrisEntity) {
                     com.allinonemod.sololeveling.dungeon.DungeonManager.markBossCleared(sp);
                 }
             } else if (entity instanceof ServerPlayerEntity sp) {
@@ -280,7 +293,7 @@ public class AllInOneMod implements ModInitializer {
     }
 
     private static void summonIgris(ServerPlayerEntity sp) {
-        ServerWorld sw = sp.getServerWorld();
+        ServerWorld sw = sp.getEntityWorld();
         IgrisEntity igris = IGRIS.create(sw, SpawnReason.EVENT);
         if (igris != null) {
             igris.refreshPositionAndAngles(sp.getX() + 2, sp.getY(), sp.getZ(), sp.getYaw(), 0);

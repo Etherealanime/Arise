@@ -55,10 +55,10 @@ public class IgrisEntity extends LivingEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return LivingEntity.createLivingAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 360.0)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 12.0)
-                .add(EntityAttributes.GENERIC_ARMOR, 8.0)
-                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.30);
+                .add(EntityAttributes.MAX_HEALTH, 360.0)
+                .add(EntityAttributes.ATTACK_DAMAGE, 12.0)
+                .add(EntityAttributes.ARMOR, 8.0)
+                .add(EntityAttributes.MOVEMENT_SPEED, 0.30);
     }
 
     public void startArise() {
@@ -176,5 +176,10 @@ public class IgrisEntity extends LivingEntity {
     /** Register attributes hook (called from AllInOneMod). */
     public static void registerAttributes() {
         // registration done in AllInOneMod via FabricDefaultAttributeRegistry
+    }
+
+    @Override
+    public net.minecraft.util.Arm getMainArm() {
+        return net.minecraft.util.Arm.RIGHT;
     }
 }

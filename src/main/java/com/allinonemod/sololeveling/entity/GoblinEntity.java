@@ -15,14 +15,19 @@ public class GoblinEntity extends RankedMobEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return LivingEntity.createLivingAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, Rank.E.baseHealth())
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 3.0)
-                .add(EntityAttributes.GENERIC_ARMOR, 1.0)
-                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.28);
+                .add(EntityAttributes.MAX_HEALTH, Rank.E.baseHealth())
+                .add(EntityAttributes.ATTACK_DAMAGE, 3.0)
+                .add(EntityAttributes.ARMOR, 1.0)
+                .add(EntityAttributes.MOVEMENT_SPEED, 0.28);
     }
 
     @Override
     protected Item createDroppedLoot() {
         return net.minecraft.item.Items.ROTTEN_FLESH;
+    }
+
+    @Override
+    public net.minecraft.util.Arm getMainArm() {
+        return net.minecraft.util.Arm.RIGHT;
     }
 }

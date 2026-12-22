@@ -6,7 +6,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.ScreenHandlerType;
 import net.minecraft.screen.GenericContainerScreenHandler;
@@ -35,21 +34,21 @@ public class BackpackScreenHandler extends GenericContainerScreenHandler {
     }
 
     public BackpackScreenHandler(int syncId, PlayerInventory playerInventory, SimpleInventory inventory) {
-        super(TYPE, syncId, playerInventory, 3, 9, inventory);
+        super(TYPE, syncId, playerInventory, inventory, 3);
         this.inventory = inventory;
     }
 
     /** Load backpack contents from the player's persistent NBT. */
     public static void loadFromNbt(PlayerEntity player, SimpleInventory inventory) {
-        net.minecraft.nbt.NbtCompound tag = player.getPersistentData();
+        net.minecraft.nbt.NbtCompound tag = player.getAttached(AllInOneMod.PLAYER_DATA_ATTACHMENT);
         if (!tag.contains(NBT_BACKPACK)) {
             return;
         }
-        net.minecraft.nbt.NbtCompound invNbt = tag.getCompound(NBT_BACKPACK);
-        net.minecraft.nbt.NbtList list = invNbt.getList("Items", 10);
+        net.minecraft.nbt.NbtCompound invNbt = tag.getCompoundOrEmpty(NBT_BACKPACK);
+        net.minecraft.nbt.NbtList list = invNbt.getListOrEmpty("Items");
         for (int i = 0; i < list.size() && i < SIZE; i++) {
             net.minecraft.nbt.NbtCompound slotNbt = list.getCompound(i);
-            int slot = slotNbt.getByte("Slot");
+            int slot = slotNbt.getByte("Slot", (byte) 0);
             if (slot >= 0 && slot < SIZE) {
                 inventory.setStack(slot, ItemStack.fromNbt(slotNbt));
             }
@@ -58,7 +57,7 @@ public class BackpackScreenHandler extends GenericContainerScreenHandler {
 
     /** Save backpack contents to the player's persistent NBT. */
     public static void saveToNbt(PlayerEntity player, SimpleInventory inventory) {
-        net.minecraft.nbt.NbtCompound tag = player.getPersistentData();
+        net.minecraft.nbt.NbtCompound tag = player.getAttached(AllInOneMod.PLAYER_DATA_ATTACHMENT);
         net.minecraft.nbt.NbtCompound invNbt = new net.minecraft.nbt.NbtCompound();
         net.minecraft.nbt.NbtList list = new net.minecraft.nbt.NbtList();
         for (int i = 0; i < SIZE; i++) {
@@ -84,7 +83,7 @@ public class BackpackScreenHandler extends GenericContainerScreenHandler {
      */
     public static void register() {
         TYPE = ScreenHandlerRegistry.registerSimple(
-                new Identifier(AllInOneMod.MOD_ID, "backpack"),
+                Identifier.of(AllInOneMod.MOD_ID, "backpack"),
                 (syncId, playerInventory) -> new BackpackScreenHandler(syncId, playerInventory)
         );
     }

@@ -1,5 +1,6 @@
 package com.allinonemod.sololeveling.event;
 
+import com.allinonemod.AllInOneMod;
 import com.allinonemod.sololeveling.dungeon.DungeonManager;
 import com.allinonemod.sololeveling.network.PacketHandlers;
 import com.allinonemod.sololeveling.progression.PlayerProgression;
@@ -13,9 +14,9 @@ import net.minecraft.server.network.ServerPlayerEntity;
  * Fabric {@code ServerPlayerEvents} so levels, stats, fatigue, mana and
  * extracted shadows survive relogs and respawns.
  *
- * <p>Data is stored on the player entity's persistent NBT
- * ({@code net.minecraft.entity.Entity#getPersistentData}), which Fabric writes
- * to the player data file on logout and reads on login.
+ * <p>Data is stored on the player entity's persistent data attachment
+ * (registered in {@link AllInOneMod#PLAYER_DATA_ATTACHMENT}), which Fabric
+ * writes to the player data file on logout and reads on login.
  *
  * <p>On login/respawn, the full progression state and shadow army are synced
  * to the client via S2C payloads so {@link
@@ -28,7 +29,7 @@ public class PlayerDataEvents {
     public static void register() {
         // ---- Load on login / respawn ----
         ServerPlayerEvents.LOGIN.register((player, world) -> {
-            NbtCompound tag = player.getPersistentData();
+            NbtCompound tag = player.getAttached(AllInOneMod.PLAYER_DATA_ATTACHMENT);
             PlayerProgression.load(player, tag);
             PlayerShadowData.load(player, tag);
             PlayerProgression.resetFatigue(player);
@@ -43,7 +44,7 @@ public class PlayerDataEvents {
             PacketHandlers.cleanupShadows(oldPlayer);
             DungeonManager.cleanup(oldPlayer);
 
-            NbtCompound tag = oldPlayer.getPersistentData();
+            NbtCompound tag = oldPlayer.getAttached(AllInOneMod.PLAYER_DATA_ATTACHMENT);
             PlayerProgression.load(newPlayer, tag);
             PlayerShadowData.load(newPlayer, tag);
             // Sync full state to client after respawn
@@ -53,7 +54,7 @@ public class PlayerDataEvents {
 
         // ---- Save on logout ----
         ServerPlayerEvents.LOGOUT.register((player) -> {
-            NbtCompound tag = player.getPersistentData();
+            NbtCompound tag = player.getAttached(AllInOneMod.PLAYER_DATA_ATTACHMENT);
             PlayerProgression.save(player, tag);
             PlayerShadowData.save(player, tag);
             // Cleanup shadows and dungeon state on disconnect

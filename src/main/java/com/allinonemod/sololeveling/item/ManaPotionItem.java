@@ -23,7 +23,7 @@ public class ManaPotionItem extends Item {
 
     @Override
     public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
-        if (!world.isClient && user instanceof PlayerEntity player) {
+        if (!world.getEntityWorld().isClient && user instanceof PlayerEntity player) {
             PlayerProgression.restoreMana(player, 40);
             player.sendMessage(Text.literal(
                     "§b[SYSTEM] §aMana restored: §b" + PlayerProgression.getMana(player)

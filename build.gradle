@@ -71,14 +71,19 @@ processResources {
     filesMatching("fabric.mod.json") {
         expand "version": project.version
     }
-    // Bundle the native library under natives/<os>-<arch>/ so NativeBridge can
+    // Bundle every native library that the Rust build produced for the current
+    // host under natives/<os>-<arch>/ so NativeBridge.loadBundledNative() can
     // extract and load it from the remapped mod jar when System.loadLibrary
-    // cannot find it on java.library.path.
-    def libName = nativeLibraryName()
-    def classifier = nativeClassifier()
+    // cannot find it on java.library.path. Cross-OS note: this Gradle run only
+    // compiles the host platform's cdylib (cargoBuild has no cross-target), so
+    // on Linux/macOS hosts the windows dll (and vice versa) is simply absent
+    // from the jar; NativeBridge then degrades gracefully (no crash) and the
+    // mod runs in degraded mode until a matching native is built/bundled.
     from(rustReleaseDir) {
-        include libName
-        into "natives/${classifier}"
+        include "arise_core.dll"
+        include "libarise_core.so"
+        include "libarise_core.dylib"
+        into "natives/${nativeClassifier()}"
     }
 }
 

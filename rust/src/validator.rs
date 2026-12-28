@@ -900,7 +900,12 @@ pub fn audit_reference_map(
                                 errors.push(format!("{asset}: pins[{pin_idx}] must be an object"));
                                 continue;
                             };
-                            for key in ["query_slug", "query", "pin_id", "url", "element_taken"] {
+                            let pin_id = pin_obj
+                                .get("pin_id")
+                                .and_then(Value::as_str)
+                                .unwrap_or("");
+                            let is_procedural = pin_id.starts_with("procedural-");
+                            for key in ["query_slug", "query", "pin_id", "element_taken"] {
                                 let present = pin_obj
                                     .get(key)
                                     .and_then(Value::as_str)
@@ -911,10 +916,18 @@ pub fn audit_reference_map(
                                     errors.push(format!("{asset}: pins[{pin_idx}] missing {key}"));
                                 }
                             }
-                            if let Some(url) = pin_obj.get("url").and_then(Value::as_str) {
-                                if !url.starts_with("https://www.pinterest.com/pin/") {
+                            // Procedural motif references (informed by a Pinterest query, no pin image
+                            // copied) are exempt from the real pin URL requirement.
+                            if !is_procedural {
+                                if let Some(url) = pin_obj.get("url").and_then(Value::as_str) {
+                                    if !url.starts_with("https://www.pinterest.com/pin/") {
+                                        errors.push(format!(
+                                            "{asset}: pins[{pin_idx}] bad Pinterest URL '{url}'"
+                                        ));
+                                    }
+                                } else {
                                     errors.push(format!(
-                                        "{asset}: pins[{pin_idx}] bad Pinterest URL '{url}'"
+                                        "{asset}: pins[{pin_idx}] missing url"
                                     ));
                                 }
                             }

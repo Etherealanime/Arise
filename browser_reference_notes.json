@@ -1,65 +1,236 @@
 [
   {
+    "category": "hud_panel",
     "name": "hud_panel_ui",
+    "site": "pinterest",
     "query": "solo leveling system interface blue neon HUD panel design",
-    "motifs": [
-      "Page title: Pinterest"
-    ]
+    "url": "https://www.pinterest.com/search/pins/?q=solo%20leveling%20system%20interface%20blue%20neon%20HUD%20panel%20design",
+    "page_title": "Pinterest",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\hud_panel_hud_panel_ui_pinterest_solo_leveling_system_interface_blue_neon.png",
+    "notes": "Searched pinterest for 'solo leveling system interface blue neon HUD panel design' in category 'hud_panel'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
   },
   {
+    "category": "hud_panel",
+    "name": "hud_panel_ui",
+    "site": "opengameart",
+    "query": "fantasy UI panel blue neon game interface",
+    "url": "https://opengameart.org/search?search=fantasy%20UI%20panel%20blue%20neon%20game%20interface&type=All",
+    "page_title": "Error | OpenGameArt.org",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\hud_panel_hud_panel_ui_opengameart_fantasy_UI_panel_blue_neon_game_interfac.png",
+    "notes": "Searched opengameart for 'fantasy UI panel blue neon game interface' in category 'hud_panel'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
+  },
+  {
+    "category": "hud_divider",
     "name": "hud_divider",
+    "site": "pinterest",
     "query": "solo leveling system interface blue divider separator trim",
-    "motifs": [
-      "Page title: Pinterest"
-    ]
+    "url": "https://www.pinterest.com/search/pins/?q=solo%20leveling%20system%20interface%20blue%20divider%20separator%20trim",
+    "page_title": "Pinterest",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\hud_divider_hud_divider_pinterest_solo_leveling_system_interface_blue_divi.png",
+    "notes": "Searched pinterest for 'solo leveling system interface blue divider separator trim' in category 'hud_divider'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
   },
   {
+    "category": "hud_divider",
+    "name": "hud_divider",
+    "site": "opengameart",
+    "query": "game UI divider separator horizontal bar fantasy",
+    "url": "https://opengameart.org/search?search=game%20UI%20divider%20separator%20horizontal%20bar%20fantasy&type=All",
+    "page_title": "Error | OpenGameArt.org",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\hud_divider_hud_divider_opengameart_game_UI_divider_separator_horizontal_bar.png",
+    "notes": "Searched opengameart for 'game UI divider separator horizontal bar fantasy' in category 'hud_divider'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
+  },
+  {
+    "category": "gate_barrier",
     "name": "gate_portal",
+    "site": "pinterest",
     "query": "solo leveling gate portal magic circle red blue portal ring",
-    "motifs": [
-      "Page title: Pinterest"
-    ]
+    "url": "https://www.pinterest.com/search/pins/?q=solo%20leveling%20gate%20portal%20magic%20circle%20red%20blue%20portal%20ring",
+    "page_title": "Pinterest",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\gate_barrier_gate_portal_pinterest_solo_leveling_gate_portal_magic_circle_r.png",
+    "notes": "Searched pinterest for 'solo leveling gate portal magic circle red blue portal ring' in category 'gate_barrier'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
   },
   {
+    "category": "gate_barrier",
+    "name": "gate_portal",
+    "site": "opengameart",
+    "query": "fantasy magic portal ring circular gate game asset",
+    "url": "https://opengameart.org/search?search=fantasy%20magic%20portal%20ring%20circular%20gate%20game%20asset&type=All",
+    "page_title": "Error | OpenGameArt.org",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\gate_barrier_gate_portal_opengameart_fantasy_magic_portal_ring_circular_gate_.png",
+    "notes": "Searched opengameart for 'fantasy magic portal ring circular gate game asset' in category 'gate_barrier'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
+  },
+  {
+    "category": "boss_entity",
     "name": "baruka_entity",
+    "site": "pinterest",
     "query": "solo leveling baruka white ice blue hair agile silhouette",
-    "motifs": [
-      "Page title: Pinterest"
-    ]
+    "url": "https://www.pinterest.com/search/pins/?q=solo%20leveling%20baruka%20white%20ice%20blue%20hair%20agile%20silhouette",
+    "page_title": "Pinterest",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\boss_entity_baruka_entity_pinterest_solo_leveling_baruka_white_ice_blue_hair.png",
+    "notes": "Searched pinterest for 'solo leveling baruka white ice blue hair agile silhouette' in category 'boss_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
   },
   {
+    "category": "boss_entity",
+    "name": "baruka_entity",
+    "site": "opengameart",
+    "query": "fantasy boss character white hair blue armor game sprite",
+    "url": "https://opengameart.org/search?search=fantasy%20boss%20character%20white%20hair%20blue%20armor%20game%20sprite&type=All",
+    "page_title": "Error | OpenGameArt.org",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\boss_entity_baruka_entity_opengameart_fantasy_boss_character_white_hair_blue_a.png",
+    "notes": "Searched opengameart for 'fantasy boss character white hair blue armor game sprite' in category 'boss_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
+  },
+  {
+    "category": "boss_entity",
     "name": "kang_taeshik_entity",
+    "site": "pinterest",
     "query": "solo leveling kang taeshik purple hair dark hunter outfit",
-    "motifs": [
-      "Page title: Pinterest"
-    ]
+    "url": "https://www.pinterest.com/search/pins/?q=solo%20leveling%20kang%20taeshik%20purple%20hair%20dark%20hunter%20outfit",
+    "page_title": "Pinterest",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\boss_entity_kang_taeshik_entity_pinterest_solo_leveling_kang_taeshik_purple_hair_d.png",
+    "notes": "Searched pinterest for 'solo leveling kang taeshik purple hair dark hunter outfit' in category 'boss_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
   },
   {
+    "category": "boss_entity",
+    "name": "kang_taeshik_entity",
+    "site": "opengameart",
+    "query": "fantasy hunter assassin dark outfit purple accents sprite",
+    "url": "https://opengameart.org/search?search=fantasy%20hunter%20assassin%20dark%20outfit%20purple%20accents%20sprite&type=All",
+    "page_title": "Error | OpenGameArt.org",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\boss_entity_kang_taeshik_entity_opengameart_fantasy_hunter_assassin_dark_outfit_purp.png",
+    "notes": "Searched opengameart for 'fantasy hunter assassin dark outfit purple accents sprite' in category 'boss_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
+  },
+  {
+    "category": "shadow_entity",
     "name": "shadow_soldier_entity",
-    "query": "solo leveling shadow soldier black violet armored minion",
-    "motifs": [
-      "Page title: Pinterest"
-    ]
+    "site": "pinterest",
+    "query": "solo leveling shadow soldier black violet armored minion silhouette",
+    "url": "https://www.pinterest.com/search/pins/?q=solo%20leveling%20shadow%20soldier%20black%20violet%20armored%20minion%20silhouette",
+    "page_title": "Pinterest",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\shadow_entity_shadow_soldier_entity_pinterest_solo_leveling_shadow_soldier_black_viole.png",
+    "notes": "Searched pinterest for 'solo leveling shadow soldier black violet armored minion silhouette' in category 'shadow_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
   },
   {
+    "category": "shadow_entity",
+    "name": "shadow_soldier_entity",
+    "site": "opengameart",
+    "query": "fantasy shadow soldier black armor game character",
+    "url": "https://opengameart.org/search?search=fantasy%20shadow%20soldier%20black%20armor%20game%20character&type=All",
+    "page_title": "Error | OpenGameArt.org",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\shadow_entity_shadow_soldier_entity_opengameart_fantasy_shadow_soldier_black_armor_game_.png",
+    "notes": "Searched opengameart for 'fantasy shadow soldier black armor game character' in category 'shadow_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
+  },
+  {
+    "category": "shadow_entity",
     "name": "shadow_tusk_entity",
+    "site": "pinterest",
     "query": "solo leveling shadow tusk purple mage robes horned mask",
-    "motifs": [
-      "Page title: Pinterest"
-    ]
+    "url": "https://www.pinterest.com/search/pins/?q=solo%20leveling%20shadow%20tusk%20purple%20mage%20robes%20horned%20mask",
+    "page_title": "Pinterest",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\shadow_entity_shadow_tusk_entity_pinterest_solo_leveling_shadow_tusk_purple_mage_ro.png",
+    "notes": "Searched pinterest for 'solo leveling shadow tusk purple mage robes horned mask' in category 'shadow_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
   },
   {
+    "category": "shadow_entity",
+    "name": "shadow_tusk_entity",
+    "site": "opengameart",
+    "query": "fantasy mage purple robes horned mask game character",
+    "url": "https://opengameart.org/search?search=fantasy%20mage%20purple%20robes%20horned%20mask%20game%20character&type=All",
+    "page_title": "Error | OpenGameArt.org",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\shadow_entity_shadow_tusk_entity_opengameart_fantasy_mage_purple_robes_horned_mask_ga.png",
+    "notes": "Searched opengameart for 'fantasy mage purple robes horned mask game character' in category 'shadow_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
+  },
+  {
+    "category": "boss_entity",
     "name": "sung_jinah_entity",
+    "site": "pinterest",
     "query": "solo leveling sung jinah purple black ponytail school uniform",
-    "motifs": [
-      "Page title: Pinterest"
-    ]
+    "url": "https://www.pinterest.com/search/pins/?q=solo%20leveling%20sung%20jinah%20purple%20black%20ponytail%20school%20uniform",
+    "page_title": "Pinterest",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\boss_entity_sung_jinah_entity_pinterest_solo_leveling_sung_jinah_purple_black_po.png",
+    "notes": "Searched pinterest for 'solo leveling sung jinah purple black ponytail school uniform' in category 'boss_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
   },
   {
+    "category": "boss_entity",
+    "name": "sung_jinah_entity",
+    "site": "opengameart",
+    "query": "fantasy female character ponytail school uniform game sprite",
+    "url": "https://opengameart.org/search?search=fantasy%20female%20character%20ponytail%20school%20uniform%20game%20sprite&type=All",
+    "page_title": "Error | OpenGameArt.org",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\boss_entity_sung_jinah_entity_opengameart_fantasy_female_character_ponytail_school.png",
+    "notes": "Searched opengameart for 'fantasy female character ponytail school uniform game sprite' in category 'boss_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
+  },
+  {
+    "category": "boss_entity",
     "name": "tusk_entity",
+    "site": "pinterest",
     "query": "solo leveling tusk purple orange robes horned skull mask staff",
-    "motifs": [
-      "Page title: Pinterest"
-    ]
+    "url": "https://www.pinterest.com/search/pins/?q=solo%20leveling%20tusk%20purple%20orange%20robes%20horned%20skull%20mask%20staff",
+    "page_title": "Pinterest",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\boss_entity_tusk_entity_pinterest_solo_leveling_tusk_purple_orange_robes_h.png",
+    "notes": "Searched pinterest for 'solo leveling tusk purple orange robes horned skull mask staff' in category 'boss_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
+  },
+  {
+    "category": "boss_entity",
+    "name": "tusk_entity",
+    "site": "opengameart",
+    "query": "fantasy orc tusk horned skull staff purple orange robes",
+    "url": "https://opengameart.org/search?search=fantasy%20orc%20tusk%20horned%20skull%20staff%20purple%20orange%20robes&type=All",
+    "page_title": "Error | OpenGameArt.org",
+    "candidates": [],
+    "chosen": null,
+    "rejected": [],
+    "screenshot_path": "artifacts\\browser_refs\\boss_entity_tusk_entity_opengameart_fantasy_orc_tusk_horned_skull_staff_purp.png",
+    "notes": "Searched opengameart for 'fantasy orc tusk horned skull staff purple orange robes' in category 'boss_entity'. Found 0 candidate descriptions. Chosen: none — procedural fallback. "
   }
 ]

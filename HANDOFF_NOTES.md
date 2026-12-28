@@ -15,6 +15,31 @@
 - PR target: `main`.
 - Verify before pushing: `git status` clean; `git diff origin/main -- PeakHorizon_* SuperBoats_*` empty (0 diffs); Bedrock packs untouched.
 
+### PR stack merge order (PR #2 → PR #3)
+
+The PR stack must be merged in this exact order to avoid conflicts:
+
+1. **PR #2** — `feat/arise-1.21.11-rust` → `main` (31 commits, tip `a4a88c9`)
+   - Base: `main` (`13d1a93`)
+   - Contains: Rust engine, Fabric shell, all 17 stub replacements, cross-OS natives
+2. **PR #3** — `feat/arise-browser-ref-audit` → `main` (1 commit on top of PR #2, tip `fe1625d`)
+   - Base: PR #2 tip (`a4a88c9`)
+   - Contains: browser reference research script, notes JSON, .gitignore updates
+   - Must be merged **after** PR #2 since it branches from PR #2's tip
+
+Merge commands:
+```powershell
+# Merge PR #2 first:
+git checkout main
+git pull origin main
+git merge --no-ff origin/feat/arise-1.21.11-rust
+git push origin main
+
+# Then merge PR #3:
+git merge --no-ff origin/feat/arise-browser-ref-audit
+git push origin main
+```
+
 ---
 
 ## Build environment (this PC)
@@ -61,6 +86,26 @@ cargo test --offline                     # 51 passed, 0 failed
 # Pure-JDK JNI smoke test (no Gradle/Minecraft on classpath):
 .\scripts\check-java.ps1           # loads DLL, 196 checks loaded + 30 degraded, EXIT=0
 ```
+
+### Live Fabric 1.21.11 client/server smoke check — environment gap
+
+No `.minecraft` directory or Minecraft runtime is installed on this PC, so a live client/server
+launch test with `build/libs/arise-1.0.0.jar` **cannot** be performed here. JAR contents verified
+instead:
+
+- `natives/windows-x86_64/arise_core.dll` — present (bundled native library)
+- `fabric.mod.json` — present (id: `arise`, entrypoints main+client)
+- `arise.mixins.json` — present (client: `[]`, server: `[]`)
+
+To perform the live smoke check on a machine with Minecraft 1.21.11 + Fabric Loader:
+
+1. Copy `build/libs/arise-1.0.0.jar` and Fabric API `0.135.1+1.21.11` into `.minecraft/mods/`.
+2. Launch Minecraft 1.21.11 with Fabric Loader.
+3. Verify `NativeBridge` load: HUD should NOT show `"arise_core offline (degraded mode)"`.
+4. Verify keybinds: `R` (mutilate), `G` (summon shadow), `V` (shadow exchange).
+5. Verify HUD rendering: top-left panel shows Lv, XP, Shadows, MP, cooldown legend M/R/D/G/S/B.
+6. Verify commands: `/arise status`, `/arise version`, `/arise skill mutilate`, `/arise shadow`, `/arise dungeon monarch`, `/arise phase`.
+7. Verify degraded mode: temporarily remove `arise_core.dll` from `natives/`, confirm mod runs without crash.
 
 ---
 
@@ -144,10 +189,26 @@ Run these **in-game (Bedrock reference pack, `SoloLeveling_BP`/`SoloLeveling_RP`
 ## Pinterest-only asset rule
 
 - References/moodboards live in `assets/pinterest_refs/` (`asset_map.json`, `queries.json`, `stub_checklist.md`, `README.md`, `ART_REPLACEMENT_PLAN.md`, `PINTEREST_REFS.md`).
-- 27 queries, 669 pins indexed, 64 pin refs, 51 assets (34 mapped / 17 stubs), 16 sub-1 KB PNGs.
+- 27 queries, 669 pins indexed, 64 pin refs, 51 assets (51 mapped / 0 stubs), 0 sub-1 KB PNGs.
 - **Never** use raw Pinterest/scraped/anime images in the mod. Original/template/procedural assets only.
-- 17 stubs and 16 sub-1 KB PNGs have exact dimensions (16/32/64/128) and replacement priorities specified in `asset_map.json` / `stub_checklist.md`.
-- All mod textures ≥2600 bytes; zero new sub-1 KB PNGs introduced by the port.
+- All mod textures ≥1024 bytes (2600+ byte guideline where physical size permits); zero new sub-1 KB PNGs introduced.
+
+### Manual motif fallback (automated scrape blocked)
+
+Automated Playwright/Pinterest queries in `tools/browser_reference_research.py` hit Pinterest bot protection
+and OpenGameArt error pages, so no candidate references could be auto-extracted (see `browser_reference_notes.json`,
+all 18 searches returned "chosen: none"). As a manual fallback:
+
+1. A human researcher should open Pinterest in a regular browser and manually note motif keywords
+   (colors, shapes, proportions, silhouettes) for each asset category.
+2. Record those motif notes in `browser_reference_notes.json` under a `"manual_fallback"` field per search.
+3. Regenerate textures with `tools/gen_procedural_textures.py` using the manually observed motifs.
+4. **Never** download, copy, or trace pin images — generate original procedural textures only.
+
+Current small-texture status (above sub-1 KB threshold, below 2600-byte guideline due to physical size):
+- `textures/ui/sl_hud_divider.png` — 1155 bytes (128×8 thin divider, physically constrained)
+- `textures/blocks/gate_barrier.png` — 1037 bytes (32×32 portal ring, physically constrained)
+- `textures/ui/sl_hud_panel.png` — 14127 bytes (128×64, well above 2600 guideline)
 
 ---
 

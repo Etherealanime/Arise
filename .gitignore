@@ -34,3 +34,8 @@ assets_src/references/
 
 # --- Fabric run configs / logs ---
 *.log
+
+# --- Browser reference research artifacts (local only, never committed) ---
+artifacts/
+browser-use/
+tools/__pycache__/

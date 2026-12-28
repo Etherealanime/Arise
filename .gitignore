@@ -4,6 +4,9 @@ build/
 *.jar
 *.class
 
+# --- Rust build artifacts ---
+rust/target/
+
 # --- IDE / editor ---
 .idea/
 *.iml

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "arise:e_gate",
+    "arise:d_gate",
+    "arise:c_gate",
+    "arise:b_gate",
+    "arise:a_gate",
+    "arise:s_gate"
+  ]
+}

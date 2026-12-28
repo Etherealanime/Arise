@@ -137,10 +137,17 @@ def entity_face(rows, cx, cy, r, eye_colour=(240, 240, 200, 255)):
 
 STUB_REPLACEMENTS = [
     # (relative path to arise/textures/, width, height, generator kwargs)
-    ("entity/cha_haein.png", 64, 64, dict(base_colour=(160, 30, 40), accent_colour=(120, 10, 20), seed=11)),
-    ("entity/goto_ryuji.png", 64, 64, dict(base_colour=(200, 170, 40), accent_colour=(150, 120, 10), seed=22)),
-    ("entity/hwang_dongsoo.png", 64, 64, dict(base_colour=(90, 50, 130), accent_colour=(60, 20, 100), seed=33)),
-    ("entity/lee_joohee.png", 64, 64, dict(base_colour=(140, 200, 220), accent_colour=(80, 140, 180), seed=44)),
+    # Entity textures (64x64) — remaining stubs from asset_map.json
+    ("entity/antares_ender_dragon.png", 64, 64, dict(base_colour=(140, 30, 30), accent_colour=(90, 10, 10), seed=81)),
+    ("entity/architect.png", 64, 64, dict(base_colour=(120, 100, 140), accent_colour=(70, 60, 100), seed=82)),
+    ("entity/cerberus.png", 64, 64, dict(base_colour=(70, 50, 40), accent_colour=(40, 20, 10), seed=83)),
+    ("entity/itarim_avatar.png", 64, 64, dict(base_colour=(160, 80, 200), accent_colour=(110, 30, 150), seed=84)),
+    ("entity/rakan.png", 64, 64, dict(base_colour=(110, 40, 70), accent_colour=(80, 10, 40), seed=85)),
+    ("entity/sillad.png", 64, 64, dict(base_colour=(100, 160, 200), accent_colour=(50, 110, 150), seed=86)),
+    ("entity/song_chiyul.png", 64, 64, dict(base_colour=(200, 160, 60), accent_colour=(150, 110, 20), seed=87)),
+    ("entity/thomas_andre.png", 64, 64, dict(base_colour=(180, 60, 40), accent_colour=(130, 20, 10), seed=88)),
+    ("entity/woo_jinchul.png", 64, 64, dict(base_colour=(100, 140, 100), accent_colour=(50, 90, 50), seed=89)),
+    ("entity/yoo_jinho.png", 64, 64, dict(base_colour=(60, 100, 180), accent_colour=(20, 60, 130), seed=90)),
     # Item textures (128x128)
     ("items/broken_hunter_dagger.png", 128, 128, dict(base_colour=(170, 175, 180), accent_colour=(110, 115, 120), seed=55)),
     ("items/pov_toggle.png", 128, 128, dict(base_colour=(60, 130, 210), accent_colour=(30, 90, 170), seed=66)),

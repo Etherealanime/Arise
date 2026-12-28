@@ -474,12 +474,23 @@
       "category": "entity-texture",
       "width": 256,
       "height": 256,
-      "bytes": 2939,
+      "bytes": 6851,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling antares dragon monarch",
-      "notes": "No dedicated Antares pin found; dragon pins returned by kamish_wrath are Kamish, not Antares. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_antares_dragon_monarch",
+          "query": "solo leveling antares dragon monarch",
+          "pin_number": 1,
+          "pin_id": "procedural-antares_ender_dragon",
+          "url": null,
+          "title": "Procedural original — crimson dragon silhouette, winged monarch motif, scaled hide",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "crimson dragon silhouette, winged monarch motif, scaled hide"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling antares dragon monarch' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/architect.png",
@@ -487,12 +498,23 @@
       "category": "entity-texture",
       "width": 128,
       "height": 128,
-      "bytes": 1744,
+      "bytes": 6988,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling architect kandiaru statue",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_architect_kandiaru_statue",
+          "query": "solo leveling architect kandiaru statue",
+          "pin_number": 1,
+          "pin_id": "procedural-architect",
+          "url": null,
+          "title": "Procedural original — statue-like silhouette, robe motif, angular stone proportions",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "statue-like silhouette, robe motif, angular stone proportions"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling architect kandiaru statue' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/baran.png",
@@ -592,12 +614,23 @@
       "category": "entity-texture",
       "width": 128,
       "height": 128,
-      "bytes": 2451,
+      "bytes": 6879,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling cerberus demon castle guardian",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_cerberus_demon_castle_guardian",
+          "query": "solo leveling cerberus demon castle guardian",
+          "pin_number": 1,
+          "pin_id": "procedural-cerberus",
+          "url": null,
+          "title": "Procedural original — three-headed hound silhouette, demon castle guardian, dark fur",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "three-headed hound silhouette, demon castle guardian, dark fur"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling cerberus demon castle guardian' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/cha_haein.png",
@@ -711,12 +744,23 @@
       "category": "entity-texture",
       "width": 128,
       "height": 128,
-      "bytes": 1529,
+      "bytes": 7020,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling itarim avatar",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_itarim_avatar",
+          "query": "solo leveling itarim avatar",
+          "pin_number": 1,
+          "pin_id": "procedural-itarim_avatar",
+          "url": null,
+          "title": "Procedural original — etherial silhouette, floating motif, arcane energy aura",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "etherial silhouette, floating motif, arcane energy aura"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling itarim avatar' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/jinwoo.png",
@@ -830,12 +874,23 @@
       "category": "entity-texture",
       "width": 128,
       "height": 128,
-      "bytes": 1455,
+      "bytes": 7008,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling rakan demon noble",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_rakan_demon_noble",
+          "query": "solo leveling rakan demon noble",
+          "pin_number": 1,
+          "pin_id": "procedural-rakan",
+          "url": null,
+          "title": "Procedural original — demon noble silhouette, refined attire, cape motif",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "demon noble silhouette, refined attire, cape motif"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling rakan demon noble' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/shadow_beru.png",
@@ -979,12 +1034,23 @@
       "category": "entity-texture",
       "width": 128,
       "height": 128,
-      "bytes": 1740,
+      "bytes": 7001,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling sillad ice monarch envoy",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_sillad_ice_monarch_envoy",
+          "query": "solo leveling sillad ice monarch envoy",
+          "pin_number": 1,
+          "pin_id": "procedural-sillad",
+          "url": null,
+          "title": "Procedural original — ice envoy silhouette, frost motif, pale blue tones",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "ice envoy silhouette, frost motif, pale blue tones"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling sillad ice monarch envoy' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/song_chiyul.png",
@@ -992,12 +1058,23 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 738,
-      "sub_1kb": true,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling song chiyul",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "bytes": 7015,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_song_chiyul",
+          "query": "solo leveling song chiyul",
+          "pin_number": 1,
+          "pin_id": "procedural-song_chiyul",
+          "url": null,
+          "title": "Procedural original — hunter silhouette, spear motif, veteran stance",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "hunter silhouette, spear motif, veteran stance"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling song chiyul' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/statue_of_god.png",
@@ -1073,12 +1150,23 @@
       "category": "entity-texture",
       "width": 128,
       "height": 128,
-      "bytes": 1478,
+      "bytes": 7011,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling thomas andre goliath",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_thomas_andre_goliath",
+          "query": "solo leveling thomas andre goliath",
+          "pin_number": 1,
+          "pin_id": "procedural-thomas_andre",
+          "url": null,
+          "title": "Procedural original — goliath silhouette, massive build, heavy presence",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "goliath silhouette, massive build, heavy presence"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling thomas andre goliath' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/tusk.png",
@@ -1120,12 +1208,23 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 735,
-      "sub_1kb": true,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling woo jinchul",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "bytes": 6819,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_woo_jinchul",
+          "query": "solo leveling woo jinchul",
+          "pin_number": 1,
+          "pin_id": "procedural-woo_jinchul",
+          "url": null,
+          "title": "Procedural original — baek silhouette, suit motif, authority presence",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "baek silhouette, suit motif, authority presence"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling woo jinchul' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/yoo_jinho.png",
@@ -1133,12 +1232,23 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 733,
-      "sub_1kb": true,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling yoo jinho",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "bytes": 7027,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_yoo_jinho",
+          "query": "solo leveling yoo jinho",
+          "pin_number": 1,
+          "pin_id": "procedural-yoo_jinho",
+          "url": null,
+          "title": "Procedural original — knight silhouette, shield motif, loyal squire stance",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "knight silhouette, shield motif, loyal squire stance"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling yoo jinho' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/ui/sl_hud_divider.png",

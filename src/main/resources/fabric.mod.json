@@ -1,23 +1,32 @@
 {
   "schemaVersion": 1,
-  "id": "allinonemod",
+  "id": "arise",
   "version": "${version}",
   "name": "Arise",
-  "description": "A Solo Leveling-inspired Fabric 1.21.11 mod. Earn power gradually through Jinwoo's System: train, level up, extract shadows from defeated bosses, summon your Shadow Army, and conquer Dungeon Gates (E–S Rank).",
-  "authors": ["Creator"],
+  "description": "Solo Leveling-inspired Fabric 1.21.11 mod. Rust engine (arise_core) owns shadow caps, aggro, dungeon waves, boss phase transitions, XP curves and combat math; Java is a thin high-FPS shell.",
+  "authors": [
+    "Etherealanime"
+  ],
   "license": "MIT",
   "contact": {
     "homepage": "https://github.com/Etherealanime/Arise",
     "issues": "https://github.com/Etherealanime/Arise/issues"
   },
-  "icon": "allinonemod:textures/item/kasaka_fang.png",
+  "icon": "assets/arise/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.allinonemod.AllInOneMod"],
-    "client": ["com.allinonemod.sololeveling.client.SoloLevelingClient"]
+    "main": [
+      "com.arise.mod.AriseMod"
+    ],
+    "client": [
+      "com.arise.mod.client.AriseClient"
+    ]
   },
+  "mixins": [
+    "arise.mixins.json"
+  ],
   "depends": {
-    "fabricloader": ">=0.16.0",
+    "fabricloader": ">=0.16.10",
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": ">=0.135.1+1.21.11"

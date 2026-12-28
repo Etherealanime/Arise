@@ -1,0 +1,247 @@
+{
+  "sl.ui.system_blip": {
+    "sounds": [
+      {
+        "name": "arise:sl/ui/system_blip",
+        "type": "file",
+        "volume": 0.7
+      }
+    ]
+  },
+  "sl.ui.npc_voice": {
+    "sounds": [
+      {
+        "name": "arise:sl/ui/npc_voice",
+        "type": "file",
+        "volume": 0.75
+      }
+    ]
+  },
+  "sl.sfx.system_chime": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/system_chime",
+        "type": "file",
+        "volume": 0.9
+      }
+    ]
+  },
+  "sl.sfx.level_up": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/level_up",
+        "type": "file",
+        "volume": 1.0
+      }
+    ]
+  },
+  "sl.sfx.alarm_soft": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/alarm_soft",
+        "type": "file",
+        "volume": 0.85
+      }
+    ]
+  },
+  "sl.sfx.chime_warm": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/chime_warm",
+        "type": "file",
+        "volume": 0.85
+      }
+    ]
+  },
+  "sl.sfx.gate_hum": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/gate_hum",
+        "type": "file",
+        "volume": 0.65
+      }
+    ]
+  },
+  "sl.sfx.stone_door": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/stone_door",
+        "type": "file",
+        "volume": 0.9
+      }
+    ]
+  },
+  "sl.sfx.statue_groan": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/statue_groan",
+        "type": "file",
+        "volume": 1.0
+      }
+    ]
+  },
+  "sl.sfx.laser_charge": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/laser_charge",
+        "type": "file",
+        "volume": 0.9
+      }
+    ]
+  },
+  "sl.sfx.heartbeat": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/heartbeat",
+        "type": "file",
+        "volume": 0.95
+      }
+    ]
+  },
+  "sl.sfx.monster_roar": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/monster_roar",
+        "type": "file",
+        "volume": 1.0
+      }
+    ]
+  },
+  "sl.sfx.dragon_roar": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/dragon_roar",
+        "type": "file",
+        "volume": 1.0
+      }
+    ]
+  },
+  "sl.sfx.sword_draw": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/sword_draw",
+        "type": "file",
+        "volume": 0.85
+      }
+    ]
+  },
+  "sl.sfx.sword_slash": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/sword_slash",
+        "type": "file",
+        "volume": 0.9
+      }
+    ]
+  },
+  "sl.sfx.shadow_whisper": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/shadow_whisper",
+        "type": "file",
+        "volume": 0.8
+      }
+    ]
+  },
+  "sl.sfx.shadow_summon": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/shadow_summon",
+        "type": "file",
+        "volume": 0.95
+      }
+    ]
+  },
+  "sl.sfx.shadow_exchange": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/shadow_exchange",
+        "type": "file",
+        "volume": 0.9
+      }
+    ]
+  },
+  "sl.sfx.wind_howl": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/wind_howl",
+        "type": "file",
+        "volume": 0.7
+      }
+    ]
+  },
+  "sl.sfx.thunder": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/thunder",
+        "type": "file",
+        "volume": 0.95
+      }
+    ]
+  },
+  "sl.sfx.pov_shift": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/pov_shift",
+        "type": "file",
+        "volume": 0.9
+      }
+    ]
+  },
+  "sl.sfx.echo_fade": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/echo_fade",
+        "type": "file",
+        "volume": 0.85
+      }
+    ]
+  },
+  "sl.sfx.end_portal_open": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/end_portal_open",
+        "type": "file",
+        "volume": 1.0
+      }
+    ]
+  },
+  "sl.sfx.explosion_soft": {
+    "sounds": [
+      {
+        "name": "arise:sl/sfx/explosion_soft",
+        "type": "file",
+        "volume": 0.9
+      }
+    ]
+  },
+  "sl.voice.arise": {
+    "sounds": [
+      {
+        "name": "arise:sl/voice/arise",
+        "type": "file",
+        "volume": 1.0
+      }
+    ]
+  },
+  "solo.arise.command": {
+    "sounds": [
+      {
+        "name": "arise:solo/arise_command",
+        "type": "file",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "solo.ui.system_chime": {
+    "sounds": [
+      {
+        "name": "arise:solo/system_chime",
+        "type": "file",
+        "volume": 0.85,
+        "pitch": 1.0
+      }
+    ]
+  }
+}

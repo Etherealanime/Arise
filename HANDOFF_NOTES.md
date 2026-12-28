@@ -229,6 +229,35 @@ Current small-texture status (above sub-1 KB threshold, below 2600-byte guidelin
 
 ---
 
+## Post-Rewrite Repo Hygiene — Teammate Re-Sync Guide
+
+The `main` branch history was rewritten on `2026-12-28` (git filter-branch updated commit author emails to GitHub noreply format). `origin/main` is now at `f0c670d`. Teammates who cloned from the old `13d1a93` history must re-sync:
+
+### Fresh clone (recommended)
+```powershell
+git clone https://github.com/Etherealanime/Arise.git
+cd Arise
+git checkout main
+git pull origin main
+```
+
+### Reset an existing clone
+```powershell
+git checkout main
+git fetch origin
+git reset --hard origin/main
+# Optional: clean stale remote-tracking branches
+git remote prune origin
+```
+
+### Branch naming rules for friends
+- NFT work: `feat/arise-nft-*` (e.g., `feat/arise-nft-metadata`)
+- Antigravity work: `feat/arise-antigravity-*` (e.g., `feat/arise-antigravity-boots`)
+- All feature branches must be created **off `main`** (`f0c670d`), not off old feature branches.
+- No direct pushes to `main`; all work goes through PRs.
+
+---
+
 ## Contact
 
-Coordinate with Shivam/Pancham via feature branches/PRs. No cross-PC writes; all work on `feat/arise-1.21.11-rust`.
+Coordinate with Shivam/Pancham/Satyam and friends via feature branches/PRs. No cross-PC writes; all work on `main` via feature branches.

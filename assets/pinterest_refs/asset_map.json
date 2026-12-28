@@ -546,8 +546,8 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 749,
-      "sub_1kb": true,
+      "bytes": 6996,
+      "sub_1kb": false,
       "status": "mapped",
       "pins": [
         {
@@ -572,7 +572,7 @@
         }
       ],
       "suggested_query": null,
-      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+      "notes": "Replaced sub-1 KB stub with original procedural texture. Pinterest motif query informed silhouette/palette only; no pin image copied. Size: 6996 bytes."
     },
     {
       "asset": "textures/entity/beru.png",
@@ -802,8 +802,8 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 739,
-      "sub_1kb": true,
+      "bytes": 6992,
+      "sub_1kb": false,
       "status": "mapped",
       "pins": [
         {
@@ -818,7 +818,7 @@
         }
       ],
       "suggested_query": null,
-      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+      "notes": "Replaced sub-1 KB stub with original procedural texture. Pinterest motif query informed silhouette/palette only; no pin image copied. Size: 6992 bytes."
     },
     {
       "asset": "textures/entity/kasaka.png",
@@ -966,8 +966,8 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 702,
-      "sub_1kb": true,
+      "bytes": 7003,
+      "sub_1kb": false,
       "status": "mapped",
       "pins": [
         {
@@ -992,7 +992,7 @@
         }
       ],
       "suggested_query": null,
-      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+      "notes": "Replaced sub-1 KB stub with original procedural texture. Pinterest motif query informed silhouette/palette only; no pin image copied. Size: 7003 bytes."
     },
     {
       "asset": "textures/entity/shadow_tusk.png",
@@ -1000,8 +1000,8 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 723,
-      "sub_1kb": true,
+      "bytes": 7018,
+      "sub_1kb": false,
       "status": "mapped",
       "pins": [
         {
@@ -1026,7 +1026,7 @@
         }
       ],
       "suggested_query": null,
-      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+      "notes": "Replaced sub-1 KB stub with original procedural texture. Pinterest motif query informed silhouette/palette only; no pin image copied. Size: 7018 bytes."
     },
     {
       "asset": "textures/entity/sillad.png",
@@ -1116,8 +1116,8 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 989,
-      "sub_1kb": true,
+      "bytes": 7002,
+      "sub_1kb": false,
       "status": "mapped",
       "pins": [
         {
@@ -1142,7 +1142,7 @@
         }
       ],
       "suggested_query": null,
-      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+      "notes": "Replaced sub-1 KB stub with original procedural texture. Pinterest motif query informed silhouette/palette only; no pin image copied. Size: 7002 bytes."
     },
     {
       "asset": "textures/entity/thomas_andre.png",
@@ -1174,8 +1174,8 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 766,
-      "sub_1kb": true,
+      "bytes": 7012,
+      "sub_1kb": false,
       "status": "mapped",
       "pins": [
         {
@@ -1200,7 +1200,7 @@
         }
       ],
       "suggested_query": null,
-      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+      "notes": "Replaced sub-1 KB stub with original procedural texture. Pinterest motif query informed silhouette/palette only; no pin image copied. Size: 7012 bytes."
     },
     {
       "asset": "textures/entity/woo_jinchul.png",
@@ -1255,9 +1255,9 @@
       "path": "textures/ui/sl_hud_divider.png",
       "category": "ui-texture",
       "width": 128,
-      "height": 4,
-      "bytes": 203,
-      "sub_1kb": true,
+      "height": 8,
+      "bytes": 1155,
+      "sub_1kb": false,
       "status": "mapped",
       "pins": [
         {
@@ -1282,7 +1282,7 @@
         }
       ],
       "suggested_query": null,
-      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+      "notes": "Replaced sub-1 KB stub with original procedural texture. Pinterest motif query informed silhouette/palette only; no pin image copied. Size: 1155 bytes."
     },
     {
       "asset": "textures/ui/sl_hud_panel.png",
@@ -1290,8 +1290,8 @@
       "category": "ui-texture",
       "width": 128,
       "height": 64,
-      "bytes": 757,
-      "sub_1kb": true,
+      "bytes": 14127,
+      "sub_1kb": false,
       "status": "mapped",
       "pins": [
         {
@@ -1316,7 +1316,7 @@
         }
       ],
       "suggested_query": null,
-      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+      "notes": "Replaced sub-1 KB stub with original procedural texture. Pinterest motif query informed silhouette/palette only; no pin image copied. Size: 14127 bytes."
     },
     {
       "asset": "textures/blocks/gate_barrier.png",
@@ -1324,8 +1324,8 @@
       "category": "block-texture",
       "width": 32,
       "height": 32,
-      "bytes": 730,
-      "sub_1kb": true,
+      "bytes": 1037,
+      "sub_1kb": false,
       "status": "mapped",
       "pins": [
         {
@@ -1350,7 +1350,7 @@
         }
       ],
       "suggested_query": null,
-      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+      "notes": "Replaced sub-1 KB stub with original procedural texture. Pinterest motif query informed silhouette/palette only; no pin image copied. Size: 1037 bytes."
     },
     {
       "asset": "fogs/sl_dungeon_fog.json",

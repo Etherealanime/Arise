@@ -1,0 +1,765 @@
+{
+  "$schema": "https://json.schemastore.org/palette",
+  "mod": "allinonemod",
+  "character": "sung_jinwoo",
+  "aesthetic": "Shadow Monarch",
+  "minecraft_version": "1.21.11",
+  "generated_by": "assets_src/blender/scripts/generate_pixel_textures.py",
+  "notes": "Final pass. Palette, materials, UV textures and VFX colors are hand-picked ONLY from the ten user-supplied reference sheets (no AI image generation, no external images). Every material below carries its emissive color/strength so the Blender rigs, baked pixel-art textures and GeckoLib/Bedrock animation exports stay in lock-step.",
+  "colors": {
+    "hair": "#1a1a1a",
+    "hair_highlight": "#2a2a2a",
+    "skin": "#f5e6d6",
+    "skin_shadow": "#d9c3a8",
+    "eye_default": "#d4e6ff",
+    "eye_shadow_monarch": "#7b2cff",
+    "coat_base": "#0b0c10",
+    "coat_shadow": "#050609",
+    "coat_lining_crimson": "#8b1c1c",
+    "accent_violet_blue": "#7b2cff",
+    "accent_cyan": "#00d9ff",
+    "dagger_blade": "#b8c4d6",
+    "dagger_blade_edge": "#e8f0ff",
+    "venom_glow": "#0fffc4",
+    "shadow_aura": "#1a0a2e",
+    "arise_portal": "#4b0082",
+    "blood_red": "#8b1c1c",
+    "bg_transparent": "#00000000",
+    "dagger_venom_core": "#0fffc4",
+    "dagger_blade_highlight": "#e8f0ff",
+    "coat_shadow_deep": "#050609",
+    "skin_highlight": "#ffe8d0",
+    "skin_mid": "#e6d4c0",
+    "hair_shadow_deep": "#0a0a0a",
+    "eye_shadow_glow": "#d4e6ff",
+    "skin_shadow_deep": "#b29476",
+    "lip": "#9a625a",
+    "eye_cyan": "#4fe3ff",
+    "eye_white": "#e8f7ff",
+    "eye_cyan_hi": "#d2fcff",
+    "eye_glow_violet": "#8a45ff",
+    "hair_high2": "#454a5a",
+    "hair_blue": "#232844",
+    "coat_highlight": "#1b1e29",
+    "coat_highlight_2": "#2c3142",
+    "coat_panel": "#12141c",
+    "lining_bright": "#c03232",
+    "lining_deep": "#4b0c0c",
+    "blood_bright": "#c03232",
+    "blood_dark": "#3f0a0a",
+    "steel_dark": "#69758b",
+    "steel_highlight": "#eef4ff",
+    "pants": "#101219",
+    "boot": "#07080b",
+    "igris_stone": "#5b6472",
+    "igris_stone_light": "#7c8798",
+    "igris_stone_dark": "#2d323d",
+    "igris_void": "#171a21",
+    "igris_silver": "#dbe4ee",
+    "igris_plume": "#8b1c1c",
+    "igris_plume_bright": "#c22d2d",
+    "igris_underarmor": "#0e1017",
+    "kasaka_scale_deep": "#0a1235",
+    "kasaka_scale": "#16235a",
+    "kasaka_scale_blue": "#1e3d8f",
+    "kasaka_scale_bright": "#2a7fff",
+    "kasaka_cyan": "#4fe3ff",
+    "kasaka_belly": "#c9e8f5",
+    "kasaka_venom_purple": "#7b2cff",
+    "kasaka_venom_light": "#b14cff",
+    "kasaka_fang_white": "#f8fbff",
+    "shadow_void": "#04040a",
+    "shadow_body": "#0b0a14",
+    "shadow_plate": "#151126",
+    "shadow_edge": "#332a55",
+    "shadow_core": "#7b2cff",
+    "shadow_core_bright": "#b58cff",
+    "shadow_cyan": "#00d9ff",
+    "goblin_skin": "#6b8f44",
+    "goblin_skin_dark": "#3d5627",
+    "goblin_skin_light": "#9dbf66",
+    "goblin_leather": "#6b4728",
+    "lycan_fur": "#46485a",
+    "lycan_fur_light": "#7e8298",
+    "lycan_fur_dark": "#262832",
+    "lycan_muzzle": "#b3b3bf",
+    "weapon_ivory": "#eef2ea",
+    "weapon_ivory_shadow": "#b9cbc9",
+    "weapon_obsidian": "#1c1a2e",
+    "weapon_obsidian_hi": "#4a4566",
+    "weapon_crimson": "#8b1c1c",
+    "weapon_crimson_hi": "#c03232",
+    "weapon_crimson_deep": "#4b0c0c",
+    "weapon_dark_steel": "#2a2f3c",
+    "weapon_dark_steel_hi": "#5f6b80",
+    "weapon_burgundy": "#5a121e",
+    "weapon_black_steel": "#0d0f18",
+    "weapon_black_steel_hi": "#2b3147",
+    "weapon_electric_cyan": "#00d9ff",
+    "weapon_electric_cyan_hi": "#b9fbff",
+    "weapon_deep_crimson": "#7c1417",
+    "weapon_crimson_orange": "#ff5a1e",
+    "weapon_crimson_orange_hi": "#ffb03a",
+    "weapon_gunmetal": "#3d4656",
+    "weapon_gunmetal_hi": "#6c778a",
+    "weapon_silver": "#dbe4ee",
+    "stage_floor_obsidian": "#10121c",
+    "stage_floor_ice": "#9fc8e8",
+    "stage_mat_training": "#24314f",
+    "stage_stone": "#343a4e",
+    "stage_stone_light": "#56607c",
+    "stage_ember": "#ff5a1e",
+    "stage_ember_hi": "#ffb03a",
+    "ice_block": "#a9c9e8",
+    "ice_shadow": "#5b7ea6",
+    "portal_purple": "#7b2cff",
+    "portal_red": "#ff2a3a",
+    "portal_dark": "#07040f",
+    "text_cyan": "#4fe3ff",
+    "text_white": "#e8f7ff",
+    "gold_trim": "#b08a4a",
+    "hair_gloss": "#1a1a1a",
+    "mantle_cloth": "#12141c",
+    "frost_white": "#dff2ff",
+    "frost_blue": "#6fb7ff",
+    "frost_dark": "#27406b",
+    "sky_red_crimson": "#ff2a3a",
+    "sky_red_dark": "#3a0c14",
+    "fire_dungeon_dark": "#171018",
+    "anime_sky": "#0a1a3c"
+  },
+  "materials": {
+    "skin": {
+      "base_color": "#f5e6d6",
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "emissive": false
+    },
+    "coat": {
+      "base_color": "#0b0c10",
+      "roughness": 0.85,
+      "metallic": 0.05,
+      "emissive": false
+    },
+    "coat_lining": {
+      "base_color": "#8b1c1c",
+      "roughness": 0.7,
+      "metallic": 0.1,
+      "emissive": false
+    },
+    "dagger_blade": {
+      "base_color": "#b8c4d6",
+      "roughness": 0.25,
+      "metallic": 0.9,
+      "emissive": false
+    },
+    "dagger_blade_edge": {
+      "base_color": "#e8f0ff",
+      "roughness": 0.15,
+      "metallic": 1.0,
+      "emissive": false
+    },
+    "venom_glow": {
+      "base_color": "#0fffc4",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 4.0
+    },
+    "shadow_aura": {
+      "base_color": "#1a0a2e",
+      "roughness": 0.0,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 2.0,
+      "alpha": 0.55
+    },
+    "shadow_aura_deep": {
+      "base_color": "#0a051e",
+      "roughness": 0.0,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 1.5,
+      "alpha": 0.35
+    },
+    "dagger_steel": {
+      "base_color": "#b8c4d6",
+      "roughness": 0.22,
+      "metallic": 0.9,
+      "emissive": false
+    },
+    "igris_stone": {
+      "base_color": "#5b6472",
+      "roughness": 0.82,
+      "metallic": 0.08,
+      "emissive": false
+    },
+    "igris_silver": {
+      "base_color": "#dbe4ee",
+      "roughness": 0.28,
+      "metallic": 0.85,
+      "emissive": false
+    },
+    "igris_crimson_plume": {
+      "base_color": "#8b1c1c",
+      "roughness": 0.62,
+      "metallic": 0.0,
+      "emissive": false
+    },
+    "igris_eye_glow": {
+      "base_color": "#00d9ff",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 5.0
+    },
+    "kasaka_scale": {
+      "base_color": "#16235a",
+      "roughness": 0.38,
+      "metallic": 0.15,
+      "emissive": false
+    },
+    "kasaka_cyan": {
+      "base_color": "#4fe3ff",
+      "roughness": 0.3,
+      "metallic": 0.1,
+      "emissive": true,
+      "emissive_strength": 1.4
+    },
+    "kasaka_venom": {
+      "base_color": "#7b2cff",
+      "roughness": 0.12,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 4.5
+    },
+    "kasaka_fang": {
+      "base_color": "#f8fbff",
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "emissive": false
+    },
+    "shadow_void": {
+      "base_color": "#04040a",
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emissive": false
+    },
+    "shadow_plate": {
+      "base_color": "#151126",
+      "roughness": 0.5,
+      "metallic": 0.35,
+      "emissive": false
+    },
+    "shadow_core_glow": {
+      "base_color": "#7b2cff",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 5.0
+    },
+    "shadow_cyan_glow": {
+      "base_color": "#00d9ff",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 4.0
+    },
+    "weapon_obsidian": {
+      "base_color": "#1c1a2e",
+      "roughness": 0.25,
+      "metallic": 0.85,
+      "emissive": false
+    },
+    "weapon_dark_steel": {
+      "base_color": "#2a2f3c",
+      "roughness": 0.3,
+      "metallic": 0.92,
+      "emissive": false
+    },
+    "weapon_black_steel": {
+      "base_color": "#0d0f18",
+      "roughness": 0.2,
+      "metallic": 0.95,
+      "emissive": false
+    },
+    "weapon_electric_cyan": {
+      "base_color": "#00d9ff",
+      "roughness": 0.1,
+      "metallic": 0.2,
+      "emissive": true,
+      "emissive_strength": 5.0
+    },
+    "weapon_crimson_orange": {
+      "base_color": "#ff5a1e",
+      "roughness": 0.3,
+      "metallic": 0.25,
+      "emissive": true,
+      "emissive_strength": 4.0
+    },
+    "weapon_deep_crimson": {
+      "base_color": "#7c1417",
+      "roughness": 0.42,
+      "metallic": 0.45,
+      "emissive": false
+    },
+    "weapon_gunmetal": {
+      "base_color": "#3d4656",
+      "roughness": 0.25,
+      "metallic": 0.95,
+      "emissive": false
+    },
+    "weapon_silver": {
+      "base_color": "#dbe4ee",
+      "roughness": 0.15,
+      "metallic": 0.9,
+      "emissive": false
+    },
+    "weapon_ivory": {
+      "base_color": "#eef2ea",
+      "roughness": 0.45,
+      "metallic": 0.05,
+      "emissive": false
+    },
+    "weapon_crimson_wrap": {
+      "base_color": "#8b1c1c",
+      "roughness": 0.6,
+      "metallic": 0.05,
+      "emissive": false
+    },
+    "weapon_violet_glow": {
+      "base_color": "#7b2cff",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 4.5
+    },
+    "weapon_kasaka_cyan_glow": {
+      "base_color": "#4fe3ff",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 2.5
+    },
+    "weapon_venom_glow": {
+      "base_color": "#0fffc4",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 4.0
+    },
+    "hair_gloss": {
+      "base_color": "#1a1a1a",
+      "roughness": 0.32,
+      "metallic": 0.1,
+      "emissive": false
+    },
+    "mantle_cloth": {
+      "base_color": "#12141c",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissive": false
+    },
+    "stage_floor_obsidian": {
+      "base_color": "#10121c",
+      "roughness": 0.7,
+      "metallic": 0.15,
+      "emissive": false
+    },
+    "stage_floor_ice": {
+      "base_color": "#9fc8e8",
+      "roughness": 0.26,
+      "metallic": 0.08,
+      "emissive": false
+    },
+    "stage_mat_training": {
+      "base_color": "#24314f",
+      "roughness": 0.8,
+      "metallic": 0.0,
+      "emissive": false
+    },
+    "stage_stone": {
+      "base_color": "#343a4e",
+      "roughness": 0.8,
+      "metallic": 0.05,
+      "emissive": false
+    },
+    "stage_stone_light": {
+      "base_color": "#56607c",
+      "roughness": 0.72,
+      "metallic": 0.05,
+      "emissive": false
+    },
+    "stage_ember": {
+      "base_color": "#ff5a1e",
+      "roughness": 0.3,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 5.0
+    },
+    "stage_ember_hi": {
+      "base_color": "#ffb03a",
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 6.0
+    },
+    "ice_block": {
+      "base_color": "#a9c9e8",
+      "roughness": 0.24,
+      "metallic": 0.05,
+      "emissive": false
+    },
+    "ice_shadow": {
+      "base_color": "#5b7ea6",
+      "roughness": 0.38,
+      "metallic": 0.05,
+      "emissive": false
+    },
+    "portal_purple": {
+      "base_color": "#7b2cff",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 5.0
+    },
+    "portal_red": {
+      "base_color": "#ff2a3a",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 5.0
+    },
+    "portal_dark": {
+      "base_color": "#07040f",
+      "roughness": 0.8,
+      "metallic": 0.0,
+      "emissive": false
+    },
+    "text_cyan_glow": {
+      "base_color": "#4fe3ff",
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 4.5
+    },
+    "text_white_glow": {
+      "base_color": "#e8f7ff",
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emissive": true,
+      "emissive_strength": 3.0
+    },
+    "blood_stain": {
+      "base_color": "#8b1c1c",
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emissive": false
+    },
+    "gold_trim": {
+      "base_color": "#b08a4a",
+      "roughness": 0.3,
+      "metallic": 0.8,
+      "emissive": false
+    }
+  },
+  "vfx": {
+    "dagger_slash_trail": {
+      "color": "#0fffc4",
+      "life": 0.15,
+      "size": 0.12,
+      "emissive": true
+    },
+    "heavy_stab_impact": {
+      "color": "#7b2cff",
+      "life": 0.3,
+      "size": 0.35,
+      "emissive": true
+    },
+    "boss_finisher_cleave": {
+      "color": "#8b1c1c",
+      "secondary": "#7b2cff",
+      "life": 0.4,
+      "size": 0.5,
+      "emissive": true
+    },
+    "guard_dodge_parry": {
+      "color": "#00d9ff",
+      "life": 0.2,
+      "size": 0.2,
+      "emissive": true
+    },
+    "arise_summon_portal": {
+      "color": "#4b0082",
+      "secondary": "#7b2cff",
+      "life": 1.0,
+      "size": 0.8,
+      "emissive": true,
+      "particle": "portal"
+    },
+    "idle_shadow_aura": {
+      "color": "#1a0a2e",
+      "life": 2.0,
+      "size": 0.4,
+      "emissive": true,
+      "drift": true
+    },
+    "arise_command_shockwave": {
+      "color": "#7b2cff",
+      "secondary": "#8b1c1c",
+      "life": 0.8,
+      "size": 0.8,
+      "emissive": true
+    },
+    "shadow_extraction_vortex": {
+      "color": "#1a0a2e",
+      "secondary": "#4b0082",
+      "life": 1.5,
+      "size": 1.0,
+      "emissive": true
+    },
+    "igris_cleave_trail": {
+      "color": "#00d9ff",
+      "secondary": "#dbe4ee",
+      "life": 0.3,
+      "size": 0.45,
+      "emissive": true
+    },
+    "kasaka_venom_bite": {
+      "color": "#7b2cff",
+      "secondary": "#0fffc4",
+      "life": 0.35,
+      "size": 0.3,
+      "emissive": true
+    },
+    "shadow_soldier_extract": {
+      "color": "#7b2cff",
+      "secondary": "#00d9ff",
+      "life": 1.2,
+      "size": 0.9,
+      "emissive": true
+    },
+    "daily_training_focus": {
+      "color": "#00d9ff",
+      "secondary": "#4fe3ff",
+      "life": 0.5,
+      "size": 0.25,
+      "emissive": true
+    }
+  },
+  "proportions": {
+    "head_size_blocks": 0.6,
+    "body_size_blocks": 0.6,
+    "limb_size_blocks": 0.3,
+    "head_y_blocks": 1.65,
+    "body_y_blocks": 1.05,
+    "leg_y_blocks": 0.35,
+    "hip_y_blocks": 0.55,
+    "arm_x_blocks": 0.45,
+    "leg_x_blocks": 0.22
+  },
+  "textures": {
+    "player_skin": "assets/allinonemod/textures/entity/sung_jinwoo.png",
+    "player_skin_size": [
+      64,
+      64
+    ],
+    "entity_skins": {
+      "sung_jinwoo": "assets/allinonemod/textures/entity/sung_jinwoo.png",
+      "blood_red_igris": "assets/allinonemod/textures/entity/blood_red_igris.png",
+      "kasaka_venom_fang": "assets/allinonemod/textures/entity/kasaka_venom_fang.png",
+      "shadow_corpse": "assets/allinonemod/textures/entity/shadow_corpse.png",
+      "goblin": "assets/allinonemod/textures/entity/goblin.png",
+      "lycan": "assets/allinonemod/textures/entity/lycan.png",
+      "placeholder": "assets/allinonemod/textures/entity/placeholder.png"
+    },
+    "entity_texture": "assets/allinonemod/textures/entity/blood_red_igris.png",
+    "gui_backpack": "assets/allinonemod/textures/gui/backpack.png",
+    "kasaka_fang": "assets/allinonemod/textures/item/kasaka_fang.png",
+    "igris_longsword": "assets/allinonemod/textures/item/igris_longsword.png",
+    "demon_king_daggers": "assets/allinonemod/textures/item/demon_king_daggers.png",
+    "kamish_wrath": "assets/allinonemod/textures/item/kamish_wrath.png",
+    "knight_killer": "assets/allinonemod/textures/item/knight_killer.png",
+    "baked_blender": {
+      "jinwoo_dagger": "assets_src/blender/baked_textures/tex_jinwoo_dagger.png",
+      "kasaka_fang": "assets_src/blender/baked_textures/tex_kasaka_fang.png",
+      "knight_killer": "assets_src/blender/baked_textures/tex_knight_killer.png",
+      "demon_king_daggers": "assets_src/blender/baked_textures/tex_demon_king_daggers.png",
+      "kamish_wrath": "assets_src/blender/baked_textures/tex_kamish_wrath.png",
+      "igris_longsword": "assets_src/blender/baked_textures/tex_igris_longsword.png"
+    }
+  },
+  "client_skin_swap": {
+    "enabled": false,
+    "note": "Optional hook: when approved, wire PlayerEntity render to use sung_jinwoo.png. Do not enable in src/main/ until previews are approved."
+  },
+  "reference_sources": [
+    {
+      "id": "sheet_01_shadow_hunter",
+      "panels": [
+        "Jinwoo in charcoal hoodie/coat with crimson blood stain",
+        "silver/cyan venom dagger",
+        "dark street/portal backdrop"
+      ],
+      "key_colors": [
+        "#0b0c10",
+        "#8b1c1c",
+        "#b8c4d6",
+        "#0fffc4",
+        "#f5e6d6",
+        "#1a1a1a"
+      ]
+    },
+    {
+      "id": "sheet_02_cassel_fire_dungeon",
+      "panels": [
+        "Cassel-style fire dungeon",
+        "ember sky and molten stone",
+        "burning gate guardian"
+      ],
+      "key_colors": [
+        "#171018",
+        "#ff5a1e",
+        "#ffb03a",
+        "#8b1c1c",
+        "#2b1520"
+      ]
+    },
+    {
+      "id": "sheet_03_igris_stone_knight",
+      "panels": [
+        "Igris stone-knight boss",
+        "greatsword and shield",
+        "blue-cyan glowing eyes"
+      ],
+      "key_colors": [
+        "#5b6472",
+        "#aeb9c8",
+        "#00d9ff",
+        "#8b1c1c",
+        "#2d323d",
+        "#171a21"
+      ]
+    },
+    {
+      "id": "sheet_04_kasaka_venom_fang",
+      "panels": [
+        "Kasaka blue/cyan serpent",
+        "purple venom glow",
+        "white/cyan fangs"
+      ],
+      "key_colors": [
+        "#16235a",
+        "#2a7fff",
+        "#4fe3ff",
+        "#7b2cff",
+        "#0fffc4",
+        "#f8fbff"
+      ]
+    },
+    {
+      "id": "sheet_05_crystal_spider_shadow_ants",
+      "panels": [
+        "purple crystal spider",
+        "shadow-ant army"
+      ],
+      "key_colors": [
+        "#7b2cff",
+        "#4b0082",
+        "#b14cff",
+        "#1a0a2e",
+        "#00d9ff",
+        "#0b0a14"
+      ]
+    },
+    {
+      "id": "sheet_06_red_emergency_quest",
+      "panels": [
+        "red emergency-quest sky",
+        "burning city horizon"
+      ],
+      "key_colors": [
+        "#ff2a3a",
+        "#8b1c1c",
+        "#1a0a14",
+        "#ff8a1e"
+      ]
+    },
+    {
+      "id": "sheet_07_blue_flame_temple",
+      "panels": [
+        "blue flame temple",
+        "cyan THREE COMMANDMENTS tablet"
+      ],
+      "key_colors": [
+        "#0a1a3c",
+        "#2a7fff",
+        "#4fe3ff",
+        "#7b2cff",
+        "#d4e6ff"
+      ]
+    },
+    {
+      "id": "sheet_08_rain_gate_heal_arise",
+      "panels": [
+        "city/rain gate",
+        "green heal scene",
+        "ARISE cyan command text",
+        "giant shadow soldiers"
+      ],
+      "key_colors": [
+        "#0fffc4",
+        "#00d9ff",
+        "#7b2cff",
+        "#0b0c10",
+        "#4a6b4a"
+      ]
+    },
+    {
+      "id": "sheet_09_shadow_knight_frost_giants",
+      "panels": [
+        "purple shadow-knight with red plume/cape",
+        "red portal gate",
+        "frost giants and purple horned giant"
+      ],
+      "key_colors": [
+        "#7b2cff",
+        "#8b1c1c",
+        "#ff2a3a",
+        "#b14cff",
+        "#cfe8ff"
+      ]
+    },
+    {
+      "id": "sheet_10_red_king_secret_quest_ui",
+      "panels": [
+        "red-eyed king boss with laser beams",
+        "Secret Quest: Become a Player? [Accept] [Decline] cyan UI",
+        "Quest Accepted! panel"
+      ],
+      "key_colors": [
+        "#ff2a3a",
+        "#00d9ff",
+        "#4fe3ff",
+        "#0a1a3c",
+        "#7b2cff"
+      ]
+    }
+  ],
+  "blender_interchange": {
+    "fps": 30,
+    "rigs": {
+      "jinwoo_combat": "assets_src/blender/scenes/jinwoo_combat_rig.blend",
+      "weapons": "assets_src/blender/weapons/arise_weapons.blend",
+      "boss_fights": "assets_src/blender/boss_fights/arise_boss_fights.blend",
+      "daily_training": "assets_src/blender/daily_training/arise_daily_training.blend"
+    },
+    "exports": {
+      "jinwoo_combat": "assets_src/blender/exports/jinwoo_combat_rig.glb",
+      "weapons": "assets_src/blender/weapons/arise_weapons.glb",
+      "boss_fights": "assets_src/blender/boss_fights/arise_boss_fights.glb",
+      "daily_training": "assets_src/blender/daily_training/arise_daily_training.glb"
+    },
+    "preview": "assets_src/blender/previews/final_pass_preview.png"
+  }
+}

@@ -1,20 +1,34 @@
 {
   "schemaVersion": 1,
-  "id": "allinonemod",
+  "id": "arise",
   "version": "${version}",
-  "name": "All-in-One: Solo Leveling, Modern Minecraft & Peak Horizon",
-  "description": "Combined Fabric 1.21.11 mod featuring Solo Leveling (Kasaka's Venom Fang, Igris Shadow Guardian, System HUD), Modern Minecraft (Tiered Jetpacks + Star Reactor Mach Unit, NV Caps, Iron Man Suit + JARVIS HUD, Boat Paddle), and Peak Horizon (Y=960 Overworld height).",
-  "authors": ["Creator"],
+  "name": "Arise",
+  "description": "Solo Leveling-inspired Fabric 1.21.11 mod. Rust engine (arise_core) owns shadow caps, aggro, dungeon waves, boss phase transitions, XP curves and combat math; Java is a thin high-FPS shell.",
+  "authors": [
+    "Etherealanime"
+  ],
   "license": "MIT",
+  "contact": {
+    "homepage": "https://github.com/Etherealanime/Arise",
+    "issues": "https://github.com/Etherealanime/Arise/issues"
+  },
+  "icon": "assets/arise/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.allinonemod.AllInOneMod"],
-    "client": ["com.allinonemod.sololeveling.client.SoloLevelingClient"]
+    "main": [
+      "com.arise.mod.AriseMod"
+    ],
+    "client": [
+      "com.arise.mod.client.AriseClient"
+    ]
   },
+  "mixins": [
+    "arise.mixins.json"
+  ],
   "depends": {
-    "fabricloader": ">=0.16.0",
+    "fabricloader": ">=0.16.10",
     "minecraft": "~1.21.11",
     "java": ">=21",
-    "fabric-api": "*"
+    "fabric-api": ">=0.135.1+1.21.11"
   }
 }

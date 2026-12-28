@@ -10,6 +10,48 @@ base {
     archivesName = project.archives_base_name
 }
 
+def rustReleaseDir = file('rust/target/release')
+
+// Map the current JVM OS/arch to the same classifier NativeBridge uses for
+// /natives/<classifier>/<lib name> inside the mod jar.
+def nativeClassifier = {
+    def os = System.getProperty('os.name', '').toLowerCase(Locale.ROOT)
+    def arch = System.getProperty('os.arch', '').toLowerCase(Locale.ROOT)
+    def osKey = os.contains('win') ? 'windows' : os.contains('mac') ? 'macos' : os.contains('linux') ? 'linux' : os.replaceAll('[^a-z0-9]+', '_')
+    def archKey = (arch == 'amd64' || arch == 'x86_64') ? 'x86_64' : (arch == 'aarch64' || arch == 'arm64') ? 'aarch64' : arch.replaceAll('[^a-z0-9]+', '_')
+    return "${osKey}-${archKey}"
+}
+
+def nativeLibraryName = {
+    def os = System.getProperty('os.name', '').toLowerCase(Locale.ROOT)
+    return os.contains('win') ? 'arise_core.dll' : os.contains('mac') ? 'libarise_core.dylib' : 'libarise_core.so'
+}
+
+// Build the Rust engine (cdylib + arise-validator CLI). Pass -PskipRust to use
+// a prebuilt rust/target/release directory, or run Gradle with --offline to
+// forward --offline to Cargo.
+tasks.register('cargoBuild', Exec) {
+    group = 'rust'
+    description = 'Builds the arise_core native library and arise-validator CLI with Cargo.'
+    workingDir projectDir
+    def cargoArgs = ['cargo', 'build', '--release', '--manifest-path', 'rust/Cargo.toml']
+    if (gradle.startParameter.offline) {
+        cargoArgs << '--offline'
+    }
+    commandLine cargoArgs
+    inputs.files(fileTree('rust') {
+        include 'Cargo.toml', 'Cargo.lock', 'src/**'
+    })
+    outputs.files(
+            file('rust/target/release/arise-validator.exe'),
+            file('rust/target/release/arise-validator'),
+            file('rust/target/release/arise_core.dll'),
+            file('rust/target/release/libarise_core.so'),
+            file('rust/target/release/libarise_core.dylib')
+    )
+    onlyIf { !project.hasProperty('skipRust') }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
@@ -24,8 +66,28 @@ java {
 }
 
 processResources {
+    dependsOn tasks.named('cargoBuild')
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") {
         expand "version": project.version
     }
+    // Bundle every native library that the Rust build produced for the current
+    // host under natives/<os>-<arch>/ so NativeBridge.loadBundledNative() can
+    // extract and load it from the remapped mod jar when System.loadLibrary
+    // cannot find it on java.library.path. Cross-OS note: this Gradle run only
+    // compiles the host platform's cdylib (cargoBuild has no cross-target), so
+    // on Linux/macOS hosts the windows dll (and vice versa) is simply absent
+    // from the jar; NativeBridge then degrades gracefully (no crash) and the
+    // mod runs in degraded mode until a matching native is built/bundled.
+    from(rustReleaseDir) {
+        include "arise_core.dll"
+        include "libarise_core.so"
+        include "libarise_core.dylib"
+        into "natives/${nativeClassifier()}"
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
 }

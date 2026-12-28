@@ -1,0 +1,41 @@
+name: Build
+
+on:
+  push:
+    branches: [main, feat/solo-leveling-build]
+  pull_request:
+    branches: [main, feat/solo-leveling-build]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Python (for asset validation)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bootstrap Gradle wrapper (if missing)
+        run: |
+          if [ ! -f gradlew ]; then
+            echo "gradlew not found, generating wrapper..."
+            gradle wrapper --gradle-version 9.9.4
+          else
+            echo "gradlew already present"
+          fi
+
+      - name: Compile Java sources
+        run: ./gradlew compileJava --stacktrace
+
+      - name: Run asset JSON sanity check
+        run: python scripts/check_assets.py

@@ -2,9 +2,9 @@ name: Build
 
 on:
   push:
-    branches: [main, feat/solo-leveling-build]
+    branches: [main, feat/solo-leveling-build, 'feat/arise-*']
   pull_request:
-    branches: [main, feat/solo-leveling-build]
+    branches: [main, feat/solo-leveling-build, 'feat/arise-*']
 
 jobs:
   build:

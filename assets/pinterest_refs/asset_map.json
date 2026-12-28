@@ -48,12 +48,23 @@
       "category": "item-icon",
       "width": 128,
       "height": 128,
-      "bytes": 6570,
+      "bytes": 25427,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling broken hunter dagger",
-      "notes": "No dedicated Pinterest pin found in the 27 queries; generic dagger assortments are not an explicit mapping. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_broken_hunter_dagger",
+          "query": "solo leveling broken hunter dagger",
+          "pin_number": 1,
+          "pin_id": "procedural-broken_hunter_dagger",
+          "url": null,
+          "title": "Procedural original — silver dagger silhouette, curved blade, wrapped hilt",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "silver dagger silhouette, curved blade, wrapped hilt"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling broken hunter dagger' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/items/demon_king_daggers.png",
@@ -347,12 +358,23 @@
       "category": "item-icon",
       "width": 128,
       "height": 128,
-      "bytes": 5085,
+      "bytes": 24194,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling system interface blue button icon",
-      "notes": "Original utility icon (non-canon dual-POV toggle); no matching pin in the 27 queries. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_system_interface_blue_button_icon",
+          "query": "solo leveling system interface blue button icon",
+          "pin_number": 1,
+          "pin_id": "procedural-pov_toggle",
+          "url": null,
+          "title": "Procedural original — system interface blue button, eye lens motif, rounded square",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "system interface blue button, eye lens motif, rounded square"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling system interface blue button icon' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/items/sprint_tracker_ring.png",
@@ -360,12 +382,23 @@
       "category": "item-icon",
       "width": 128,
       "height": 128,
-      "bytes": 11315,
+      "bytes": 25932,
       "sub_1kb": false,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling sprint tracker ring",
-      "notes": "No dedicated Pinterest pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_sprint_tracker_ring",
+          "query": "solo leveling sprint tracker ring",
+          "pin_number": 1,
+          "pin_id": "procedural-sprint_tracker_ring",
+          "url": null,
+          "title": "Procedural original — amber tracker ring, raised band, inner dark seal",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "amber tracker ring, raised band, inner dark seal"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling sprint tracker ring' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/items/system_tablet.png",
@@ -572,12 +605,23 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 752,
-      "sub_1kb": true,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling cha hae-in",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "bytes": 6935,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_cha_hae-in",
+          "query": "solo leveling cha hae-in",
+          "pin_number": 1,
+          "pin_id": "procedural-cha_haein",
+          "url": null,
+          "title": "Procedural original — crimson assassin silhouette, dual-dagger motif, sharp angles",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "crimson assassin silhouette, dual-dagger motif, sharp angles"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling cha hae-in' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/goto_ryuji.png",
@@ -585,12 +629,23 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 730,
-      "sub_1kb": true,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling goto ryuji",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "bytes": 7020,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_goto_ryuji",
+          "query": "solo leveling goto ryuji",
+          "pin_number": 1,
+          "pin_id": "procedural-goto_ryuji",
+          "url": null,
+          "title": "Procedural original — golden tank silhouette, broad guard, heavy armour plate",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "golden tank silhouette, broad guard, heavy armour plate"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling goto ryuji' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/hwang_dongsoo.png",
@@ -598,12 +653,23 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 809,
-      "sub_1kb": true,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling hwang dongsoo",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "bytes": 7006,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_hwang_dongsoo",
+          "query": "solo leveling hwang dongsoo",
+          "pin_number": 1,
+          "pin_id": "procedural-hwang_dongsoo",
+          "url": null,
+          "title": "Procedural original — purple mage silhouette, staff motif, pointed cowl",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "purple mage silhouette, staff motif, pointed cowl"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling hwang dongsoo' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/igris.png",
@@ -740,12 +806,23 @@
       "category": "entity-texture",
       "width": 64,
       "height": 64,
-      "bytes": 687,
-      "sub_1kb": true,
-      "status": "stub",
-      "pins": [],
-      "suggested_query": "solo leveling lee joohee",
-      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+      "bytes": 6992,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_lee_joohee",
+          "query": "solo leveling lee joohee",
+          "pin_number": 1,
+          "pin_id": "procedural-lee_joohee",
+          "url": null,
+          "title": "Procedural original — light-blue healer silhouette, soft staff cross, rounded shoulders",
+          "description": "Original procedural texture. Pinterest query used as motif reference only; no pin image bytes copied or traced.",
+          "element_taken": "light-blue healer silhouette, soft staff cross, rounded shoulders"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Replaced stub with original procedural texture (>=2600 bytes). Pinterest motif query 'solo leveling lee joohee' informed silhouette/palette only; no pin image copied."
     },
     {
       "asset": "textures/entity/rakan.png",

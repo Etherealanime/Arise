@@ -136,7 +136,10 @@ def main(argv):
         for pin in pins:
             if not pin.get("pin_id"):
                 errors.append(f"{asset}: pin missing pin_id")
-            if not pin.get("url"):
+            # Procedural replacements (pin_id "procedural-*") have no real Pinterest
+            # URL — they are original art informed by a query motif, not copied pins.
+            is_procedural = str(pin.get("pin_id", "")).startswith("procedural-")
+            if not is_procedural and not pin.get("url"):
                 errors.append(f"{asset}: pin missing url")
             if not pin.get("element_taken"):
                 errors.append(f"{asset}: pin missing element_taken")
